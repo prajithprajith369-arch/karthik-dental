@@ -191,6 +191,12 @@ html{scroll-behavior:smooth}
 .hours dl>div{border-color:rgba(255,255,255,.22);padding:20px 0}
 .info .hours p{margin:auto 0 0;padding-top:20px;color:#E4DDFF}
 .hours dl>div:last-child{border:0}
+.map{overflow:hidden;height:440px;margin-top:16px;border-radius:32px;background:#DFDAFC radial-gradient(circle at 1px 1px,#C9C0F7 1.5px,transparent 0) 0 0/22px 22px}
+.map iframe{display:block;width:100%;height:100%;border:0}
+.map-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:100%;padding:24px;box-sizing:border-box;text-align:center}
+.map-card svg{color:#7526D9;margin-bottom:6px}
+.map-card h3{margin:0;font-size:24px;line-height:28px;font-weight:800;letter-spacing:-.035em}
+.map-card p{margin:0 0 14px;font-size:17px;line-height:25px;font-weight:500;color:#4A4080}
 .info .where{grid-column:span 2;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;background:#DFDAFC}
 .where h3{flex-basis:100%}
 .info .where p{flex:1 1 260px;margin:0}
@@ -291,6 +297,7 @@ html{scroll-behavior:smooth}
 .hours dl{margin-top:12px}
 .hours dl>div{padding:14px 0}
 .where .solid{width:100%;margin-top:10px}
+.map{height:320px;margin-top:8px;border-radius:24px}
 .revs{--g:10px;--w:76%;--tall:440px;--short:300px}
 .rev{left:calc(50% - var(--w)*1.5 - var(--g));border-radius:24px}
 .in{padding:22px}
@@ -715,6 +722,7 @@ html{scroll-behavior:smooth}
 <div><h3>We speak</h3><p>Tamil and English</p></div>
 <div><h3>Payment</h3><p>Cash or UPI</p></div>
 </div>
+<div id="map" class="map"><iframe src="https://maps.google.com/maps?q=Karthik%20dental%20clinic%20Dindigul&amp;ll=10.3657495,77.9822296&amp;z=16&amp;output=embed" title="Map showing Karthik Dental on Aarthi Theatre Road, Dindigul" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
 </section>
 <footer id="footer" class="foot">
 <div class="f-top">
