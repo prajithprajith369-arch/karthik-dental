@@ -121,8 +121,8 @@ html{scroll-behavior:smooth}
 .svc:nth-child(-n+2) summary::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(226, 246, 251,.9) 0%,rgba(226, 246, 251,.62) 42%,rgba(226, 246, 251,0) 68%)}
 .svc:nth-child(-n+2) h3{font-size:38px;line-height:41px}
 .svc:nth-child(-n+2) .blurb{max-width:min(46%,17em);font-size:18px;line-height:26px}
-.svc i{position:absolute;right:20px;bottom:20px;z-index:2;display:flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:25px;background:#fff;color:#0A3A4F;box-shadow:0 8px 20px rgba(10, 58, 79,.18);transition:background .2s,color .2s}
-.svc summary:hover i{background:#0A7EA4;color:#fff}
+.svc i{position:absolute;right:20px;bottom:20px;z-index:2;display:flex;align-items:center;justify-content:center;width:50px;height:50px;box-sizing:border-box;border:1px solid rgba(255, 255, 255,.45);border-radius:25px;background:linear-gradient(180deg,rgba(10, 126, 164,.94) 0%,rgba(8, 100, 134,.94) 100%);color:#fff;box-shadow:inset 0 1.5px 1px rgba(255, 255, 255,.55),inset 0 -10px 18px rgba(255, 255, 255,.12),0 10px 20px rgba(8, 100, 134,.32);transition:filter .2s}
+.svc summary:hover i{filter:brightness(1.15)}
 .svc:not([open]) i svg+svg,.svc[open] i svg:first-child{display:none}
 .panel{position:absolute;inset:0;z-index:1;pointer-events:none;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;padding:28px;border-radius:inherit;background:#0B5A78;color:#fff;animation:show .25s both}
 .panel p{margin:0;font-size:24px;line-height:28px;font-weight:800;letter-spacing:-.035em;text-wrap:balance}
@@ -381,12 +381,12 @@ html{scroll-behavior:smooth}
 <main style="position: relative; flex-grow: 1; display: flex; flex-direction: column; align-items: center; isolation: isolate; overflow: hidden; border-radius: 28px; background: #CFEFF6; text-align: center">
 <img src="img/room1mb.webp" alt="" width="780" height="1200" class="room" decoding="async">
 <div class="tint"></div>
-<p style="margin: 0; padding: clamp(14px, 15.5svh - 89px, 42px) 16px 0; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase">Family dental clinic</p>
+<p style="margin: 0; padding: clamp(14px, 15.5svh - 89px, 42px) 16px 0; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase">Dental clinic in Dindigul</p>
 <h1 style="margin: 12px 0 0; font-size: clamp(36px, 11.4vw, 64px); line-height: 1.04; font-weight: 800; letter-spacing: -0.055em">
 <span style="display: flex; align-items: center; justify-content: center; gap: 0.13em"><span style="color: #0A3A4F">Healthy</span><img src="img/tooth.webp" alt="" style="width: 0.88em; height: auto; transform: rotate(-6deg); filter: drop-shadow(0 10px 14px rgba(11, 42, 74, 0.24))"><span style="color: #087EA4">teeth,</span></span>
 <span style="display: flex; align-items: center; justify-content: center; gap: 0.13em; font-weight: 600"><span style="color: #0B5F8A">happy</span><img src="img/smile.webp" alt="" style="width: 0.9em; height: auto; transform: rotate(5deg); filter: drop-shadow(0 10px 14px rgba(11, 42, 74, 0.24))"><span style="color: #0A7E8C">smiles</span></span>
 </h1>
-<p style="margin: clamp(10px, 4svh - 18px, 16px) 0 0; padding: 0 24px; font-size: 17px; line-height: 24px; font-weight: 500; letter-spacing: -0.01em; color: #35606F; text-wrap: balance">Gentle dental care for kids, parents and grandparents.</p>
+<p style="margin: clamp(10px, 4svh - 18px, 16px) 0 0; padding: 0 24px; font-size: 17px; line-height: 24px; font-weight: 500; letter-spacing: -0.01em; color: #35606F; text-wrap: balance">Gentle dental care, from check-ups to implants.</p>
 <div style="display: flex; flex-direction: column; gap: 10px; width: 248px; margin-top: clamp(16px, 8svh - 38px, 30px)">
 <button type="button" class="tap cta" onClick="{{ openBook }}" style="display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: 50px; border-radius: 25px; font-size: 15px; font-weight: 600; text-decoration: none; padding: 0 30px; background: linear-gradient(180deg, rgba(10, 126, 164, 0.94) 0%, rgba(8, 100, 134, 0.94) 100%); border: 1px solid rgba(255, 255, 255, 0.45); box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.55), inset 0 -10px 18px rgba(255, 255, 255, 0.12), 0 10px 20px rgba(8, 100, 134, 0.32); backdrop-filter: blur(14px) saturate(1.5); -webkit-backdrop-filter: blur(14px) saturate(1.5); color: #FFFFFF; font-family: inherit; cursor: pointer">Book an appointment</button>
 <a href="tel:+918870886988" class="tap cta" style="display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: 50px; border-radius: 25px; font-size: 15px; font-weight: 600; text-decoration: none; gap: 10px; padding: 0 16px 0 7px; background: linear-gradient(160deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.34) 55%, rgba(255, 255, 255, 0.58) 100%); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: inset 0 1.5px 1px #FFFFFF, inset 0 -10px 18px rgba(34, 170, 205, 0.12), 0 10px 20px rgba(8, 100, 134, 0.18); backdrop-filter: blur(14px) saturate(1.5); -webkit-backdrop-filter: blur(14px) saturate(1.5); color: #0A3A4F"><span style="display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 18px; background: #0A7EA4; color: #FFFFFF; box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.5)"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span><span style="display: flex; flex-direction: column; align-items: flex-start; text-align: left"><span style="font-size: 12px; line-height: 15px">Call us</span><span style="font-size: 15px; line-height: 19px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap">+91 88708 86988</span></span></a>
@@ -464,7 +464,7 @@ html{scroll-behavior:smooth}
 <img src="img/man-lids-open.webp" alt="" class="done" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%">
 </div>
 <div class="peek grandpa" data-eye="0.286" style="position: absolute; top: 29.09%; left: -49.04%; width: 55.69%; aspect-ratio: 1024 / 1346">
-<img src="img/grandpa-bare.webp" alt="Smiling grandfather" style="position: absolute; top: 0; left: 0; width: 100%; height: auto">
+<img src="img/grandpa-bare.webp" alt="Smiling older man" style="position: absolute; top: 0; left: 0; width: 100%; height: auto">
 <img src="img/grandpa-skin.webp" alt="" class="skin" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%">
 <div class="eye eyeL" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%">
 <img src="img/grandpa-whites.webp" alt="" class="whites" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%">
@@ -487,7 +487,7 @@ html{scroll-behavior:smooth}
 <img src="img/grandpa-lids.webp" alt="" class="done" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%">
 </div>
 <div class="peek grandma" data-eye="0.286" style="position: absolute; top: 29.03%; left: 92.54%; width: 57.33%; aspect-ratio: 1024 / 1331">
-<img src="img/grandma-bare.webp" alt="Smiling grandmother" style="position: absolute; top: 0; left: 0; width: 100%; height: auto">
+<img src="img/grandma-bare.webp" alt="Smiling older woman" style="position: absolute; top: 0; left: 0; width: 100%; height: auto">
 <img src="img/grandma-skin.webp" alt="" class="skin" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%">
 <div class="eye eyeL" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%">
 <img src="img/grandma-whites.webp" alt="" class="whites" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%">
@@ -532,18 +532,18 @@ html{scroll-behavior:smooth}
 <span style="color: #0A3A4F">Healthy teeth</span><img src="img/logo3d.webp" alt="" width="220" height="195" decoding="async">
 <span style="color: #087EA4">Happy smiles</span><img src="img/logo3d.webp" alt="" width="220" height="195" decoding="async">
 <span style="color: #0B5F8A">Gentle care</span><img src="img/logo3d.webp" alt="" width="220" height="195" decoding="async">
-<span style="color: #0A7E8C">All ages</span><img src="img/logo3d.webp" alt="" width="220" height="195" decoding="async">
+<span style="color: #0A7E8C">Healthy gums</span><img src="img/logo3d.webp" alt="" width="220" height="195" decoding="async">
 </div>
 <div aria-hidden="true" class="half">
 <span style="color: #0A3A4F">Healthy teeth</span><img src="img/logo3d.webp" alt="" width="220" height="195" decoding="async">
 <span style="color: #087EA4">Happy smiles</span><img src="img/logo3d.webp" alt="" width="220" height="195" decoding="async">
 <span style="color: #0B5F8A">Gentle care</span><img src="img/logo3d.webp" alt="" width="220" height="195" decoding="async">
-<span style="color: #0A7E8C">All ages</span><img src="img/logo3d.webp" alt="" width="220" height="195" decoding="async">
+<span style="color: #0A7E8C">Healthy gums</span><img src="img/logo3d.webp" alt="" width="220" height="195" decoding="async">
 </div>
 </div>
 </div>
 <section id="services" aria-labelledby="services-title" class="services">
-<h2 id="services-title">Dental care for every age in the family</h2>
+<h2 id="services-title">Our dental treatments</h2>
 <div class="svcs icons">
 <details name="services" class="svc">
 <summary><img class="photo" src="img/p-implant.webp" alt="" width="760" height="504" loading="lazy" decoding="async"><span class="ico"><img src="img/implant.webp" alt="" width="288" height="387" loading="lazy" decoding="async"></span><h3>Dental implants</h3><span class="blurb">A fixed tooth that stands on its own, without leaning on the teeth beside it.</span><i><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"></path></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></i></summary>
@@ -689,9 +689,9 @@ html{scroll-behavior:smooth}
 </div>
 </section>
 <section id="clinic" aria-labelledby="clinic-title" class="clinic">
-<h2 id="clinic-title">A clinic the whole family can relax in</h2>
+<h2 id="clinic-title">A clinic you can relax in</h2>
 <div class="bento">
-<article class="b-family"><div><h3>Three generations, one clinic</h3><p>Bring the kids, your parents and yourself on the same day.</p></div><img src="img/triob.webp" alt="" width="900" height="516" loading="lazy" decoding="async"></article>
+<article class="b-family"><div><h3>A warm welcome for everyone</h3><p>Come in for a check-up or a toothache, and we take it from there.</p></div><img src="img/triob.webp" alt="" width="900" height="516" loading="lazy" decoding="async"></article>
 <article class="b-plain"><img src="img/tooth.webp" alt="" width="260" height="257" loading="lazy" decoding="async"><h3>You hear the plan first</h3><p>We explain what we found, your options and the cost before we start.</p></article>
 <article class="b-room"><img src="img/room2b.webp" alt="Treatment room with a dental chair" width="800" height="1162" loading="lazy" decoding="async"><h3>Clean, calm treatment rooms</h3></article>
 <article class="b-smile"><img src="img/smile.webp" alt="" width="260" height="258" loading="lazy" decoding="async"><h3>Gentle, at your pace</h3><p>Ask us to stop or slow down at any point.</p></article>
@@ -749,7 +749,7 @@ html{scroll-behavior:smooth}
 <div class="f-cta"><button type="button" class="tap solid light" onClick="{{ openBook }}">Book an appointment</button><a href="tel:+918870886988" class="tap solid line">Call +91 88708 86988</a></div>
 </div>
 <div class="f-cols">
-<div class="f-brand"><div><img src="img/mark.webp" alt="" width="200" height="176" loading="lazy" decoding="async"><img src="img/word.webp" alt="Karthik Dental" width="700" height="39" loading="lazy" decoding="async"></div><p>Root canal and implant centre, for kids, parents and grandparents.</p></div>
+<div class="f-brand"><div><img src="img/mark.webp" alt="" width="200" height="176" loading="lazy" decoding="async"><img src="img/word.webp" alt="Karthik Dental" width="700" height="39" loading="lazy" decoding="async"></div><p>Root canal and implant centre in Dindigul.</p></div>
 <div><h3>Clinic</h3><ul><li><a href="#results">Before and after</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#doctor">Our doctors</a></li><li><a href="#first-visit">Your first visit</a></li><li><a href="#faq">Common questions</a></li></ul></div>
 <div><h3>Services</h3><ul><li><a href="#services" data-n="0" onClick="{{ showService }}">Dental implants</a></li><li><a href="#services" data-n="1" onClick="{{ showService }}">Root canal</a></li><li><a href="#services" data-n="2" onClick="{{ showService }}">Braces and aligners</a></li><li><a href="#services" data-n="3" onClick="{{ showService }}">Cleaning and gum care</a></li><li><a href="#services" data-n="4" onClick="{{ showService }}">Smile makeover</a></li><li><a href="#services" data-n="5" onClick="{{ showService }}">Fillings, crowns and extractions</a></li><li><a href="#services" data-n="6" onClick="{{ showService }}">Dentures</a></li><li><a href="#services" data-n="7" onClick="{{ showService }}">Kids' dentistry</a></li></ul></div>
 <div><h3>Visit us</h3><ul><li>16F, Hope Villa, near Carnival Cinemas, Aarthi Theatre Road, Dindigul 624001</li><li>Mon to Sat<br>9:00 am to 1:30 pm<br>4:00 pm to 8:30 pm</li><li>Sunday<br>10:00 am to 1:30 pm</li></ul></div>
