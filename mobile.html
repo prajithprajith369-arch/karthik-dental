@@ -139,18 +139,28 @@ html{scroll-behavior:smooth}
 .bento h3{margin:0;font-size:28px;line-height:32px;font-weight:800;letter-spacing:-.04em;text-wrap:balance}
 .bento p{margin:10px 0 0;font-size:17px;line-height:25px;font-weight:500;color:#35606F;text-wrap:pretty}
 .bento .b-family{grid-area:family;background:#CFEFF6;padding-bottom:0;min-height:380px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:20px}
+.bento article{isolation:isolate}
+.bento .bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.bento .bg+*::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--wash)}
+.b-family{--wash:linear-gradient(rgba(207, 239, 246,.94) 0%,rgba(207, 239, 246,.8) 34%,rgba(207, 239, 246,.12) 75%)}
+.b-plain{--wash:linear-gradient(rgba(11, 90, 120,0) 20%,rgba(11, 90, 120,.9) 58%,#0B5A78 82%)}
+.b-smile{--wash:linear-gradient(rgba(234, 248, 251,0) 30%,rgba(234, 248, 251,.92) 62%,#EAF8FB 84%)}
+.b-book{--wash:linear-gradient(90deg,rgba(207, 239, 246,.95) 0%,rgba(207, 239, 246,.82) 45%,rgba(207, 239, 246,0) 75%)}
+.b-plain .bg{object-position:66% 0}
+.b-smile .bg{object-position:74% 0}
+.b-book .bg{object-position:100% 60%}
 .b-family>div{align-self:stretch}
-.b-family img{display:block;width:min(100%,440px);height:auto}
+.b-family img:not(.bg){display:block;width:min(100%,440px);height:auto}
 .bento .b-plain{grid-area:plain;background:#0B5A78;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
 .bento .b-plain p{color:#D6F1F7}
 .bento .b-room{grid-area:room;padding:0;min-height:0}
 .b-room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .b-room h3{position:absolute;left:12px;right:12px;bottom:12px;padding:18px 20px;border-radius:22px;background:rgba(255, 255, 255,.94);font-size:22px;line-height:26px}
 .bento .b-smile{grid-area:smile;display:flex;flex-direction:column;justify-content:flex-end}
-.b-smile img,.b-plain img{width:112px;height:auto;margin:0 0 auto -6px}
+.bento .b-plain,.bento .b-smile{min-height:380px}
 .bento .b-book{grid-area:book;background:#CFEFF6;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .b-book .solid{margin-top:24px}
-.b-book img{width:34%;max-width:200px;height:auto;filter:drop-shadow(0 18px 20px rgba(8, 100, 134,.26))}
+.b-book>div{max-width:min(50%,330px)}
 .doctor{display:grid;grid-template-columns:5fr 6fr;align-items:center;gap:clamp(32px,6vw,96px);padding:64px clamp(8px,5vw,88px) 48px;scroll-margin-top:16px}
 .portrait{box-sizing:border-box;overflow:hidden;height:580px;padding-top:32px;border-radius:32px;background:#CFEFF6}
 .portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
@@ -306,9 +316,12 @@ html{scroll-behavior:smooth}
 .b-family h3,.b-book h3{font-size:26px;line-height:29px}
 .bento .b-room{padding:0}
 .b-room h3{left:8px;right:8px;bottom:8px;padding:12px 14px;border-radius:17px;font-size:17px;line-height:21px}
-.b-smile img,.b-plain img{width:74px;margin-bottom:22px}
+.bento .b-plain,.bento .b-smile{min-height:330px}
+@media(max-width:374px){.bento .b-plain,.bento .b-smile{min-height:390px}}
 .bento .b-book{padding:22px 20px;gap:12px}
-.b-book img{width:26%}
+.b-book>div{max-width:none}
+.bento .b-book{min-height:410px;align-items:flex-start;--wash:linear-gradient(#CFEFF6 50%,rgba(207, 239, 246,0) 70%)}
+.b-book .bg{top:auto;height:230px;object-position:100% 85%}
 .b-book .solid{height:52px;padding:0 20px;margin-top:18px;white-space:nowrap}
 .doctor{grid-template-columns:minmax(0,1fr);gap:24px;padding:40px 8px 32px}
 .portrait{height:390px;border-radius:24px}
@@ -710,11 +723,11 @@ main .cta-call{animation-delay:.4s}
 <section id="clinic" aria-labelledby="clinic-title" class="clinic">
 <h2 id="clinic-title">A clinic you can relax in</h2>
 <div class="bento">
-<article class="b-family"><div><h3>A warm welcome for everyone</h3><p>Come in for a check-up or a toothache, and we take it from there.</p></div><img src="img/triob.webp" alt="" width="900" height="516" loading="lazy" decoding="async"></article>
-<article class="b-plain"><img src="img/tooth.webp" alt="" width="260" height="257" loading="lazy" decoding="async"><h3>You hear the plan first</h3><p>We explain what we found, your options and the cost before we start.</p></article>
+<article class="b-family"><img src="img/b-welcome.webp" alt="" width="760" height="504" class="bg" decoding="async"><div><h3>A warm welcome for everyone</h3><p>Come in for a check-up or a toothache, and we take it from there.</p></div><img src="img/triob.webp" alt="" width="900" height="516" loading="lazy" decoding="async"></article>
+<article class="b-plain"><img src="img/b-plan.webp" alt="" width="760" height="504" class="bg" decoding="async"><h3>You hear the plan first</h3><p>We explain what we found, your options and the cost before we start.</p></article>
 <article class="b-room"><img src="img/room2b.webp" alt="Treatment room with a dental chair" width="800" height="1162" loading="lazy" decoding="async"><h3>Clean, calm treatment rooms</h3></article>
-<article class="b-smile"><img src="img/smile.webp" alt="" width="260" height="258" loading="lazy" decoding="async"><h3>Gentle, at your pace</h3><p>Ask us to stop or slow down at any point.</p></article>
-<article class="b-book"><div><h3>Book in under a minute</h3><p>Pick a treatment and a day. We call you back to confirm.</p><button type="button" class="tap solid" onClick="{{ openBook }}">Book an appointment</button></div><img src="img/logo3d.webp" alt="" width="220" height="195" loading="lazy" decoding="async"></article>
+<article class="b-smile"><img src="img/b-calm.webp" alt="" width="760" height="504" class="bg" decoding="async"><h3>Gentle, at your pace</h3><p>Ask us to stop or slow down at any point.</p></article>
+<article class="b-book"><img src="img/b-phone.webp" alt="" width="760" height="504" class="bg" decoding="async"><div><h3>Book in under a minute</h3><p>Pick a treatment and a day. We call you back to confirm.</p><button type="button" class="tap solid" onClick="{{ openBook }}">Book an appointment</button></div></article>
 </div>
 </section>
 <section id="doctor" aria-labelledby="doctor-title" class="doctor">
