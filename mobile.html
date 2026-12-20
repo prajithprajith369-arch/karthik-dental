@@ -370,6 +370,20 @@ html{scroll-behavior:smooth}
 .in blockquote{margin:12px 0 22px;font-size:17px;line-height:25px}
 .arrows{margin-top:20px}
 .arrows button{width:54px;height:54px}
+@keyframes zoom-in{to{scale:1.14}}
+@keyframes zoom-out{from{scale:1.18}}
+@media (prefers-reduced-motion:no-preference){
+main>p,main>h1>span,main .cta{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards}
+main>h1>span{animation-delay:.08s}
+main>h1>span+span{animation-delay:.16s}
+main>h1~p{animation-delay:.24s}
+main .cta-book{animation-delay:.32s}
+main .cta-call{animation-delay:.4s}
+@supports (animation-timeline:view()){
+.room{animation:zoom-in linear both;animation-timeline:scroll();animation-range:0 100vh}
+.b-room img,.portrait img{animation:zoom-out linear both;animation-timeline:view()}
+}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tap,.peek,.peek *,dialog[open]{animation:none;transition:none}.iris{translate:none}}
 </style>
 </helmet>
@@ -813,8 +827,26 @@ html{scroll-behavior:smooth}
 class Component extends DCLogic {
 state = { sent: false, step: 1, sum: {} };
 timers = [];
-componentDidMount() { this.faces.forEach(this.nextBlink); this.roll(); }
-componentWillUnmount() { this.timers.forEach(clearTimeout); this.strip.getAnimations().forEach((a) => a.cancel()); }
+componentDidMount() { this.faces.forEach(this.nextBlink); this.roll(); this.reveal(); }
+componentWillUnmount() { this.timers.forEach(clearTimeout); this.seen?.disconnect(); this.strip.getAnimations().forEach((a) => a.cancel()); }
+// headings and cards rise in as they are reached; what is on screen at the start (the whole page in the canvas view) is left alone
+reveal = () => {
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+const moves = new Map();
+this.seen = new IntersectionObserver((list) => {
+let i = 0;
+list.filter((e) => e.isIntersecting).forEach((e) => {
+const a = moves.get(e.target); this.seen.unobserve(e.target);
+if (e.boundingClientRect.bottom < 0) return a.cancel();
+a.effect.updateTiming({ delay: Math.min(i++, 5) * 90 }); a.play();
+});
+}, { root: document, rootMargin: '1000000px 0px -8% 0px' });
+document.querySelectorAll('section h2, .lead, .svc, .ba, .ba-nav, .revs, .arrows, .bento article, .portrait, .bio > *, .first li, .faq details, .info > *, .map, .map-card, .f-top > *, .f-cols > *').forEach((el) => {
+if (el.getBoundingClientRect().top < innerHeight || moves.has(el.parentElement)) return;
+const a = el.animate([{ offset: 0, opacity: 0, translate: el.matches('.portrait') ? '-40px 0' : '0 36px' }], { duration: 800, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+a.pause(); moves.set(el, a); this.seen.observe(el);
+});
+};
 stripRef = (el) => { if (el) this.strip = el; };
 // one pass at a time, restarted by hand: endless animations stay frozen in the canvas view
 roll = () => {

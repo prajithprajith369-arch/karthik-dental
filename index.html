@@ -267,6 +267,20 @@ html{scroll-behavior:smooth}
 .arrows button:last-child{background:#0A7EA4;color:#fff}
 @media (max-width:1080px){.svcs{grid-template-columns:repeat(2,minmax(0,1fr))}.svc,.svc:nth-child(-n+2){grid-column:auto;height:410px}.svc:nth-child(-n+2) .photo{height:auto;aspect-ratio:760/504;-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}.svc:nth-child(-n+2) summary::after{content:none}.svc:nth-child(-n+2) h3{font-size:27px;line-height:30px}.svc:nth-child(-n+2) .blurb{max-width:20em;font-size:16px;line-height:23px}.in{padding:24px}.in blockquote{font-size:17px;line-height:25px}.bento{grid-template-columns:1fr 1fr;grid-template-areas:"family family" "plain room" "smile room" "book book"}.info{grid-template-columns:1fr 1fr}.info .hours{grid-column:span 2;grid-row:auto}.portrait{height:480px}.also{grid-template-columns:minmax(0,1fr);gap:14px}.f-cols{grid-template-columns:repeat(3,minmax(0,1fr))}.f-brand{grid-column:span 2}.half{font-size:56px;line-height:72px}.half img{width:72px;margin:0 30px}}
 @media (max-width:980px){.bas{gap:12px}.ba-line i{width:56px;height:56px}.ba-line img{width:33px}.ba figcaption b{font-size:20px}.ba figcaption{font-size:16px;line-height:23px}.faq{grid-template-columns:minmax(0,1fr)}.revs{--w:min(62%,420px)}.rev{left:calc(50% - var(--w)*1.5 - var(--g))}}
+@keyframes zoom-in{to{scale:1.14}}
+@keyframes zoom-out{from{scale:1.18}}
+@media (prefers-reduced-motion:no-preference){
+main>p,main>h1>span,main .cta{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards}
+main>h1>span{animation-delay:.08s}
+main>h1>span+span{animation-delay:.16s}
+main>h1~p{animation-delay:.24s}
+main .cta-book{animation-delay:.32s}
+main .cta-call{animation-delay:.4s}
+@supports (animation-timeline:view()){
+.room{animation:zoom-in linear both;animation-timeline:scroll();animation-range:0 100vh}
+.b-room img,.portrait img{animation:zoom-out linear both;animation-timeline:view()}
+}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tap,.peek,.peek *,dialog[open]{animation:none;transition:none}.iris{translate:none}}
 </style>
 </helmet>
@@ -703,8 +717,26 @@ html{scroll-behavior:smooth}
 class Component extends DCLogic {
 state = { sent: false, step: 1, sum: {} };
 timers = [];
-componentDidMount() { this.faces.forEach(this.nextBlink); this.roll(); }
-componentWillUnmount() { this.timers.forEach(clearTimeout); this.strip.getAnimations().forEach((a) => a.cancel()); }
+componentDidMount() { this.faces.forEach(this.nextBlink); this.roll(); this.reveal(); }
+componentWillUnmount() { this.timers.forEach(clearTimeout); this.seen?.disconnect(); this.strip.getAnimations().forEach((a) => a.cancel()); }
+// headings and cards rise in as they are reached; what is on screen at the start (the whole page in the canvas view) is left alone
+reveal = () => {
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+const moves = new Map();
+this.seen = new IntersectionObserver((list) => {
+let i = 0;
+list.filter((e) => e.isIntersecting).forEach((e) => {
+const a = moves.get(e.target); this.seen.unobserve(e.target);
+if (e.boundingClientRect.bottom < 0) return a.cancel();
+a.effect.updateTiming({ delay: Math.min(i++, 5) * 90 }); a.play();
+});
+}, { root: document, rootMargin: '1000000px 0px -8% 0px' });
+document.querySelectorAll('section h2, .lead, .svc, .ba, .ba-nav, .revs, .arrows, .bento article, .portrait, .bio > *, .first li, .faq details, .info > *, .map, .map-card, .f-top > *, .f-cols > *').forEach((el) => {
+if (el.getBoundingClientRect().top < innerHeight || moves.has(el.parentElement)) return;
+const a = el.animate([{ offset: 0, opacity: 0, translate: el.matches('.portrait') ? '-40px 0' : '0 36px' }], { duration: 800, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+a.pause(); moves.set(el, a); this.seen.observe(el);
+});
+};
 stripRef = (el) => { if (el) this.strip = el; };
 // one pass at a time, restarted by hand: endless animations stay frozen in the canvas view
 roll = () => {
