@@ -129,7 +129,6 @@ html{scroll-behavior:smooth}
 .panel ul{margin:10px 0 0;padding:0;list-style:none;font-size:16px;line-height:22px;font-weight:500}
 .panel li{display:flex;gap:10px;padding:4px 0}
 .panel li svg{flex:none;margin-top:1px;color:#8FDDEF}
-.price{pointer-events:auto;margin-top:8px;padding:8px 0;font-size:16px;line-height:24px;font-weight:600;text-underline-offset:4px;color:#fff}
 .panel button{pointer-events:auto;height:50px;margin-top:auto;padding:0 24px;border:0;border-radius:25px;background:#fff;color:#0A3A4F;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer}
 .reviews{overflow:clip;margin:0 -16px;padding:64px calc(16px + clamp(8px,5vw,88px)) 48px}
 .room{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
@@ -247,13 +246,11 @@ html{scroll-behavior:smooth}
 .info .where p{flex:1 1 260px;margin:0}
 .info .big-line{font-size:22px;line-height:30px;font-weight:700;letter-spacing:-.02em;color:#0A3A4F}
 .big-line a{display:inline-block;padding:7px 0;margin:-7px 0;text-decoration:none;font-variant-numeric:tabular-nums}
-.revs{--g:20px;--w:calc((100% - 2*var(--g))/3);--tall:520px;--short:330px;position:relative;height:var(--tall);touch-action:pan-y}
+.revs{--g:20px;--w:calc((100% - 2*var(--g))/3);--tall:380px;--short:320px;position:relative;height:var(--tall);touch-action:pan-y}
 .rev{position:absolute;bottom:0;left:0;width:var(--w);height:var(--short);margin:0;overflow:hidden;border-radius:32px;background:#EAF8FB;transform:translateX(calc((var(--d) + 1)*(100% + var(--g))));transition:transform .6s cubic-bezier(.3,.9,.3,1),height .6s cubic-bezier(.3,.9,.3,1),background .4s,color .4s,opacity .35s,visibility .35s}
 .rev[data-d="0"]{height:var(--tall);background:#0B5A78;color:#fff}
 .rev[data-d="2"]{opacity:0;visibility:hidden}
 .in{position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;height:var(--tall);padding:32px;display:flex;flex-direction:column}
-.in img{height:150px;width:auto;max-width:100%;object-fit:contain;align-self:flex-start;opacity:0;transition:opacity .4s}
-.rev[data-d="0"] img{opacity:1}
 .stars{margin-top:auto;font-size:20px;line-height:24px;letter-spacing:3px;color:#087EA4;transition:color .4s}
 .rev[data-d="0"] .stars{color:#fff}
 .in blockquote{margin:16px 0 28px;font-size:20px;line-height:29px;font-weight:500;letter-spacing:-.015em;text-wrap:pretty}
@@ -283,7 +280,7 @@ html{scroll-behavior:smooth}
 .blurb,.svc:nth-child(-n+2) .blurb{max-width:50%;margin-top:6px;font-size:15px;line-height:20px}
 .svc i{right:14px;bottom:14px;width:46px;height:46px}
 .panel{position:relative;min-height:246px;padding:20px 20px 14px}
-.price{margin-bottom:8px}
+.panel button{margin-top:16px}
 .panel button{height:48px}
 .book{width:100%;border-radius:26px}
 .bk-top{padding:16px 18px}
@@ -366,10 +363,9 @@ html{scroll-behavior:smooth}
 .hours dl>div{padding:14px 0}
 .where .solid{width:100%;margin-top:10px}
 .map{height:320px;margin-top:8px;border-radius:24px}
-.revs{--g:10px;--w:76%;--tall:440px;--short:300px}
+.revs{--g:10px;--w:76%;--tall:340px;--short:290px}
 .rev{left:calc(50% - var(--w)*1.5 - var(--g));border-radius:24px}
 .in{padding:22px}
-.in img{height:110px}
 .in blockquote{margin:12px 0 22px;font-size:17px;line-height:25px}
 .arrows{margin-top:20px}
 .arrows button{width:54px;height:54px}
@@ -554,7 +550,6 @@ html{scroll-behavior:smooth}
 <div class="panel">
 <p>Dental implants</p>
 <ul><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Digital 3D-guided placement</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Tooth in a day, if suitable</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>X-ray and bone check first</li></ul>
-<a href="tel:+918870886988" class="price">Contact for price</a>
 <button type="button" class="tap" data-service="Dental implants" onClick="{{ bookService }}">Book this treatment</button>
 </div>
 </details>
@@ -563,7 +558,6 @@ html{scroll-behavior:smooth}
 <div class="panel">
 <p>Root canal</p>
 <ul><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Single-visit root canal, if suitable</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Area numbed, canals cleaned</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Tooth sealed and covered</li></ul>
-<a href="tel:+918870886988" class="price">Contact for price</a>
 <button type="button" class="tap" data-service="Root canal" onClick="{{ bookService }}">Book this treatment</button>
 </div>
 </details>
@@ -572,7 +566,6 @@ html{scroll-behavior:smooth}
 <div class="panel">
 <p>Braces and aligners</p>
 <ul><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Braces</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Clear aligners</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Our own orthodontist, Dr. S. Dwaragesh, MDS</li></ul>
-<a href="tel:+918870886988" class="price">Contact for price</a>
 <button type="button" class="tap" data-service="Braces and aligners" onClick="{{ bookService }}">Book this treatment</button>
 </div>
 </details>
@@ -581,7 +574,6 @@ html{scroll-behavior:smooth}
 <div class="panel">
 <p>Cleaning and gum care</p>
 <ul><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Teeth cleaning</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Laser gum therapy</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Home-care advice</li></ul>
-<a href="tel:+918870886988" class="price">Contact for price</a>
 <button type="button" class="tap" data-service="Cleaning and gum care" onClick="{{ bookService }}">Book this treatment</button>
 </div>
 </details>
@@ -590,7 +582,6 @@ html{scroll-behavior:smooth}
 <div class="panel">
 <p>Smile makeover</p>
 <ul><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Teeth whitening</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Veneers</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Your options explained first</li></ul>
-<a href="tel:+918870886988" class="price">Contact for price</a>
 <button type="button" class="tap" data-service="Smile makeover" onClick="{{ bookService }}">Book this treatment</button>
 </div>
 </details>
@@ -599,7 +590,6 @@ html{scroll-behavior:smooth}
 <div class="panel">
 <p>Fillings, crowns and extractions</p>
 <ul><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Fillings</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Crowns and bridges</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Tooth extraction and wisdom teeth</li></ul>
-<a href="tel:+918870886988" class="price">Contact for price</a>
 <button type="button" class="tap" data-service="Fillings, crowns and extractions" onClick="{{ bookService }}">Book this treatment</button>
 </div>
 </details>
@@ -608,7 +598,6 @@ html{scroll-behavior:smooth}
 <div class="panel">
 <p>Dentures</p>
 <ul><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Mould taken of your mouth</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Trial fitting</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Final fit and adjustments</li></ul>
-<a href="tel:+918870886988" class="price">Contact for price</a>
 <button type="button" class="tap" data-service="Dentures" onClick="{{ bookService }}">Book this treatment</button>
 </div>
 </details>
@@ -617,7 +606,6 @@ html{scroll-behavior:smooth}
 <div class="panel">
 <p>Kids' dentistry</p>
 <ul><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>A friendly first look</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Cavity checks and fillings</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Brushing tips for home</li></ul>
-<a href="tel:+918870886988" class="price">Contact for price</a>
 <button type="button" class="tap" data-service="Kids' dentistry" onClick="{{ bookService }}">Book this treatment</button>
 </div>
 </details>
@@ -661,7 +649,6 @@ html{scroll-behavior:smooth}
 <div ref="{{ revsRef }}" class="revs" onPointerDown="{{ swipeStart }}" onPointerUp="{{ swipeEnd }}">
 <figure class="rev" data-d="0" style="--d: 0">
 <div class="in">
-<img src="img/implant.webp" alt="" loading="lazy" decoding="async">
 <div role="img" aria-label="5 out of 5 stars" class="stars">★★★★★</div>
 <blockquote>Placeholder review. Two or three short sentences from a real patient go here, in their own words.</blockquote>
 <figcaption><b>Patient name</b>Dental implants</figcaption>
@@ -669,7 +656,6 @@ html{scroll-behavior:smooth}
 </figure>
 <figure class="rev" data-d="1" style="--d: 1">
 <div class="in">
-<img src="img/braces.webp" alt="" loading="lazy" decoding="async">
 <div role="img" aria-label="5 out of 5 stars" class="stars">★★★★★</div>
 <blockquote>Placeholder review. Two or three short sentences from a real patient go here, in their own words.</blockquote>
 <figcaption><b>Patient name</b>Braces and aligners</figcaption>
@@ -677,7 +663,6 @@ html{scroll-behavior:smooth}
 </figure>
 <figure class="rev" data-d="2" style="--d: 2">
 <div class="in">
-<img src="img/repair.webp" alt="" loading="lazy" decoding="async">
 <div role="img" aria-label="5 out of 5 stars" class="stars">★★★★★</div>
 <blockquote>Placeholder review. Two or three short sentences from a real patient go here, in their own words.</blockquote>
 <figcaption><b>Patient name</b>Fillings, crowns and extractions</figcaption>
@@ -685,7 +670,6 @@ html{scroll-behavior:smooth}
 </figure>
 <figure class="rev" data-d="2" style="--d: -2">
 <div class="in">
-<img src="img/canal.webp" alt="" loading="lazy" decoding="async">
 <div role="img" aria-label="5 out of 5 stars" class="stars">★★★★★</div>
 <blockquote>Placeholder review. Two or three short sentences from a real patient go here, in their own words.</blockquote>
 <figcaption><b>Patient name</b>Root canal</figcaption>
@@ -693,7 +677,6 @@ html{scroll-behavior:smooth}
 </figure>
 <figure class="rev" data-d="1" style="--d: -1">
 <div class="in">
-<img src="img/clean.webp" alt="" loading="lazy" decoding="async">
 <div role="img" aria-label="5 out of 5 stars" class="stars">★★★★★</div>
 <blockquote>Placeholder review. Two or three short sentences from a real patient go here, in their own words.</blockquote>
 <figcaption><b>Patient name</b>Cleaning and gum care</figcaption>
@@ -743,7 +726,7 @@ html{scroll-behavior:smooth}
 <details name="faq" open="{{ true }}"><summary><span>How often should I come for a <span style="white-space: nowrap">check-up?</span></span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></summary><p>Every six months suits most people. If your gums or teeth need closer care, we will suggest a shorter gap.</p></details>
 <details name="faq"><summary><span>Does a root canal hurt?</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></summary><p>The area is numbed before we start, so most people feel pressure more than pain. Raise a hand and we stop.</p></details>
 <details name="faq"><summary><span>When should my child first see a dentist?</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></summary><p>When the first tooth comes in, or by their first birthday. Early visits are short and help them feel at ease.</p></details>
-<details name="faq"><summary><span>Will I know the cost before treatment?</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></summary><p>Yes. Contact us for the price, and after your check-up you hear the full cost before anything begins.</p></details>
+<details name="faq"><summary><span>Will I know the cost before treatment?</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></summary><p>Yes. After your check-up you hear the full cost before anything begins.</p></details>
 <details name="faq"><summary><span>Do you see emergencies?</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></summary><p>Yes. For a toothache or a broken tooth, call <a href="tel:+918870886988">+91 88708 86988</a> instead of booking online.</p></details>
 <details name="faq"><summary><span>How can I pay?</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></summary><p>By cash or UPI.</p></details>
 </div>
