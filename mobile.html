@@ -182,8 +182,9 @@ html{scroll-behavior:smooth}
 .lead{margin:0;max-width:30em;font-size:19px;line-height:28px;font-weight:500;color:#35606F;text-wrap:pretty}
 .results h2{margin-bottom:12px}
 .ba-nav{display:none}
-.bas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
-.ba{margin:0}
+.bas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:36px 20px;margin-top:36px}
+.ba{margin:0;grid-column:span var(--s,2)}
+.ba:nth-child(-n+2){--s:3}
 .ba-view{--p:50;--x:calc(34px + (100% - 68px)*var(--p)/100);position:relative;overflow:hidden;aspect-ratio:5/4;border-radius:32px;background:#CFEFF6}
 .ba-view>img,.ba-b,.ba-b img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .ba-b{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
@@ -269,7 +270,7 @@ html{scroll-behavior:smooth}
 .arrows button{display:flex;align-items:center;justify-content:center;width:60px;height:60px;padding:0;border:0;border-radius:30px;background:#CFEFF6;color:#0A3A4F;cursor:pointer}
 .arrows button:last-child{background:#0A7EA4;color:#fff}
 @media (max-width:1080px){.svcs{grid-template-columns:repeat(2,minmax(0,1fr))}.svc,.svc:nth-child(-n+2){grid-column:auto;height:410px}.svc:nth-child(-n+2) .photo{height:auto;aspect-ratio:760/504;-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}.svc:nth-child(-n+2) summary::after{content:none}.svc:nth-child(-n+2) h3{font-size:27px;line-height:30px}.svc:nth-child(-n+2) .blurb{max-width:20em;font-size:16px;line-height:23px}.in{padding:24px}.in blockquote{font-size:17px;line-height:25px}.bento{grid-template-columns:1fr 1fr;grid-template-areas:"family family" "plain room" "smile room" "book book"}.info{grid-template-columns:1fr 1fr}.info .hours{grid-column:span 2;grid-row:auto}.portrait{height:480px}.also{grid-template-columns:minmax(0,1fr);gap:14px}.f-cols{grid-template-columns:repeat(3,minmax(0,1fr))}.f-brand{grid-column:span 2}.half{font-size:56px;line-height:72px}.half img{width:72px;margin:0 30px}}
-@media (max-width:980px){.bas{gap:12px}.ba-line i{width:56px;height:56px}.ba-line img{width:33px}.ba figcaption b{font-size:20px}.ba figcaption{font-size:16px;line-height:23px}.faq{grid-template-columns:minmax(0,1fr)}.revs{--w:min(62%,420px)}.rev{left:calc(50% - var(--w)*1.5 - var(--g))}}
+@media (max-width:980px){.bas{gap:28px 12px}.ba-line i{width:56px;height:56px}.ba-line img{width:33px}.ba figcaption b{font-size:20px}.ba figcaption{font-size:16px;line-height:23px}.faq{grid-template-columns:minmax(0,1fr)}.revs{--w:min(62%,420px)}.rev{left:calc(50% - var(--w)*1.5 - var(--g))}}
 .strip{margin:0 -8px;padding:17px 0}
 .half{font-size:36px;line-height:46px}
 .half img{width:48px;margin:0 18px}
@@ -670,8 +671,26 @@ main .cta-call{animation-delay:.4s}
 </div>
 <figcaption><b>Full set of teeth</b>Worn and missing teeth replaced.</figcaption>
 </figure>
+<figure class="ba">
+<div class="ba-view">
+<img src="img/two-front-after.webp" alt="" width="900" height="720" loading="lazy" decoding="async"><b class="tag">After</b>
+<div class="ba-b"><img src="img/two-front-before.webp" alt="" width="900" height="720" loading="lazy" decoding="async"><b class="tag">Before</b></div>
+<input type="range" min="0" max="100" aria-label="Two front teeth: slide between before and after" onInput="{{ slide }}">
+<div class="ba-line"><i><img src="img/mark.webp" alt="" width="200" height="176" loading="lazy" decoding="async"></i></div>
 </div>
-<div class="ba-nav"><p role="status">1 of 3</p><div class="arrows">
+<figcaption><b>Two front teeth</b>Brown stains gone.</figcaption>
+</figure>
+<figure class="ba">
+<div class="ba-view">
+<img src="img/stained-front-after.webp" alt="" width="900" height="720" loading="lazy" decoding="async"><b class="tag">After</b>
+<div class="ba-b"><img src="img/stained-front-before.webp" alt="" width="900" height="720" loading="lazy" decoding="async"><b class="tag">Before</b></div>
+<input type="range" min="0" max="100" aria-label="Stained front teeth: slide between before and after" onInput="{{ slide }}">
+<div class="ba-line"><i><img src="img/mark.webp" alt="" width="200" height="176" loading="lazy" decoding="async"></i></div>
+</div>
+<figcaption><b>Stained front teeth</b>Stains and gap gone.</figcaption>
+</figure>
+</div>
+<div class="ba-nav"><p role="status">1 of 5</p><div class="arrows">
 <button type="button" class="tap" data-by="-1" aria-label="Previous smile" onClick="{{ turnSmile }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 5l-7 7 7 7"></path></svg></button>
 <button type="button" class="tap" data-by="1" aria-label="Next smile" onClick="{{ turnSmile }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></button>
 </div></div>
