@@ -189,9 +189,8 @@ html{scroll-behavior:smooth}
 .lead{margin:0;max-width:30em;font-size:19px;line-height:28px;font-weight:500;color:#35606F;text-wrap:pretty}
 .results h2{margin-bottom:12px}
 .ba-nav{display:none}
-.bas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:36px 20px;margin-top:36px}
-.ba{margin:0;grid-column:span var(--s,2)}
-.ba:nth-child(-n+2){--s:3}
+.bas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px;margin-top:36px}
+.ba{margin:0}
 .ba-view{--p:50;--x:calc(34px + (100% - 68px)*var(--p)/100);position:relative;overflow:hidden;aspect-ratio:5/4;border-radius:32px;background:#CFEFF6}
 .ba-view>img,.ba-b,.ba-b img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .ba-b{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
@@ -588,8 +587,17 @@ main .cta-call{animation-delay:.4s}
 </div>
 <figcaption><b>Stained front teeth</b>Stains and gap gone.</figcaption>
 </figure>
+<figure class="ba">
+<div class="ba-view">
+<img src="img/upper-two-after.webp" alt="" width="900" height="720" loading="lazy" decoding="async"><b class="tag">After</b>
+<div class="ba-b"><img src="img/upper-two-before.webp" alt="" width="900" height="720" loading="lazy" decoding="async"><b class="tag">Before</b></div>
+<input type="range" min="0" max="100" aria-label="Two upper teeth: slide between before and after" onInput="{{ slide }}">
+<div class="ba-line"><i><img src="img/mark.webp" alt="" width="200" height="176" loading="lazy" decoding="async"></i></div>
 </div>
-<div class="ba-nav"><p role="status">1 of 5</p><div class="arrows">
+<figcaption><b>Two upper teeth</b>Covered with new teeth.</figcaption>
+</figure>
+</div>
+<div class="ba-nav"><p role="status">1 of 6</p><div class="arrows">
 <button type="button" class="tap" data-by="-1" aria-label="Previous smile" onClick="{{ turnSmile }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 5l-7 7 7 7"></path></svg></button>
 <button type="button" class="tap" data-by="1" aria-label="Next smile" onClick="{{ turnSmile }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></button>
 </div></div>
