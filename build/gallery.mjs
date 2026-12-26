@@ -1,9 +1,9 @@
 // Every photo in the gallery, with its label. The clinic still has to approve the labels.
 // n: photos in a row on a wide screen, m: on a tablet. at: which side of a photo to keep when it is cropped. r: shape of the small picture.
 export default [
-{ id: 'clinic', name: 'Our clinic', text: 'The entrance, the reception and the treatment rooms.', n: 5, m: 3, r: '1', photos: [
-  { img: 'clinic-signboard', w: 604, h: 579, at: '50% 8%', t: 'The entrance', d: 'Look for this board on Aarthi Theatre Road.', alt: 'Black Karthik Dental Clinic signboard with a white tooth, above the entrance' },
+{ id: 'clinic', name: 'Our clinic', text: 'The entrance, the reception and the treatment rooms.', n: 3, m: 3, r: '1', photos: [
   { img: 'clinic-reception', w: 1000, h: 614, at: '82% 50%', t: 'Reception', d: 'Where you check in and wait.', alt: 'Reception with a pink desk, a blue sofa and a wooden ceiling' },
+  { img: 'clinic-signboard', w: 604, h: 579, at: '50% 8%', t: 'The entrance', d: 'Look for this board on Aarthi Theatre Road.', alt: 'Black Karthik Dental Clinic signboard with a white tooth, above the entrance' },
   { img: 'clinic-room', w: 889, h: 875, t: 'Treatment room', d: 'Dental chair with its light and X-ray arm.', alt: 'White dental chair beside a window with blinds and a wooden cupboard' },
   { img: 'clinic-room-two', w: 860, h: 1000, t: 'Second treatment room', d: 'Seen from the door.', alt: 'Bright treatment room with a dental chair and tall wooden cupboards' },
   { img: 'clinic-chair', w: 696, h: 1200, t: 'Dental chair', d: 'With a screen beside it to show you your X-rays.', alt: 'White dental chair with a light overhead and a monitor beside it' } ] },

@@ -81,6 +81,9 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 .shots .ba b.tag{margin:0;font-size:14px;line-height:20px;font-weight:600}
 .see{display:inline-flex;align-items:center;min-height:44px;color:#087EA4;font-size:17px;font-weight:600;text-underline-offset:5px}
 .album+.album{padding-top:24px}
+.tabs{display:inline-flex;gap:6px;margin-top:28px;padding:6px;border-radius:32px;background:#EAF8FB}
+.tabs a{display:flex;align-items:center;min-height:48px;padding:0 26px;border-radius:24px;color:#0A3A4F;font-size:17px;font-weight:600;text-decoration:none}
+.tabs a[aria-current]{background:#0A7EA4;color:#fff;text-decoration:none!important}
 .view{box-sizing:border-box;width:min(94vw,980px);max-width:none;max-height:94dvh;padding:16px;border:0;border-radius:32px;background:#fff;color:#0A3A4F;font-family:inherit}
 .view img{display:block;width:100%;height:auto;max-height:calc(94dvh - 150px);object-fit:contain;border-radius:20px;background:#EAF8FB}
 .view>div{display:flex;align-items:center;gap:10px;padding:14px 4px 0}
@@ -135,7 +138,7 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 .note{margin:36px 0 0;max-width:44em;font-size:16px;line-height:25px;font-weight:500;color:#35606F}
 @media (min-width:768px){.results.all .bas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:1080px){.first ol.four{grid-template-columns:repeat(2,minmax(0,1fr))}.points,.way{grid-template-columns:minmax(0,1fr)}.care{grid-template-columns:minmax(0,1fr)}.way>img{height:380px}.more h3{font-size:22px;line-height:26px}}
-@media (min-width:768px) and (max-width:1080px){.shots>:first-child:nth-last-child(5){--r:2.05;grid-column:span 2}}
+@media (min-width:768px){.shots>:first-child:nth-last-child(5){--r:2.05;grid-column:span 2}}
 @media (min-width:768px) and (max-width:900px){.docs{grid-template-columns:minmax(0,1fr)}.docs li{min-height:240px}}
 @media (max-width:767px){
 .root{padding:0 8px 8px}
@@ -217,7 +220,7 @@ const album = (g, title, link, cls) => `<section class="photos ${cls}"${cls === 
 <div class="shots" style="--n: ${g.n}; --m: ${g.m ?? 3}; --r: ${g.r}">${g.photos.map(shot).join('')}</div></section>`;
 const pair = (n) => need([...section('results').matchAll(/<figure class="ba"[\s\S]*?<\/figure>/g)].map((m) => m[0]).find((f) => f.includes(img(n + '-after'))), n).replace(/<figure class="ba"[^>]*>/, '<figure class="ba" data-on>').replace(/<figcaption><b>(.*?)<\/b>(.*?)<\/figcaption>/, '<figcaption><b>$1</b><span>$2</span></figcaption>');
 const work = (t) => {
-  if (t.photos) return album(need(gallery.find((g) => g.id === t.photos), t.photos), t.photos === 'root-canal' ? 'X-rays from our clinic' : 'Photos of our work', ['gallery', 'See all photos'], 'page');
+  if (t.photos) return album(need(gallery.find((g) => g.id === t.photos), t.photos), t.photos === 'root-canal' ? 'X-rays from our clinic' : 'Photos of our work', ['before-and-after', 'See all dental photos'], 'page');
   if (!t.pair) return '';
   const p = need(gallery.flatMap((g) => g.photos).find((x) => x.img === t.photo), t.photo);
   return `<section class="photos page"><div><h2>Photos of our work</h2><p class="lead">Two upper teeth before and after new crowns, and a crown being checked on a model.</p></div><a href="before-and-after.html" class="see">More before and after</a>
@@ -259,7 +262,6 @@ ${section('doctor').replace('<h2 id="doctor-title">', '<h2 id="doctor-title" cla
 <div><dt>We go at your pace</dt><dd>Ask us to stop or slow down at any point.</dd></div>
 </dl></div></section>
 </main>`;
-const results = `<main>${heading(section('results'), 'Before and after').replace('class="results"', 'class="results all"').replace('\n</section>', '\n<p class="note">Every mouth is different, so your result may not look the same. We tell you what to expect before you decide.</p>\n</section>')}</main>`;
 const contact = `<main>${heading(section('visit'), 'Visit the clinic')}
 <section class="way"><img src="${img('clinic-signboard')}" alt="Black Karthik Dental Clinic signboard with a white tooth, above the entrance" width="604" height="579" loading="lazy" decoding="async"><div><h2>Look for this board</h2><dl>
 <div><dt>On the road</dt><dd>We are on Aarthi Theatre Road, near Carnival Cinemas. The name is on the board in English and in Tamil.</dd></div>
@@ -269,9 +271,16 @@ ${section('first-visit')}
 <section class="faq"><div><h2>Before you come</h2><p class="lead">Something else on your mind? Call us and ask.</p></div>
 <div>${ask([['Do you see emergencies?', 'Yes. For a toothache or a broken tooth, call <a href="tel:+918870886988">+91 88708 86988</a> instead of booking online.'], ['Will I know the cost before treatment?', 'Yes. After your check-up you hear the full cost before anything begins.'], ['How can I pay?', 'By cash or UPI.']])}</div></section></main>`;
 
-const photos = `<div class="plain-top"><h1 class="big">Photo gallery</h1><p class="lead">Our clinic, our X-rays and treatment we have done. Tap a photo to enlarge it.</p></div>
-<main>${gallery.map((g) => album(g, g.name, g.more, 'album')).join('\n')}
-<section class="photos album"><div><h2>Before and after</h2><p class="lead">Slide between the two photos of each smile.</p></div><a href="before-and-after.html" class="tap solid">See before and after</a></section></main>`;
+// the gallery is two pages: the clinic, and the dental work
+const top = (h1, lead) => `<div class="plain-top"><h1 class="big">${h1}</h1><p class="lead">${lead}</p>
+<nav aria-label="Photo gallery" class="tabs"><a href="gallery.html">Clinic</a><a href="before-and-after.html">Dental</a></nav></div>`;
+const rooms = gallery.find((g) => g.id === 'clinic');
+const clinicPhotos = `${top('Clinic gallery', `${rooms.text} Tap a photo to enlarge it.`)}
+<main><section class="photos album">
+<div class="shots" style="--n: ${rooms.n}; --m: ${rooms.m}; --r: ${rooms.r}">${rooms.photos.map(shot).join('')}</div></section></main>`;
+const dentalPhotos = `${top('Dental gallery', 'Before and after photos, implants, smile design and root canal X-rays from our own patients.')}
+<main>${section('results').replace('class="results"', 'class="results all"').replace('\n</section>', '\n<p class="note">Every mouth is different, so your result may not look the same. We tell you what to expect before you decide.</p>\n</section>')}
+${gallery.filter((g) => g !== rooms).map((g) => album(g, g.name, g.more, 'album')).join('\n')}</main>`;
 
 // what search engines read: the clinic, the treatment, the questions and where the page sits
 const clinic = JSON.parse(cut(siteHome, '<script type="application/ld+json">', '</script>').slice(35, -9)), plain = (s) => s.replace(/<[^>]+>/g, '');
@@ -285,17 +294,20 @@ const data = (p) => {
 const pages = [
   ...treatments.map((t) => ({ slug: t.slug, title: t.title, name: t.name, desc: t.desc, body: treatment(t), t })),
   { slug: 'doctors', title: 'Our doctors | Karthik Dental, Dindigul', name: 'Our doctors', desc: 'Meet Dr. S. Karthik, MDS, Dr. B. Deepa, BDS and Dr. S. Dwaragesh, MDS at Karthik Dental, Dindigul.', body: doctors },
-  { slug: 'before-and-after', title: 'Before and after photos | Karthik Dental, Dindigul', name: 'Before and after', desc: 'Real before and after photos of patients treated at Karthik Dental, Dindigul.', body: results },
-  { slug: 'gallery', title: 'Photo Gallery: Clinic, X-rays, Smiles | Karthik Dental, Dindigul', name: 'Photo gallery', desc: 'Photos of Karthik Dental in Dindigul: the clinic, a guided implant, smile design and root canal X-rays, each with a label.', body: photos },
+  { slug: 'before-and-after', title: 'Before and After Dental Photos | Karthik Dental, Dindigul', name: 'Dental gallery', desc: 'Before and after photos, a guided implant, smile design and root canal X-rays of patients treated at Karthik Dental, Dindigul.', body: dentalPhotos },
+  { slug: 'gallery', title: 'Clinic Photos: Reception and Rooms | Karthik Dental, Dindigul', name: 'Clinic gallery', desc: 'See inside Karthik Dental in Dindigul: the entrance on Aarthi Theatre Road, the reception and the treatment rooms.', body: clinicPhotos },
   { slug: 'contact', title: 'Contact and opening hours | Karthik Dental, Dindigul', name: 'Contact', desc: 'Address, map, opening hours, phone and WhatsApp for Karthik Dental on Aarthi Theatre Road, Dindigul.', body: contact },
 ];
 const board = (slug) => slug.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join('');
 const slugs = pages.map((p) => p.slug).join('|');
 // links that move within the home page have to lead back to it from here
 const links = (html, p, phoneBoard) => {
+  if (design) html = html.replace(/href="before-and-after\.html#[^"]+"/g, 'href="before-and-after.html"');
   html = html.replace(/href="#(services|clinic|reviews|first-visit|faq|results|visit|doctor)"/g, (m, id) => html.includes(`id="${id}"`) ? m : `href="index.html#${id}"`)
     .replace(/<a href="#"(?= style)/g, '<a href="index.html"').replace(new RegExp(`<a href="${p.slug}\\.html"`, 'g'), '$& aria-current="page"');
   if (!design) return html;
+  // the footer comes from the desktop home, so on a phone board its links need the phone boards
+  if (phoneBoard) html = html.replace(/href="(?!Main|Mobile)([A-Z]\w+?)(Mobile)?\.dc\.html"/g, 'href="$1Mobile.dc.html"');
   return html.replace(/href="index\.html(#[^"]*)?"/g, `href="${phoneBoard ? 'Mobile' : 'Main'}.dc.html"`).replace(new RegExp(`href="(${slugs})\\.html"`, 'g'), (_, s) => `href="${board(s)}${phoneBoard ? 'Mobile' : ''}.dc.html"`);
 };
 const page = (p, phoneBoard) => `<!doctype html>

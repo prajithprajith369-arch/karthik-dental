@@ -297,6 +297,9 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 .shots .ba b.tag{margin:0;font-size:14px;line-height:20px;font-weight:600}
 .see{display:inline-flex;align-items:center;min-height:44px;color:#087EA4;font-size:17px;font-weight:600;text-underline-offset:5px}
 .album+.album{padding-top:24px}
+.tabs{display:inline-flex;gap:6px;margin-top:28px;padding:6px;border-radius:32px;background:#EAF8FB}
+.tabs a{display:flex;align-items:center;min-height:48px;padding:0 26px;border-radius:24px;color:#0A3A4F;font-size:17px;font-weight:600;text-decoration:none}
+.tabs a[aria-current]{background:#0A7EA4;color:#fff;text-decoration:none!important}
 .view{box-sizing:border-box;width:min(94vw,980px);max-width:none;max-height:94dvh;padding:16px;border:0;border-radius:32px;background:#fff;color:#0A3A4F;font-family:inherit}
 .view img{display:block;width:100%;height:auto;max-height:calc(94dvh - 150px);object-fit:contain;border-radius:20px;background:#EAF8FB}
 .view>div{display:flex;align-items:center;gap:10px;padding:14px 4px 0}
@@ -351,7 +354,7 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 .note{margin:36px 0 0;max-width:44em;font-size:16px;line-height:25px;font-weight:500;color:#35606F}
 @media (min-width:768px){.results.all .bas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:1080px){.first ol.four{grid-template-columns:repeat(2,minmax(0,1fr))}.points,.way{grid-template-columns:minmax(0,1fr)}.care{grid-template-columns:minmax(0,1fr)}.way>img{height:380px}.more h3{font-size:22px;line-height:26px}}
-@media (min-width:768px) and (max-width:1080px){.shots>:first-child:nth-last-child(5){--r:2.05;grid-column:span 2}}
+@media (min-width:768px){.shots>:first-child:nth-last-child(5){--r:2.05;grid-column:span 2}}
 @media (min-width:768px) and (max-width:900px){.docs{grid-template-columns:minmax(0,1fr)}.docs li{min-height:240px}}
 @media (max-width:767px){
 .root{padding:0 8px 8px}
@@ -588,7 +591,7 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 </div>
 <div class="f-cols">
 <div class="f-brand"><div><img src="img/mark.webp" alt="" width="200" height="176" loading="lazy" decoding="async"><img src="img/word.webp" alt="Karthik Dental" width="700" height="39" loading="lazy" decoding="async"></div><p>Root canal and implant centre in Dindigul.</p></div>
-<div><h3>Clinic</h3><ul><li><a href="before-and-after.html">Before and after</a></li><li><a href="gallery.html">Photo gallery</a></li><li><a href="index.html#reviews">Reviews</a></li><li><a href="doctors.html">Our doctors</a></li><li><a href="index.html#first-visit">Your first visit</a></li><li><a href="index.html#faq">Common questions</a></li></ul></div>
+<div><h3>Clinic</h3><ul><li><a href="before-and-after.html">Before and after</a></li><li><a href="gallery.html">Clinic gallery</a></li><li><a href="index.html#reviews">Reviews</a></li><li><a href="doctors.html">Our doctors</a></li><li><a href="index.html#first-visit">Your first visit</a></li><li><a href="index.html#faq">Common questions</a></li></ul></div>
 <div><h3>Services</h3><ul><li><a href="dental-implants.html">Dental implants</a></li><li><a href="root-canal.html">Root canal</a></li><li><a href="braces-and-aligners.html">Braces and aligners</a></li><li><a href="cleaning-and-gum-care.html" aria-current="page">Cleaning and gum care</a></li><li><a href="smile-makeover.html">Smile makeover</a></li><li><a href="fillings-crowns-and-extractions.html">Fillings, crowns and extractions</a></li><li><a href="dentures.html">Dentures</a></li><li><a href="kids-dentistry.html">Kids' dentistry</a></li></ul></div>
 <div><h3>Visit us</h3><ul><li>16F, Hope Villa, near Carnival Cinemas, Aarthi Theatre Road, Dindigul 624001</li><li>Mon to Sat<br>9:00 am to 1:30 pm<br>4:00 pm to 8:30 pm</li><li>Sunday<br>10:00 am to 1:30 pm</li></ul></div>
 <div><h3>Contact</h3><ul><li><a href="tel:+918870886988">+91 88708 86988</a></li><li><a href="https://wa.me/918870886988" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Karthik+dental+clinic+Dindigul" target="_blank" rel="noopener">Get directions</a></li></ul></div>
@@ -636,7 +639,7 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 <a href="index.html#clinic" onClick="{{ closeMenu }}" style="display: flex; align-items: center; min-height: 54px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid #CFEFF6">Our clinic</a>
 <a href="doctors.html" style="display: flex; align-items: center; min-height: 54px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid #CFEFF6">Our doctors</a>
 <a href="before-and-after.html" style="display: flex; align-items: center; min-height: 54px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid #CFEFF6">Before and after</a>
-<a href="gallery.html" style="display: flex; align-items: center; min-height: 54px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid #CFEFF6">Photo gallery</a>
+<a href="gallery.html" style="display: flex; align-items: center; min-height: 54px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid #CFEFF6">Clinic gallery</a>
 <a href="contact.html" style="display: flex; align-items: center; min-height: 54px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid #CFEFF6">Contact</a>
 </nav>
 <button type="button" class="tap" onClick="{{ menuBook }}" style="display: flex; align-items: center; justify-content: center; width: 100%; height: 52px; padding: 0; border: 0; border-radius: 26px; background: #0A7EA4; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 20px">Book an appointment</button>
@@ -651,6 +654,8 @@ componentDidMount() { this.reveal(); }
 componentWillUnmount() { this.seen?.disconnect(); }
 // headings and cards rise in as they are reached; what is on screen at the start (the whole page in the canvas view) is left alone
 reveal = () => {
+// the page is drawn after it loads, so the browser misses a link to one of its sections
+if (location.hash.length > 1) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }));
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 const moves = new Map();
 this.seen = new IntersectionObserver((list) => {
