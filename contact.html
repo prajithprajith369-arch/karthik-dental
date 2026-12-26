@@ -6,6 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Address, map, opening hours, phone and WhatsApp for Karthik Dental on Aarthi Theatre Road, Dindigul.">
 <meta name="robots" content="noindex">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Dentist","name":"Karthik Dental","description":"Root canal and implant centre in Dindigul.","telephone":"+91 88708 86988","address":{"@type":"PostalAddress","streetAddress":"16F, Hope Villa, near Carnival Cinemas, Aarthi Theatre Road","addressLocality":"Dindigul","addressRegion":"Tamil Nadu","postalCode":"624001","addressCountry":"IN"},"areaServed":"Dindigul","paymentAccepted":"Cash, UPI","knowsLanguage":["ta","en"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"13:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"16:00","closes":"20:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"10:00","closes":"13:30"}],"employee":[{"@type":"Person","name":"Dr. S. Karthik","honorificSuffix":"MDS","jobTitle":"Endodontist"},{"@type":"Person","name":"Dr. B. Deepa","honorificSuffix":"BDS","jobTitle":"Dentist"},{"@type":"Person","name":"Dr. S. Dwaragesh","honorificSuffix":"MDS","jobTitle":"Orthodontist"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Karthik Dental","item":"index.html"},{"@type":"ListItem","position":2,"name":"Contact"}]}]}
+</script>
 <link rel="icon" href="img/mark.webp">
 <script src="./support.js"></script>
 </head>
@@ -152,6 +155,16 @@ html{scroll-behavior:smooth}
 .lead{margin:0;max-width:30em;font-size:19px;line-height:28px;font-weight:500;color:#35606F;text-wrap:pretty}
 .results h2{margin-bottom:12px}
 .ba-nav{display:none}
+.photos{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 24px;align-items:end;padding:40px clamp(8px,5vw,88px) 48px;scroll-margin-top:16px}
+.photos h2{margin:0 0 12px;font-size:clamp(34px,4vw,54px);line-height:1.05;font-weight:800;letter-spacing:-.045em;text-wrap:balance}
+.shots{grid-column:1/-1;display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:28px 16px}
+.shots figure{margin:0}
+.shots a{color:#0A3A4F;text-decoration:none}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:var(--r,1);object-fit:cover;object-position:var(--at,50% 50%);border-radius:24px;background:#CFEFF6;transition:scale .4s cubic-bezier(.2,.8,.2,1)}
+.shots i{display:block;overflow:hidden;border-radius:24px}
+.shots a:hover img,.shots button:hover img{scale:1.05}
+.shots b{display:block;margin:12px 4px 0;font-size:17px;line-height:23px;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+@media (max-width:1080px){.shots{grid-template-columns:repeat(var(--m,3),minmax(0,1fr))}}
 .bas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px;margin-top:36px}
 .ba{margin:0}
 .ba-view{--p:50;--x:calc(34px + (100% - 68px)*var(--p)/100);position:relative;overflow:hidden;aspect-ratio:5/4;border-radius:32px;background:#CFEFF6}
@@ -265,8 +278,32 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 .top .lead{max-width:24em;font-size:21px;line-height:31px;color:#1F4A5A}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .solid.glass{background:rgba(255,255,255,.72);color:#0A3A4F;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 10px 24px rgba(8,100,134,.12)}
-.points,.care-wrap,.more,.docs-wrap,.way{padding:64px clamp(8px,5vw,88px) 48px}
-.points h2,.care h2,.more h2,.way h2{margin:0 0 28px;max-width:13em;font-size:clamp(34px,4vw,54px);line-height:1.05;font-weight:800;letter-spacing:-.045em;text-wrap:balance}
+.points,.care-wrap,.more,.docs-wrap,.way,.about,.kinds{padding:64px clamp(8px,5vw,88px) 48px}
+.points h2,.care h2,.more h2,.way h2,.about h2,.kinds h2{margin:0 0 28px;max-width:13em;font-size:clamp(34px,4vw,54px);line-height:1.05;font-weight:800;letter-spacing:-.045em;text-wrap:balance}
+.about{display:grid;grid-template-columns:5fr 7fr;gap:20px clamp(32px,6vw,96px);padding-bottom:16px}
+.about h2{margin:0}
+.about p{margin:0 0 18px;max-width:36em;font-size:20px;line-height:31px;font-weight:500;color:#1F4A5A;text-wrap:pretty}
+.kinds dl{margin:0;border-bottom:1px solid #B5E0EB}
+.kinds dl div{display:grid;grid-template-columns:5fr 7fr;gap:6px clamp(32px,6vw,96px);padding:24px 0;border-top:1px solid #B5E0EB}
+.kinds dt{font-size:26px;line-height:32px;font-weight:800;letter-spacing:-.04em;text-wrap:balance}
+.kinds dd{margin:0;max-width:36em;font-size:18px;line-height:28px;font-weight:500;color:#35606F;text-wrap:pretty}
+.photos.page{padding-top:64px}
+.shot-open{display:block;width:100%;padding:0;border:0;overflow:hidden;border-radius:24px;background:none;cursor:zoom-in}
+.shots span{display:block;margin:3px 4px 0;font-size:16px;line-height:23px;font-weight:500;color:#35606F;text-wrap:pretty}
+.shots b,.shots .ba figcaption b{font-weight:800;font-size:19px;line-height:25px}
+.shots .ba figcaption{margin:0}
+.album h2{font-size:clamp(28px,2.8vw,38px)}
+.way dd a{display:inline-block;padding:3px 0;color:#087EA4;font-weight:700}
+.shots .ba b.tag{margin:0;font-size:14px;line-height:20px;font-weight:600}
+.see{display:inline-flex;align-items:center;min-height:44px;color:#087EA4;font-size:17px;font-weight:600;text-underline-offset:5px}
+.album+.album{padding-top:24px}
+.view{box-sizing:border-box;width:min(94vw,980px);max-width:none;max-height:94dvh;padding:16px;border:0;border-radius:32px;background:#fff;color:#0A3A4F;font-family:inherit}
+.view img{display:block;width:100%;height:auto;max-height:calc(94dvh - 150px);object-fit:contain;border-radius:20px;background:#EAF8FB}
+.view>div{display:flex;align-items:center;gap:10px;padding:14px 4px 0}
+.view p{flex:1;margin:0;min-width:0}
+.view b{display:block;font-size:21px;line-height:27px;font-weight:800;letter-spacing:-.03em}
+.view span{display:block;font-size:16px;line-height:23px;font-weight:500;color:#35606F}
+.view button{flex:none;display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border:0;border-radius:24px;background:#CFEFF6;color:#0A3A4F;cursor:pointer}
 .points{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,6vw,96px);align-items:start}
 .points ul{margin:0;padding:0;list-style:none}
 .points>div:first-child li{padding:20px 0;border-top:1px solid #B5E0EB;font-size:21px;line-height:29px;font-weight:600;letter-spacing:-.02em;text-wrap:pretty}
@@ -314,6 +351,7 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 .note{margin:36px 0 0;max-width:44em;font-size:16px;line-height:25px;font-weight:500;color:#35606F}
 @media (min-width:768px){.results.all .bas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:1080px){.first ol.four{grid-template-columns:repeat(2,minmax(0,1fr))}.points,.way{grid-template-columns:minmax(0,1fr)}.care{grid-template-columns:minmax(0,1fr)}.way>img{height:380px}.more h3{font-size:22px;line-height:26px}}
+@media (min-width:768px) and (max-width:1080px){.shots>:first-child:nth-last-child(5){--r:2.05;grid-column:span 2}}
 @media (min-width:768px) and (max-width:900px){.docs{grid-template-columns:minmax(0,1fr)}.docs li{min-height:240px}}
 @media (max-width:767px){
 .root{padding:0 8px 8px}
@@ -383,6 +421,13 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 .results,.first,.faq{padding:40px 8px 32px}
 .lead{margin:0 4px;font-size:17px;line-height:25px}
 .results h2{margin-bottom:10px}
+.photos{grid-template-columns:minmax(0,1fr);gap:20px;padding:24px 8px 32px}
+.photos h2{margin:0 4px 10px;font-size:clamp(30px,8.8vw,40px)}
+.photos>.solid{order:3}
+.shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}
+.shots>:first-child:nth-last-child(odd){--r:3/2;grid-column:1/-1}
+.shots i,.shots img{border-radius:20px}
+.shots b{margin-top:9px;font-size:16px;line-height:21px}
 .bas{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:22px}
 .ba-view{border-radius:24px}
 .ba-line i{width:68px;height:68px}
@@ -436,8 +481,26 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 .top .lead{margin:0;font-size:18px;line-height:27px}
 .go{align-self:stretch;gap:10px;margin-top:22px}
 .go .solid{flex:1 1 100%}
-.points,.care-wrap,.more,.docs-wrap,.way{padding:40px 8px 32px}
-.points h2,.more h2,.way h2{margin:0 4px 18px;font-size:clamp(30px,8.8vw,40px)}
+.points,.care-wrap,.more,.docs-wrap,.way,.about,.kinds{padding:40px 8px 32px}
+.points h2,.more h2,.way h2,.about h2,.kinds h2{margin:0 4px 18px;font-size:clamp(30px,8.8vw,40px)}
+.about{grid-template-columns:minmax(0,1fr);gap:16px;padding-bottom:8px}
+.about h2{margin:0 4px}
+.about p{margin:0 4px 14px;font-size:17px;line-height:27px}
+.kinds dl div{grid-template-columns:minmax(0,1fr);margin:0 4px;padding:17px 0 18px}
+.kinds dt{font-size:21px;line-height:27px}
+.kinds dd{font-size:16px;line-height:25px}
+.photos.page{padding-top:40px}
+.shot-open{border-radius:20px}
+.shots b,.shots .ba figcaption b{font-size:17px;line-height:22px}
+.album h2{font-size:28px}
+.shots span{font-size:15px;line-height:21px}
+.shots.wide{grid-template-columns:minmax(0,1fr)}
+.see{margin-left:4px}
+.album+.album{padding-top:12px}
+.view{padding:10px;border-radius:28px}
+.view>div{flex-wrap:wrap;gap:8px;padding:12px 4px 2px}
+.view p{flex:1 0 100%}
+.view button:nth-of-type(3){margin-left:auto}
 .points{gap:28px}
 .points>div:first-child li{margin:0 4px;padding:15px 0;font-size:18px;line-height:25px}
 .deep{padding:26px 22px;border-radius:24px}
@@ -504,6 +567,10 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 </div>
 <div id="map" class="map"><iframe src="https://maps.google.com/maps?q=Karthik%20dental%20clinic%20Dindigul&amp;ll=10.3657495,77.9822296&amp;z=16&amp;output=embed" title="Map showing Karthik Dental on Aarthi Theatre Road, Dindigul" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
 </section>
+<section class="way"><img src="img/clinic-signboard.webp" alt="Black Karthik Dental Clinic signboard with a white tooth, above the entrance" width="604" height="579" loading="lazy" decoding="async"><div><h2>Look for this board</h2><dl>
+<div><dt>On the road</dt><dd>We are on Aarthi Theatre Road, near Carnival Cinemas. The name is on the board in English and in Tamil.</dd></div>
+<div><dt>Cannot find us?</dt><dd>Call <a href="tel:+918870886988">+91 88708 86988</a> and we will guide you.</dd></div>
+</dl></div></section>
 <section id="first-visit" aria-labelledby="first-title" class="first">
 <h2 id="first-title">Your first visit</h2>
 <ol>
@@ -523,7 +590,7 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 </div>
 <div class="f-cols">
 <div class="f-brand"><div><img src="img/mark.webp" alt="" width="200" height="176" loading="lazy" decoding="async"><img src="img/word.webp" alt="Karthik Dental" width="700" height="39" loading="lazy" decoding="async"></div><p>Root canal and implant centre in Dindigul.</p></div>
-<div><h3>Clinic</h3><ul><li><a href="before-and-after.html">Before and after</a></li><li><a href="index.html#reviews">Reviews</a></li><li><a href="doctors.html">Our doctors</a></li><li><a href="#first-visit">Your first visit</a></li><li><a href="index.html#faq">Common questions</a></li></ul></div>
+<div><h3>Clinic</h3><ul><li><a href="before-and-after.html">Before and after</a></li><li><a href="gallery.html">Photo gallery</a></li><li><a href="index.html#reviews">Reviews</a></li><li><a href="doctors.html">Our doctors</a></li><li><a href="#first-visit">Your first visit</a></li><li><a href="index.html#faq">Common questions</a></li></ul></div>
 <div><h3>Services</h3><ul><li><a href="dental-implants.html">Dental implants</a></li><li><a href="root-canal.html">Root canal</a></li><li><a href="braces-and-aligners.html">Braces and aligners</a></li><li><a href="cleaning-and-gum-care.html">Cleaning and gum care</a></li><li><a href="smile-makeover.html">Smile makeover</a></li><li><a href="fillings-crowns-and-extractions.html">Fillings, crowns and extractions</a></li><li><a href="dentures.html">Dentures</a></li><li><a href="kids-dentistry.html">Kids' dentistry</a></li></ul></div>
 <div><h3>Visit us</h3><ul><li>16F, Hope Villa, near Carnival Cinemas, Aarthi Theatre Road, Dindigul 624001</li><li>Mon to Sat<br>9:00 am to 1:30 pm<br>4:00 pm to 8:30 pm</li><li>Sunday<br>10:00 am to 1:30 pm</li></ul></div>
 <div><h3>Contact</h3><ul><li><a href="tel:+918870886988">+91 88708 86988</a></li><li><a href="https://wa.me/918870886988" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Karthik+dental+clinic+Dindigul" target="_blank" rel="noopener">Get directions</a></li></ul></div>
@@ -571,6 +638,7 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 <a href="index.html#clinic" onClick="{{ closeMenu }}" style="display: flex; align-items: center; min-height: 54px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid #CFEFF6">Our clinic</a>
 <a href="doctors.html" style="display: flex; align-items: center; min-height: 54px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid #CFEFF6">Our doctors</a>
 <a href="before-and-after.html" style="display: flex; align-items: center; min-height: 54px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid #CFEFF6">Before and after</a>
+<a href="gallery.html" style="display: flex; align-items: center; min-height: 54px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid #CFEFF6">Photo gallery</a>
 <a href="contact.html" aria-current="page" style="display: flex; align-items: center; min-height: 54px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid #CFEFF6">Contact</a>
 </nav>
 <button type="button" class="tap" onClick="{{ menuBook }}" style="display: flex; align-items: center; justify-content: center; width: 100%; height: 52px; padding: 0; border: 0; border-radius: 26px; background: #0A7EA4; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 20px">Book an appointment</button>
@@ -595,7 +663,7 @@ if (e.boundingClientRect.bottom < 0) return a.cancel();
 a.effect.updateTiming({ delay: Math.min(i++, 5) * 90 }); a.play();
 });
 }, { root: document, rootMargin: '1000000px 0px -8% 0px' });
-document.querySelectorAll('section h2, .points li, .deep, .care, .more a, .docs li, .way > *, .lead, .svc, .ba, .ba-nav, .revs, .arrows, .bento article, .portrait, .bio > *, .first li, .faq details, .info > *, .map, .map-card, .f-top > *, .f-cols > *').forEach((el) => {
+document.querySelectorAll('section h2, .points li, .deep, .kinds dl div, .care, .more a, .docs li, .way > *, .lead, .svc, .ba, .ba-nav, .revs, .arrows, .bento article, .portrait, .bio > *, .first li, .faq details, .shots > *, .info > *, .map, .map-card, .f-top > *, .f-cols > *').forEach((el) => {
 if (el.getBoundingClientRect().top < innerHeight || moves.has(el.parentElement)) return;
 const a = el.animate([{ offset: 0, opacity: 0, translate: el.matches('.portrait') ? '-40px 0' : '0 36px' }], { duration: 800, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
 a.pause(); moves.set(el, a); this.seen.observe(el);
@@ -613,6 +681,16 @@ day.min = d.toLocaleDateString('en-CA'); if (!day.value || day.value < day.min) 
 };
 bookService = (e) => { const s = e.currentTarget.dataset.service; this.openBook(); setTimeout(() => { if (this.form) this.form.elements.treatment.value = s; }); };
 bookDoctor = (e) => { const d = e.currentTarget.dataset.doctor; this.openBook(); setTimeout(() => { if (this.form) this.form.elements.doctor.value = d; }); };
+shots = () => [...document.querySelectorAll('.shot-open')];
+zoom = (e) => { this.shown = this.shots().indexOf(e.currentTarget); this.show(); if (!this.view.open) this.view.showModal(); };
+turnShot = (e) => { const n = this.shots().length; this.shown = (this.shown + Number(e.currentTarget.dataset.by) + n) % n; this.show(); };
+show = () => {
+const f = this.shots()[this.shown].closest('figure'), a = f.querySelector('img'), b = this.view.querySelector('img');
+b.src = a.src; b.alt = a.alt; b.width = a.getAttribute('width'); b.height = a.getAttribute('height');
+this.view.querySelector('b').textContent = f.querySelector('b').textContent; this.view.querySelector('span').textContent = f.querySelector('span').textContent;
+};
+viewRef = (el) => { this.view = el; };
+closeView = () => this.view.close();
 slide = (e) => e.currentTarget.parentElement.style.setProperty('--p', e.currentTarget.value);
 turnSmile = (e) => {
 const box = e.currentTarget.closest('.results'), all = [...box.querySelectorAll('.ba')], n = all.length;
@@ -645,8 +723,8 @@ const wa = 'https://wa.me/918870886988?text=' + encodeURIComponent(text);
 window.open(wa, '_blank', 'noopener'); this.setState({ sent: true, wa });
 };
 renderVals() {
-const { bookRef, menuRef, formRef, slide, turnSmile, bookService, bookDoctor, back, next, times, openBook, closeBook, openMenu, closeMenu, menuBook, backdrop } = this;
-return { bookRef, menuRef, formRef, slide, turnSmile, bookService, bookDoctor, back, next, times, openBook, closeBook, openMenu, closeMenu, menuBook, backdrop, sent: this.state.sent, wa: this.state.wa, sum: this.state.sum, step: String(this.state.step), nextLabel: ['Choose a time', 'Your details', 'Review', 'Send on WhatsApp'][this.state.step - 1], cur1: this.state.step === 1 ? 'step' : 'false', cur2: this.state.step === 2 ? 'step' : 'false', cur3: this.state.step === 3 ? 'step' : 'false', cur4: this.state.step === 4 ? 'step' : 'false', notSent: !this.state.sent };
+const { bookRef, menuRef, formRef, slide, turnSmile, bookService, bookDoctor, zoom, turnShot, viewRef, closeView, back, next, times, openBook, closeBook, openMenu, closeMenu, menuBook, backdrop } = this;
+return { bookRef, menuRef, formRef, slide, turnSmile, bookService, bookDoctor, zoom, turnShot, viewRef, closeView, back, next, times, openBook, closeBook, openMenu, closeMenu, menuBook, backdrop, sent: this.state.sent, wa: this.state.wa, sum: this.state.sum, step: String(this.state.step), nextLabel: ['Choose a time', 'Your details', 'Review', 'Send on WhatsApp'][this.state.step - 1], cur1: this.state.step === 1 ? 'step' : 'false', cur2: this.state.step === 2 ? 'step' : 'false', cur3: this.state.step === 3 ? 'step' : 'false', cur4: this.state.step === 4 ? 'step' : 'false', notSent: !this.state.sent };
 }
 }
 </script>

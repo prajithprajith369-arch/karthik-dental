@@ -2,10 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Karthik Dental | Root Canal and Implant Centre, Dindigul</title>
+<title>Dental Clinic in Dindigul, Tamil Nadu | Karthik Dental</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Karthik Dental, root canal and implant centre on Aarthi Theatre Road, Dindigul. Call +91 88708 86988.">
+<meta name="description" content="Dental clinic in Dindigul for root canal, implants, braces, gum care and kids. Three dentists, open seven days a week. Call +91 88708 86988.">
 <meta name="robots" content="noindex">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dentist","name":"Karthik Dental","description":"Root canal and implant centre in Dindigul.","telephone":"+91 88708 86988","address":{"@type":"PostalAddress","streetAddress":"16F, Hope Villa, near Carnival Cinemas, Aarthi Theatre Road","addressLocality":"Dindigul","addressRegion":"Tamil Nadu","postalCode":"624001","addressCountry":"IN"},"areaServed":"Dindigul","paymentAccepted":"Cash, UPI","knowsLanguage":["ta","en"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"13:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"16:00","closes":"20:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"10:00","closes":"13:30"}],"employee":[{"@type":"Person","name":"Dr. S. Karthik","honorificSuffix":"MDS","jobTitle":"Endodontist"},{"@type":"Person","name":"Dr. B. Deepa","honorificSuffix":"BDS","jobTitle":"Dentist"},{"@type":"Person","name":"Dr. S. Dwaragesh","honorificSuffix":"MDS","jobTitle":"Orthodontist"}]}
+</script>
 <link rel="icon" href="img/mark.webp">
 <script>
 // phones and wider screens each get their own page
@@ -184,6 +187,16 @@ html{scroll-behavior:smooth}
 .lead{margin:0;max-width:30em;font-size:19px;line-height:28px;font-weight:500;color:#35606F;text-wrap:pretty}
 .results h2{margin-bottom:12px}
 .ba-nav{display:none}
+.photos{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 24px;align-items:end;padding:40px clamp(8px,5vw,88px) 48px;scroll-margin-top:16px}
+.photos h2{margin:0 0 12px;font-size:clamp(34px,4vw,54px);line-height:1.05;font-weight:800;letter-spacing:-.045em;text-wrap:balance}
+.shots{grid-column:1/-1;display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:28px 16px}
+.shots figure{margin:0}
+.shots a{color:#0A3A4F;text-decoration:none}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:var(--r,1);object-fit:cover;object-position:var(--at,50% 50%);border-radius:24px;background:#CFEFF6;transition:scale .4s cubic-bezier(.2,.8,.2,1)}
+.shots i{display:block;overflow:hidden;border-radius:24px}
+.shots a:hover img,.shots button:hover img{scale:1.05}
+.shots b{display:block;margin:12px 4px 0;font-size:17px;line-height:23px;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+@media (max-width:1080px){.shots{grid-template-columns:repeat(var(--m,3),minmax(0,1fr))}}
 .bas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px;margin-top:36px}
 .ba{margin:0}
 .ba-view{--p:50;--x:calc(34px + (100% - 68px)*var(--p)/100);position:relative;overflow:hidden;aspect-ratio:5/4;border-radius:32px;background:#CFEFF6}
@@ -339,6 +352,13 @@ html{scroll-behavior:smooth}
 .results,.first,.faq{padding:40px 8px 32px}
 .lead{margin:0 4px;font-size:17px;line-height:25px}
 .results h2{margin-bottom:10px}
+.photos{grid-template-columns:minmax(0,1fr);gap:20px;padding:24px 8px 32px}
+.photos h2{margin:0 4px 10px;font-size:clamp(30px,8.8vw,40px)}
+.photos>.solid{order:3}
+.shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}
+.shots>:first-child:nth-last-child(odd){--r:3/2;grid-column:1/-1}
+.shots i,.shots img{border-radius:20px}
+.shots b{margin-top:9px;font-size:16px;line-height:21px}
 .bas{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:22px}
 .ba-view{border-radius:24px}
 .ba-line i{width:68px;height:68px}
@@ -705,6 +725,19 @@ main .cta-call{animation-delay:.4s}
 <button type="button" class="tap" data-by="1" aria-label="Next smile" onClick="{{ turnSmile }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></button>
 </div></div>
 </section>
+<section id="photos" aria-labelledby="photos-title" class="photos">
+<div><h2 id="photos-title">Photos from our clinic</h2>
+<p class="lead">Our rooms, our X-rays and work we have done.</p></div>
+<a href="gallery.html" class="tap solid">View more</a>
+<div class="shots">
+<a href="gallery.html" style="--at: 82% 50%"><i><img src="img/clinic-reception.webp" alt="" width="1000" height="614" loading="lazy" decoding="async"></i><b>Our reception</b></a>
+<a href="gallery.html"><i><img src="img/clinic-room.webp" alt="" width="889" height="875" loading="lazy" decoding="async"></i><b>Treatment room</b></a>
+<a href="gallery.html"><i><img src="img/implant-guide.webp" alt="" width="538" height="365" loading="lazy" decoding="async"></i><b>Guide for an implant</b></a>
+<a href="gallery.html"><i><img src="img/implant-crown-model.webp" alt="" width="1000" height="671" loading="lazy" decoding="async"></i><b>Crown on a model</b></a>
+<a href="gallery.html"><i><img src="img/smile-close.webp" alt="" width="1000" height="481" loading="lazy" decoding="async"></i><b>Smile design</b></a>
+<a href="gallery.html"><i><img src="img/xray-split-canals.webp" alt="" width="721" height="1000" loading="lazy" decoding="async"></i><b>Root canal X-ray</b></a>
+</div>
+</section>
 <section id="reviews" aria-labelledby="reviews-title" class="reviews">
 <h2 id="reviews-title">What our patients say</h2>
 <div ref="{{ revsRef }}" class="revs" onPointerDown="{{ swipeStart }}" onPointerUp="{{ swipeEnd }}">
@@ -754,7 +787,7 @@ main .cta-call{animation-delay:.4s}
 <div class="bento">
 <article class="b-family"><img src="img/b-welcome.webp" alt="" width="760" height="504" class="bg" decoding="async"><div><h3>A warm welcome for everyone</h3><p>Come in for a check-up or a toothache, and we take it from there.</p></div><img src="img/triob.webp" alt="" width="900" height="516" loading="lazy" decoding="async"></article>
 <article class="b-plain"><img src="img/b-plan.webp" alt="" width="760" height="504" class="bg" decoding="async"><h3>You hear the plan first</h3><p>We explain what we found, your options and the cost before we start.</p></article>
-<article class="b-room"><img src="img/room2b.webp" alt="Treatment room with a dental chair" width="800" height="1162" loading="lazy" decoding="async"><h3>Clean, calm treatment rooms</h3></article>
+<article class="b-room"><img src="img/clinic-chair.webp" alt="Treatment room with a dental chair" width="696" height="1200" loading="lazy" decoding="async"><h3>Clean, calm treatment rooms</h3></article>
 <article class="b-smile"><img src="img/b-calm.webp" alt="" width="760" height="504" class="bg" decoding="async"><h3>Gentle, at your pace</h3><p>Ask us to stop or slow down at any point.</p></article>
 <article class="b-book"><img src="img/b-phone.webp" alt="" width="760" height="504" class="bg" decoding="async"><div><h3>Book in under a minute</h3><p>Pick a treatment and a day. We call you back to confirm.</p><button type="button" class="tap solid" onClick="{{ openBook }}">Book an appointment</button></div></article>
 </div>
@@ -811,7 +844,7 @@ main .cta-call{animation-delay:.4s}
 </div>
 <div class="f-cols">
 <div class="f-brand"><div><img src="img/mark.webp" alt="" width="200" height="176" loading="lazy" decoding="async"><img src="img/word.webp" alt="Karthik Dental" width="700" height="39" loading="lazy" decoding="async"></div><p>Root canal and implant centre in Dindigul.</p></div>
-<div><h3>Clinic</h3><ul><li><a href="before-and-after.html">Before and after</a></li><li><a href="#reviews">Reviews</a></li><li><a href="doctors.html">Our doctors</a></li><li><a href="#first-visit">Your first visit</a></li><li><a href="#faq">Common questions</a></li></ul></div>
+<div><h3>Clinic</h3><ul><li><a href="before-and-after.html">Before and after</a></li><li><a href="gallery.html">Photo gallery</a></li><li><a href="#reviews">Reviews</a></li><li><a href="doctors.html">Our doctors</a></li><li><a href="#first-visit">Your first visit</a></li><li><a href="#faq">Common questions</a></li></ul></div>
 <div><h3>Services</h3><ul><li><a href="dental-implants.html">Dental implants</a></li><li><a href="root-canal.html">Root canal</a></li><li><a href="braces-and-aligners.html">Braces and aligners</a></li><li><a href="cleaning-and-gum-care.html">Cleaning and gum care</a></li><li><a href="smile-makeover.html">Smile makeover</a></li><li><a href="fillings-crowns-and-extractions.html">Fillings, crowns and extractions</a></li><li><a href="dentures.html">Dentures</a></li><li><a href="kids-dentistry.html">Kids' dentistry</a></li></ul></div>
 <div><h3>Visit us</h3><ul><li>16F, Hope Villa, near Carnival Cinemas, Aarthi Theatre Road, Dindigul 624001</li><li>Mon to Sat<br>9:00 am to 1:30 pm<br>4:00 pm to 8:30 pm</li><li>Sunday<br>10:00 am to 1:30 pm</li></ul></div>
 <div><h3>Contact</h3><ul><li><a href="tel:+918870886988">+91 88708 86988</a></li><li><a href="https://wa.me/918870886988" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Karthik+dental+clinic+Dindigul" target="_blank" rel="noopener">Get directions</a></li></ul></div>
@@ -859,6 +892,7 @@ main .cta-call{animation-delay:.4s}
 <a href="#clinic" onClick="{{ closeMenu }}" style="display: flex; align-items: center; min-height: 54px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid #CFEFF6">Our clinic</a>
 <a href="doctors.html" style="display: flex; align-items: center; min-height: 54px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid #CFEFF6">Our doctors</a>
 <a href="before-and-after.html" style="display: flex; align-items: center; min-height: 54px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid #CFEFF6">Before and after</a>
+<a href="gallery.html" style="display: flex; align-items: center; min-height: 54px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid #CFEFF6">Photo gallery</a>
 <a href="contact.html" style="display: flex; align-items: center; min-height: 54px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid #CFEFF6">Contact</a>
 </nav>
 <button type="button" class="tap" onClick="{{ menuBook }}" style="display: flex; align-items: center; justify-content: center; width: 100%; height: 52px; padding: 0; border: 0; border-radius: 26px; background: #0A7EA4; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 20px">Book an appointment</button>
@@ -884,7 +918,7 @@ if (e.boundingClientRect.bottom < 0) return a.cancel();
 a.effect.updateTiming({ delay: Math.min(i++, 5) * 90 }); a.play();
 });
 }, { root: document, rootMargin: '1000000px 0px -8% 0px' });
-document.querySelectorAll('section h2, .lead, .svc, .ba, .ba-nav, .revs, .arrows, .bento article, .portrait, .bio > *, .first li, .faq details, .info > *, .map, .map-card, .f-top > *, .f-cols > *').forEach((el) => {
+document.querySelectorAll('section h2, .lead, .svc, .ba, .ba-nav, .revs, .arrows, .bento article, .portrait, .bio > *, .first li, .faq details, .shots > *, .info > *, .map, .map-card, .f-top > *, .f-cols > *').forEach((el) => {
 if (el.getBoundingClientRect().top < innerHeight || moves.has(el.parentElement)) return;
 const a = el.animate([{ offset: 0, opacity: 0, translate: el.matches('.portrait') ? '-40px 0' : '0 36px' }], { duration: 800, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
 a.pause(); moves.set(el, a); this.seen.observe(el);
