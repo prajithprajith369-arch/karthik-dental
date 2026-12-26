@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://prajithprajith369-arch.github.io/karthik-dental/sitemap.xml

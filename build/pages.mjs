@@ -2,12 +2,17 @@
 // Site:   node build/pages.mjs
 // Design: node build/pages.mjs <folder holding Main.dc.html and Mobile.dc.html>
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-import treatments from './treatments.mjs'; import seo from './seo.mjs'; import gallery from './gallery.mjs';
+import treatments from './treatments.mjs'; import seo from './seo.mjs'; import gallery from './gallery.mjs'; import subs from './subservices.mjs'; import areas, { best } from './areas.mjs'; import alts from './alts.mjs'; import guide from './guide.mjs'; import local from './guide-areas.mjs'; import { chart, facts, worth, sources, css as chartCss, cssPhone } from './charts.mjs';
+// The address of the site. Change it here on launch day, and set live to true to let search engines in.
+const base = 'https://prajithprajith369-arch.github.io/karthik-dental/', live = false;
 const site = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), design = process.argv[2];
 const read = (dir, f) => fs.readFileSync(path.join(dir, f), 'utf8').replace(/\r\n/g, '\n');
 const need = (v, what) => { if (!v) throw new Error('not found on the home page: ' + what); return v; };
 const cut = (s, a, b, what = a) => { const i = s.indexOf(a), j = s.indexOf(b, i + a.length); need(i >= 0 && j >= 0, what); return s.slice(i, j + b.length); };
-const siteHome = read(site, 'index.html'), sitePhone = read(site, 'mobile.html');
+// site addresses have no .html at the end; in here they do, so that every rule below can find them
+const dotted = (s) => s.replace(/href="\.\/(#[^"]*)?"/g, 'href="index.html$1"').replace(/href="([a-z][a-z0-9-]+)(#[^"]*)?"/g, 'href="$1.html$2"');
+const clean = (s) => s.replace(/href="index\.html(#[^"]*)?"/g, 'href="./$1"').replace(/href="([a-z][a-z0-9-]+)\.html(#[^"]*)?"/g, 'href="$1$2"');
+const siteHome = dotted(read(site, 'index.html')), sitePhone = dotted(read(site, 'mobile.html'));
 const home = design ? read(design, 'Main.dc.html') : siteHome, phone = design ? read(design, 'Mobile.dc.html') : sitePhone;
 
 // pictures: the design keeps them under other addresses, in the same order as the site
@@ -18,6 +23,13 @@ if (design) for (const [a, b] of [[siteHome, home], [sitePhone, phone]]) {
   x.forEach((p, i) => pics.set(p, y[i]));
 }
 if (design) for (const [n, id] of Object.entries(JSON.parse(read(design, 'pictures.json')))) pics.set(`img/${n}.webp`, '/_blob/' + id);
+// alt text and a title for every picture that shows something. Logos, faces and backgrounds stay silent.
+const known = new Map();
+const label = (html) => {
+  if (!known.size) for (const [n, a] of [...Object.entries(alts), ...gallery.flatMap((g) => g.photos).map((p) => [p.img, p.alt])]) known.set(img(n), a);
+  return html.replace(/<figure class="ba"[\s\S]*?<\/figure>/g, (f) => { const what = need(f.match(/<figcaption><b>(.*?)<\/b>/), 'caption')[1]; let i = 0; return f.replace(/(<img src="[^"]+" alt=)""(?= width="900")/g, (_, a) => `${a}"${what}, ${i++ ? 'before' : 'after'} treatment"`); })
+    .replace(/<img\b[^>]*>/g, (t) => { const a = known.get(t.match(/src="([^"]+)"/)?.[1]); if (a) t = t.replace(/alt=""/, `alt="${esc(a)}"`); const now = t.match(/ alt="([^"]+)"/)?.[1]; return now && !t.includes(' title=') ? t.replace(/ alt="[^"]+"/, `$& title="${now}"`) : t; });
+};
 const img = (n) => design ? need(pics.get(`img/${n}.webp`), n) : `img/${n}.webp`;
 
 // pieces of the home page
@@ -35,7 +47,7 @@ let logic = cut(home, 'class Component', '\n</script>').replace('\n</script>', '
 const drop = (a, b) => { const i = logic.indexOf(a), j = logic.indexOf(b); need(i >= 0 && j > i, a); logic = logic.slice(0, i) + logic.slice(j); };
 drop('timers = [];', 'componentDidMount'); drop('componentDidMount', '// headings and cards rise'); drop('stripRef =', 'bookRef ='); drop('trioRef =', 'openBook ='); drop('revsRef =', 'closeBook =');
 logic = logic.replace('// headings and cards rise', 'componentDidMount() { this.reveal(); }\ncomponentWillUnmount() { this.seen?.disconnect(); }\n// headings and cards rise')
-  .replace("'section h2, ", "'section h2, .points li, .deep, .kinds dl div, .care, .more a, .docs li, .way > *, ")
+  .replace("'section h2, ", "'section h2, .points li, .deep, .kinds dl div, .plot, .worth li, .care, .more a, .docs li, .way > *, ")
   .replace('slide = (e)', `bookDoctor = (e) => { const d = e.currentTarget.dataset.doctor; this.openBook(); setTimeout(() => { if (this.form) this.form.elements.doctor.value = d; }); };\nshots = () => [...document.querySelectorAll('.shot-open')];
 zoom = (e) => { this.shown = this.shots().indexOf(e.currentTarget); this.show(); if (!this.view.open) this.view.showModal(); };
 turnShot = (e) => { const n = this.shots().length; this.shown = (this.shown + Number(e.currentTarget.dataset.by) + n) % n; this.show(); };
@@ -136,8 +148,41 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 .way dd{margin:6px 0 0;font-size:18px;line-height:27px;font-weight:500;color:#35606F}
 .results.all{padding-top:40px}
 .note{margin:36px 0 0;max-width:44em;font-size:16px;line-height:25px;font-weight:500;color:#35606F}
+.crumbs{margin:0 0 10px;padding:0 clamp(8px,5vw,88px);font-size:15px;line-height:22px;font-weight:500;color:#35606F}
+.crumbs a{display:inline-block;padding:5px 0;color:#087EA4;text-underline-offset:4px}
+.crumbs span{margin:0 8px}
+.mid{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:540px;padding:64px clamp(24px,6vw,120px);border-radius:32px;background:#CFEFF6;text-align:center}
+.mid .kind{margin:0 0 16px;font-size:17px;line-height:25px;font-weight:600;color:#0B5F8A;text-wrap:balance}
+.mid .big{max-width:13em}
+.mid .lead{max-width:30em;margin:0;font-size:22px;line-height:32px;color:#1F4A5A;text-wrap:balance}
+.mid .go{justify-content:center}
+.far{display:grid;grid-template-columns:5fr 7fr;gap:28px clamp(32px,6vw,96px);align-items:start;padding:64px clamp(8px,5vw,88px) 48px}
+.far h2,.tree h2{margin:0 0 18px;font-size:clamp(34px,4vw,54px);line-height:1.05;font-weight:800;letter-spacing:-.045em;text-wrap:balance}
+.far .solid{margin-top:22px}
+.far ul,.tree ul{margin:0;padding:0;list-style:none}
+.far li{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:18px 0;border-top:1px solid #B5E0EB;font-size:21px;line-height:29px;font-weight:600;letter-spacing:-.02em}
+.far li:last-child{border-bottom:1px solid #B5E0EB}
+.far b{flex:none;font-size:30px;line-height:32px;font-weight:800;letter-spacing:-.045em;color:#087EA4;font-variant-numeric:tabular-nums}
+.far li a{padding:4px 0;color:#0A3A4F;text-underline-offset:5px}
+.far .small{margin:16px 0 0;font-size:15px;line-height:23px;font-weight:500;color:#35606F}
+.close{display:flex;flex-wrap:wrap;gap:10px 12px;margin:28px 0 0;padding:0;list-style:none}
+.close a,.under a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:24px;background:#CFEFF6;color:#0A3A4F;font-size:17px;font-weight:600;text-decoration:none}
+.close a:hover{background:#B5E0EB}
+.kinds dd a,.about a{padding:4px 0;color:#087EA4;font-weight:600;text-underline-offset:4px}
+.kinds dd p{margin:10px 0 0;padding:12px 18px;border-radius:20px;background:#EAF8FB;color:#0A3A4F}
+.under{padding:64px clamp(8px,5vw,88px) 0}
+.under ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin:0;padding:0;list-style:none}
+.under h2{margin:0 0 28px;font-size:clamp(34px,4vw,54px);line-height:1.05;font-weight:800;letter-spacing:-.045em}
+.under a{position:relative;box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:column;align-items:flex-start;padding:28px 84px 28px 28px;border-radius:32px;font-size:18px;line-height:27px;font-weight:500;color:#1F4A5A}
+.under h3{margin:0 0 6px;font-size:26px;line-height:31px;font-weight:800;letter-spacing:-.04em;color:#0A3A4F}
+.under i{position:absolute;right:22px;bottom:22px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:22px;background:#0A7EA4;color:#fff}
+.tree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px clamp(24px,4vw,64px);padding:40px clamp(8px,5vw,88px) 56px}
+.tree h2{margin:0 0 10px;font-size:26px;line-height:31px;letter-spacing:-.04em}
+.tree a{display:inline-block;padding:8px 0;color:#0A3A4F;font-size:18px;line-height:26px;font-weight:500;text-underline-offset:5px}
+.tree h2 a{padding:4px 0;font-size:inherit;line-height:inherit;font-weight:inherit}
+${chartCss.trim()}
 @media (min-width:768px){.results.all .bas{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:1080px){.first ol.four{grid-template-columns:repeat(2,minmax(0,1fr))}.points,.way{grid-template-columns:minmax(0,1fr)}.care{grid-template-columns:minmax(0,1fr)}.way>img{height:380px}.more h3{font-size:22px;line-height:26px}}
+@media (max-width:1080px){.first ol.four{grid-template-columns:repeat(2,minmax(0,1fr))}.points,.way,.far{grid-template-columns:minmax(0,1fr)}.tree{grid-template-columns:repeat(2,minmax(0,1fr))}.care{grid-template-columns:minmax(0,1fr)}.way>img{height:380px}.more h3{font-size:22px;line-height:26px}}
 @media (min-width:768px){.shots>:first-child:nth-last-child(5){--r:2.05;grid-column:span 2}}
 @media (min-width:768px) and (max-width:900px){.docs{grid-template-columns:minmax(0,1fr)}.docs li{min-height:240px}}
 @media (max-width:767px){
@@ -204,14 +249,37 @@ ${small}
 .way dt{font-size:21px;line-height:27px}
 .way dd{font-size:16px;line-height:24px}
 .results.all{padding-top:18px}
+.crumbs{margin-bottom:6px;padding:0 12px;font-size:14px}
+.crumbs a{padding:9px 0}
+.mid{min-height:0;padding:44px 18px 40px;border-radius:28px}
+.mid .kind{margin-bottom:12px;font-size:15px;line-height:22px}
+.mid .lead{font-size:18px;line-height:27px}
+.far,.under{padding:40px 8px 24px}
+.far{gap:18px}
+.far h2,.under h2{margin:0 4px 14px;font-size:clamp(30px,8.8vw,40px)}
+.far .lead,.far .small{margin-left:4px;margin-right:4px}
+.far .solid{width:100%}
+.far li{margin:0 4px;padding:14px 0;gap:16px;font-size:18px;line-height:25px}
+.far b{font-size:24px}
+.close{gap:8px;margin:20px 4px 0}
+.under ul{gap:10px}
+.under a{padding:20px 74px 20px 20px;border-radius:24px;font-size:16px;line-height:24px}
+.under h3{font-size:22px;line-height:27px}
+.tree{grid-template-columns:minmax(0,1fr);gap:30px;padding:26px 12px 36px}
 .note{margin:24px 4px 0;font-size:15px;line-height:23px}
+${cssPhone.trim()}
 }
 `;
 const calm = desk.lastIndexOf('@media (prefers-reduced-motion:reduce)');
 const css = (desk.slice(0, calm) + extra.trim() + '\n@media (prefers-reduced-motion:reduce){.more a img{transition:none}}\n' + desk.slice(calm)).trim();
 
 for (const t of treatments) { const { faq, ...more } = need(seo[t.slug], t.slug); Object.assign(t, more, { faq: [...t.faq, ...faq] }); }
-const by = new Map(treatments.map((t) => [t.slug, t]));
+const by = new Map([...treatments, ...subs].map((t) => [t.slug, t])), spots = new Map(areas.map((a) => [a.slug, a]));
+for (const t of subs) { const up = need(by.get(t.parent), t.parent); Object.assign(t, { up, kind: up.name, book: up.book ?? up.name }); (up.under ??= []).push(t); }
+for (const t of by.values()) { t.guide = need(guide[t.slug], 'guide for ' + t.slug); t.faq = [...t.faq, ...(t.guide.faq ?? [])]; }
+for (const a of [...areas, best]) a.guide = need(local[a.slug], 'guide for ' + a.slug);
+const cited = (g) => sources([g.chart?.src, ...(g.src ?? [])].filter(Boolean));
+const phoneLink = '<a href="tel:+918870886988" class="tap solid glass">Call +91 88708 86988</a>';
 const ask = (list) => list.map(([q, a], i) => `<details name="faq"${i ? '' : ' open="{{ true }}"'}><summary><span>${q}</span>${plus}</summary><p>${a}</p></details>`).join('\n');
 const back = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 5l-7 7 7 7"></path></svg>', cross = plus.replace('<svg ', '<svg style="rotate:45deg" ');
 const shot = (p) => `<figure${p.at ? ` style="--at: ${p.at}"` : ''}><button type="button" class="shot-open" onClick="{{ zoom }}" aria-label="Enlarge: ${esc(p.t)}"><img src="${img(p.img)}" alt="${esc(p.alt)}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"></button><figcaption><b>${p.t}</b><span>${p.d}</span></figcaption></figure>`;
@@ -226,6 +294,11 @@ const work = (t) => {
   return `<section class="photos page"><div><h2>Photos of our work</h2><p class="lead">Two upper teeth before and after new crowns, and a crown being checked on a model.</p></div><a href="before-and-after.html" class="see">More before and after</a>
 <div class="shots wide" style="--n: 2; --m: 2; --r: 5/4">${pair(t.pair)}${shot(p)}</div></section>`;
 };
+const about = (t) => `<section class="about"><h2>${t.about[0]}</h2><div>${t.about[1].map((x) => `<p>${x}</p>`).join('')}</div></section>`;
+const kinds = ([h, list]) => `<section class="kinds"><h2>${h}</h2><dl>${list.map(([a, b, ours]) => `<div><dt>${a}</dt><dd>${b}${ours ? `<p>${ours}</p>` : ''}</dd></div>`).join('')}</dl></section>`;
+const questions = (list) => `<section class="faq"><div><h2>Common questions</h2><p class="lead">Something else on your mind? Call us and ask.</p></div>
+<div>${ask(list)}</div></section>`;
+const cards = (title, list) => `<section class="more"><h2>${title}</h2><div>${list.map((s) => need(by.get(s), s)).map((o) => `<a href="${o.slug}.html"><img src="${img(o.img)}" alt="" width="760" height="504" loading="lazy" decoding="async"><h3>${o.name}</h3><i>${arrow}</i></a>`).join('')}</div></section>`;
 const treatment = (t) => `<main class="top">
 <img src="${img(t.img)}" alt="" width="760" height="504" class="shot" decoding="async">
 <p class="kind">${t.kind}</p>
@@ -233,20 +306,68 @@ const treatment = (t) => `<main class="top">
 <p class="lead">${t.lead}</p>
 <div class="go"><button type="button" class="tap solid" data-service="${esc(t.book ?? t.name)}" onClick="{{ bookService }}">Book an appointment</button><a href="tel:+918870886988" class="tap solid glass">Call +91 88708 86988</a></div>
 </main>
-<section class="about"><h2>${t.about[0]}</h2><div>${t.about[1].map((x) => `<p>${x}</p>`).join('')}</div></section>
-<section class="points">
+${facts(t.guide.facts)}
+${about(t)}
+${t.under ? `<section class="under"><h2>${t.name}: choose what you need</h2><ul>${t.under.map((o) => `<li><a href="${o.slug}.html"><h3>${o.name}</h3>${o.lead}<i>${arrow}</i></a></li>`).join('')}</ul></section>\n` : ''}<section class="points">
 <div><h2>${t.when[0]}</h2><ul>${t.when[1].map((x) => `<li>${x}</li>`).join('')}</ul></div>
 <div class="deep"><h2>What we offer</h2><ul>${t.offer.map((x) => `<li>${tick}${x}</li>`).join('')}</ul>${t.who ? `<p class="who"><b>${t.who[0]}</b>${t.who[1]}</p><a href="doctors.html">Meet our doctors</a>` : ''}</div>
 </section>
-<section class="kinds"><h2>${t.kinds[0]}</h2><dl>${t.kinds[1].map(([h, p]) => `<div><dt>${h}</dt><dd>${p}</dd></div>`).join('')}</dl></section>
+${chart(t.guide.chart)}
+${kinds(t.kinds)}
 <section class="first"><h2>What happens, step by step</h2>
 <ol class="four">${t.steps.map(([h, p], i) => `<li><span aria-hidden="true">${i + 1}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>
 </section>
 ${work(t)}
+${kinds(t.guide.deep)}
 <section class="care-wrap"><div class="care"><h2>${t.after[0]}</h2><ul>${t.after[1].map((x) => `<li>${tick}<span>${x}</span></li>`).join('')}</ul></div></section>
-<section class="faq"><div><h2>Common questions</h2><p class="lead">Something else on your mind? Call us and ask.</p></div>
-<div>${ask(t.faq)}</div></section>
-<section class="more"><h2>Other treatments</h2><div>${t.more.map((s) => need(by.get(s), s)).map((o) => `<a href="${o.slug}.html"><img src="${img(o.img)}" alt="" width="760" height="504" loading="lazy" decoding="async"><h3>${o.name}</h3><i>${arrow}</i></a>`).join('')}</div></section>`;
+${worth(t.guide.plus)}
+${questions(t.faq)}
+${cards(t.up ? 'Related treatments' : 'Other treatments', t.more)}
+${cited(t.guide)}`;
+
+// pages for a place: the words sit in the middle, over the same clinic photo as the home page
+const middle = (p, go) => `<main class="mid">
+<img src="${img('room1b')}" alt="" width="1800" height="1200" class="room" decoding="async">
+<div class="tint"></div>
+<p class="kind">${p.kind}</p>
+<h1 class="big">${p.h1}</h1>
+<p class="lead">${p.lead}</p>
+${go ?? `<div class="go"><button type="button" class="tap solid" onClick="{{ openBook }}">Book an appointment</button>${phoneLink}</div>`}
+</main>`;
+const kmText = (n) => n < 1 ? `${Math.round(n * 1000)} m` : `${n} km`;
+const directions = (from) => `https://www.google.com/maps/dir/?api=1&amp;origin=${encodeURIComponent(from)}&amp;destination=Karthik+dental+clinic+Dindigul`;
+const area = (a) => `${middle(a)}
+<section class="far"><div><h2>How far we are from ${a.place.startsWith('Dindigul ') ? 'the ' : ''}${a.place}</h2><p class="lead">Distance by road to Karthik Dental, Aarthi Theatre Road, Dindigul.</p><a href="${directions(a.origin)}" target="_blank" rel="noopener" class="tap solid">Open the route in Google Maps</a></div>
+<div><ul>${a.marks.map(([n, km]) => `<li><span>${n}</span><b>${kmText(km)}</b></li>`).join('')}</ul><p class="small">Measured on the map. Your own route may be a little shorter or longer.</p></div></section>
+${about(a)}
+<section class="first"><h2>${a.route[0]}</h2>
+<ol>${a.route[1].map(([h, p], i) => `<li><span aria-hidden="true">${i + 1}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol></section>
+${chart(a.guide.chart)}
+${kinds(a.plan)}
+${worth(a.guide.plus)}
+${questions(a.faq)}
+${cards('Treatments people ask about', a.more)}
+<section class="under"><h2>Places nearby</h2><ul class="close">${a.near.map((s) => need(spots.get(s), s)).map((o) => `<li><a href="${o.slug}.html">${o.place}</a></li>`).join('')}<li><a href="areas-we-serve.html">All areas</a></li></ul></section>
+${cited(a.guide)}`;
+const nearest = (a) => a.marks.find(([n]) => n === { 'dentist-near-dindigul-bus-stand': 'Dindigul bus stand', 'dentist-near-nagal-nagar': 'Dindigul Junction railway station', 'dentist-near-begambur': 'Begambur Dargah' }[a.slug] || n.startsWith(a.place)) ?? a.marks.at(-1);
+const places = (title, text, list) => `<section class="far"><div><h2>${title}</h2><p class="lead">${text}</p></div><ul>${list.map((a) => `<li><a href="${a.slug}.html">${a.place}</a><b>${kmText(nearest(a)[1])}</b></li>`).join('')}</ul></section>`;
+const hub = { slug: 'areas-we-serve', name: 'Areas we serve', h1: 'Dental clinic for Dindigul and nearby towns', kind: 'Areas we serve', title: 'Areas We Serve in and around Dindigul | Karthik Dental',
+  desc: 'How far our dental clinic is from Nagal Nagar, Begambur, Palani Road, Chinnalapatti, Vedasandur, Natham and more, with the route from each.',
+  lead: 'One clinic, on Aarthi Theatre Road. Pick your place to see the distance, the route and how to plan a visit.' };
+hub.body = `${middle(hub)}
+${places('In Dindigul', 'Close enough for a visit before work or after school.', areas.filter((a) => !a.town))}
+${places('Towns around Dindigul', 'Longer trips, so each page explains what to group into one visit.', areas.filter((a) => a.town))}
+${chart({ type: 'bars', h: 'How many trips does each treatment take?', max: 18, rows: [['Cleaning or filling', 1, '1'], ['Crown', 2, '2'], ['Root canal and crown', 4, '3 to 4'], ['Implant and crown', 6, '4 to 6'], ['Braces', 18, 'About 18']], note: 'These are the usual numbers of visits. If you live far away, use this to decide what to do with us and what to do with a dentist near your home.' })}
+${worth(['Before you travel to any dentist', [['Call and describe the problem', 'Tell us which tooth hurts, since when and what sets it off. We can often say how long you need to stay.'], ['Bring old X-rays and reports', 'Carry X-rays from the last year, your list of medicines and your latest sugar reading if you have diabetes.'], ['Eat before you leave', 'Have a proper meal and your usual tablets, because numbness makes eating awkward for a few hours afterwards.'], ['Plan the ride home', 'Come with someone if you expect an extraction or a long treatment.']]])}
+<section class="under"><h2>Before you choose a clinic</h2><ul><li><a href="${best.slug}.html"><h3>How to choose the best dentist in Dindigul</h3>Seven checks you can use for any clinic, near or far.<i>${arrow}</i></a></li></ul></section>`;
+best.body = `${middle(best)}
+${about(best)}
+${chart(best.guide.chart)}
+${kinds(best.checks)}
+${worth(best.guide.plus)}
+${kinds(best.plan)}
+${questions(best.faq)}
+${cards('Treatments where the choice matters most', best.more)}`;
 
 const heading = (s, from) => { const m = need(s.match(new RegExp(`<h2( id="[^"]+")>${from}</h2>`)), from); return s.replace(m[0], `<h1${m[1]} class="big">${from}</h1>`); };
 const doctors = `<div class="plain-top"><h1 class="big">Our doctors</h1><p class="lead">A root canal specialist, a general dentist and an orthodontist, in one clinic.</p></div>
@@ -256,6 +377,9 @@ ${section('doctor').replace('<h2 id="doctor-title">', '<h2 id="doctor-title" cla
 <li><h2>Dr. B. Deepa, BDS</h2><p><b>Dentist, 10 years of experience</b></p><p>General dental care, from check-ups onwards.</p><button type="button" class="tap solid" data-doctor="Dr. B. Deepa, BDS" onClick="{{ bookDoctor }}">Book with Dr. Deepa</button></li>
 <li><h2>Dr. S. Dwaragesh, MDS</h2><p><b>Orthodontist, 17 years of experience</b></p><p>Braces and clear aligners, for children and adults.</p><button type="button" class="tap solid" data-doctor="Dr. S. Dwaragesh, MDS (orthodontist)" onClick="{{ bookDoctor }}">Book with Dr. Dwaragesh</button></li>
 </ul></div>
+${kinds(['Who should you book with?', [['A tooth that throbs or hurts at night', 'Dr. S. Karthik treats root canals and damaged teeth, so start there. See <a href="root-canal.html">root canal treatment</a>.'], ['A check-up, a cleaning or a small filling', 'Dr. B. Deepa looks after general care, from check-ups onwards. See <a href="teeth-cleaning.html">teeth cleaning</a>.'], ['Crooked teeth or a bite that does not meet', 'Dr. S. Dwaragesh plans braces and aligners. See <a href="braces-and-aligners.html">braces and aligners</a>.'], ['You do not know what is wrong', 'Book with any of us. We work in the same clinic, and we will pass you to the right person.']]])}
+${chart({ type: 'bars', h: 'Years of experience', max: 20, rows: [['Dr. S. Karthik, MDS', 17, '17'], ['Dr. B. Deepa, BDS', 10, '10'], ['Dr. S. Dwaragesh, MDS', 17, '17']], note: 'A BDS takes five years with the internship, and an MDS adds three more years in one branch. Dr. Karthik studied conservative dentistry and endodontics, which is the branch for saving teeth. Dr. Dwaragesh studied orthodontics, which is the branch for moving them.' })}
+${worth(['Five questions to ask any dentist', [['What did you find?', 'Ask to see it on the X-ray or in a mirror. A dentist should be able to point to the problem.'], ['What happens if I wait?', 'Some problems can wait six months and others cannot wait a week. The answer helps you plan.'], ['What are my other options?', 'Most problems have at least two answers, and each one has a good and a bad side.'], ['What will it cost in total?', 'Ask for the full amount, with the X-rays, the crown and the follow-up visits.'], ['How long should it last?', 'Ask what makes it fail early too, because part of that is in your hands.']]])}
 <section class="way"><img src="${img('clinic-room-two')}" alt="Treatment room with a dental chair" width="860" height="1000" loading="lazy" decoding="async"><div><h2>How we work</h2><dl>
 <div><dt>You hear the plan first</dt><dd>We explain what we found, your options and the cost before we start.</dd></div>
 <div><dt>We save your tooth when we can</dt><dd>Our treatment is backed by research and saves as much natural tooth as possible.</dd></div>
@@ -268,6 +392,8 @@ const contact = `<main>${heading(section('visit'), 'Visit the clinic')}
 <div><dt>Cannot find us?</dt><dd>Call <a href="tel:+918870886988">+91 88708 86988</a> and we will guide you.</dd></div>
 </dl></div></section>
 ${section('first-visit')}
+${chart({ type: 'spans', h: 'When can you come?', max: 21, min: 8, ticks: [[9, '9 am'], [12, 'Noon'], [15, '3 pm'], [18, '6 pm'], [21, '9 pm']], rows: [['Monday to Saturday, morning', [[9, 13.5]], '9:00 am to 1:30 pm'], ['Monday to Saturday, evening', [[16, 20.5]], '4:00 to 8:30 pm'], ['Sunday, morning only', [[10, 13.5]], '10:00 am to 1:30 pm']], note: 'Come early in a session for a long treatment, so nobody has to rush. Call first if you have pain, and we will tell you the soonest time.' })}
+${worth(['How to describe a toothache on the phone', [['Say where it is', 'Upper or lower, left or right, front or back. If you cannot tell, say that too, because it helps us.'], ['Say what sets it off', 'Cold, heat, sweets and biting each point to a different problem.'], ['Say how long it lasts', 'Pain that stops with the cold drink is often a cavity. Pain that stays for minutes, or wakes you, points to the nerve.'], ['Say if anything has changed', 'Tell us about swelling, fever, a bad taste or a mouth that will not open. With trouble breathing or swallowing, go to a hospital and do not wait for us.']]])}
 <section class="faq"><div><h2>Before you come</h2><p class="lead">Something else on your mind? Call us and ask.</p></div>
 <div>${ask([['Do you see emergencies?', 'Yes. For a toothache or a broken tooth, call <a href="tel:+918870886988">+91 88708 86988</a> instead of booking online.'], ['Will I know the cost before treatment?', 'Yes. After your check-up you hear the full cost before anything begins.'], ['How can I pay?', 'By cash or UPI.']])}</div></section></main>`;
 
@@ -277,27 +403,61 @@ const top = (h1, lead) => `<div class="plain-top"><h1 class="big">${h1}</h1><p c
 const rooms = gallery.find((g) => g.id === 'clinic');
 const clinicPhotos = `${top('Clinic gallery', `${rooms.text} Tap a photo to enlarge it.`)}
 <main><section class="photos album">
-<div class="shots" style="--n: ${rooms.n}; --m: ${rooms.m}; --r: ${rooms.r}">${rooms.photos.map(shot).join('')}</div></section></main>`;
+<div class="shots" style="--n: ${rooms.n}; --m: ${rooms.m}; --r: ${rooms.r}">${rooms.photos.map(shot).join('')}</div></section>
+${worth(['What to look for in any dental clinic', [['Tools from a sealed pouch', 'Ask the dentist to open the pouch in front of you. The strip on it changes colour after the steam cleaner has done its work.'], ['New gloves for every patient', 'The dentist should put on a fresh pair after touching a phone, a file or a door.'], ['A clear plan on paper or on a screen', 'You should leave with the tooth number, the treatment and the amount.'], ['A calm waiting room', 'Notice how the staff speak to children and older people. They will speak to you the same way.']]])}</main>`;
 const dentalPhotos = `${top('Dental gallery', 'Before and after photos, implants, smile design and root canal X-rays from our own patients.')}
 <main>${section('results').replace('class="results"', 'class="results all"').replace('\n</section>', '\n<p class="note">Every mouth is different, so your result may not look the same. We tell you what to expect before you decide.</p>\n</section>')}
-${gallery.filter((g) => g !== rooms).map((g) => album(g, g.name, g.more, 'album')).join('\n')}</main>`;
+${gallery.filter((g) => g !== rooms).map((g) => album(g, g.name, g.more, 'album')).join('\n')}
+${worth(['How to read a before and after photo', [['Look for the same angle', 'A photo from above or below changes the length of teeth. Both pictures should show the mouth from the same side.'], ['Compare the light', 'Teeth look whiter under a bright flash. The lips and gums should have about the same colour in both photos.'], ['Look at the gums', 'Healthy pink gums around new crowns tell you more than the shade of the crowns.'], ['Ask about a mouth like yours', 'Tell us which photo looks closest to your own teeth, and we will explain what was different and what you can expect.']]])}</main>`;
 
-// what search engines read: the clinic, the treatment, the questions and where the page sits
-const clinic = JSON.parse(cut(siteHome, '<script type="application/ld+json">', '</script>').slice(35, -9)), plain = (s) => s.replace(/<[^>]+>/g, '');
-const data = (p) => {
-  const crumbs = { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Karthik Dental', item: 'index.html' }, { '@type': 'ListItem', position: 2, name: p.name }] };
-  const { '@context': c, ...who } = clinic, list = [who, crumbs];
-  if (p.t) list.push({ '@type': 'Service', name: p.t.h1, serviceType: p.name, description: p.desc, areaServed: 'Dindigul', provider: { '@type': 'Dentist', name: who.name, telephone: who.telephone } }, { '@type': 'FAQPage', mainEntity: p.t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) });
-  return `<script type="application/ld+json">\n${JSON.stringify({ '@context': c, '@graph': list }).replace(/</g, '\\u003c')}\n</script>`;
-};
-
-const pages = [
-  ...treatments.map((t) => ({ slug: t.slug, title: t.title, name: t.name, desc: t.desc, body: treatment(t), t })),
-  { slug: 'doctors', title: 'Our doctors | Karthik Dental, Dindigul', name: 'Our doctors', desc: 'Meet Dr. S. Karthik, MDS, Dr. B. Deepa, BDS and Dr. S. Dwaragesh, MDS at Karthik Dental, Dindigul.', body: doctors },
-  { slug: 'before-and-after', title: 'Before and After Dental Photos | Karthik Dental, Dindigul', name: 'Dental gallery', desc: 'Before and after photos, a guided implant, smile design and root canal X-rays of patients treated at Karthik Dental, Dindigul.', body: dentalPhotos },
-  { slug: 'gallery', title: 'Clinic Photos: Reception and Rooms | Karthik Dental, Dindigul', name: 'Clinic gallery', desc: 'See inside Karthik Dental in Dindigul: the entrance on Aarthi Theatre Road, the reception and the treatment rooms.', body: clinicPhotos },
-  { slug: 'contact', title: 'Contact and opening hours | Karthik Dental, Dindigul', name: 'Contact', desc: 'Address, map, opening hours, phone and WhatsApp for Karthik Dental on Aarthi Theatre Road, Dindigul.', body: contact },
+const list = (items) => `<ul>${items.map((p) => `<li><a href="${p.slug}.html">${p.name ?? p.place}</a></li>`).join('')}</ul>`;
+const inner = [
+  { slug: 'doctors', title: 'Our Doctors: Two MDS and One BDS | Karthik Dental, Dindigul', name: 'Our doctors', desc: 'Meet our dentists in Dindigul: Dr. S. Karthik, MDS for root canals, Dr. S. Dwaragesh, MDS for braces, and Dr. B. Deepa, BDS. Book with any of them.', body: doctors },
+  { slug: 'before-and-after', title: 'Before and After Dental Photos | Karthik Dental, Dindigul', name: 'Dental gallery', desc: 'Before and after photos, a guided implant, smile design and root canal X-rays of patients treated at Karthik Dental on Aarthi Theatre Road.', body: dentalPhotos },
+  { slug: 'gallery', title: 'Clinic Photos, Inside and Out | Karthik Dental, Dindigul', name: 'Clinic gallery', desc: 'See inside Karthik Dental in Dindigul before you visit: the entrance on Aarthi Theatre Road, the reception and the two treatment rooms.', body: clinicPhotos },
+  { slug: 'contact', title: 'Contact, Map and Opening Hours | Karthik Dental, Dindigul', name: 'Contact', desc: 'Address, map, phone, WhatsApp and opening hours for Karthik Dental in Dindigul. Near Carnival Cinemas, Aarthi Theatre Road. Open every day.', body: contact },
 ];
+const sitemap = { slug: 'site-map', name: 'Site map', title: 'Site Map: Every Page in Order | Karthik Dental, Dindigul', desc: 'Every page on the Karthik Dental website in one place: treatments and what falls under each, areas around Dindigul, photos, doctors and contact.' };
+sitemap.body = `<div class="plain-top"><h1 class="big">Site map</h1><p class="lead">Every page on this site, in order.</p></div>
+<main class="tree">
+${treatments.map((t) => `<section><h2><a href="${t.slug}.html">${t.name}</a></h2>${list(t.under)}</section>`).join('\n')}
+<section><h2><a href="areas-we-serve.html">Areas in Dindigul</a></h2>${list(areas.filter((a) => !a.town))}</section>
+<section><h2><a href="areas-we-serve.html">Towns nearby</a></h2>${list(areas.filter((a) => a.town))}</section>
+<section><h2><a href="index.html">Karthik Dental</a></h2>${list([...inner, best])}</section>
+</main>`;
+// in the order of the site map: each treatment, then what falls under it, then places, then the clinic
+const pages = [
+  ...treatments.flatMap((t) => [t, ...t.under]).map((t) => ({ slug: t.slug, title: t.title, name: t.name, desc: t.desc, body: treatment(t), t, up: t.up, pic: t.img })),
+  { ...hub, pic: 'room1b' }, ...areas.map((a) => ({ slug: a.slug, title: a.title, name: a.place, desc: a.desc, body: area(a), a, up: hub, pic: 'room1b' })), { ...best, faq: best.faq, pic: 'room1b' },
+  ...inner.map((p) => ({ ...p, pic: 'clinic-reception' })), { ...sitemap, pic: 'clinic-reception' },
+];
+
+// what search engines read: the clinic, the treatment or the place, the questions and where the page sits
+const url = (slug) => base + (slug === 'index' ? '' : slug), plain = (s) => s.replace(/<[^>]+>/g, '');
+const found = JSON.parse(cut(siteHome, '<script type="application/ld+json">', '</script>').slice(35, -9)), schema = found['@context'], { '@context': _, ...clinic } = found['@graph']?.[0] ?? found;
+Object.assign(clinic, { '@id': base + '#clinic', url: base, image: url('img/clinic-signboard.webp'), geo: { '@type': 'GeoCoordinates', latitude: 10.3657495, longitude: 77.9822296 }, hasMap: 'https://www.google.com/maps/search/?api=1&query=Karthik+dental+clinic+Dindigul', areaServed: ['Dindigul', ...areas.filter((a) => a.town).map((a) => a.place)] });
+const trail = (p) => [{ slug: 'index', name: 'Karthik Dental' }, ...(p.up ? [p.up] : []), p];
+const ld = (graph) => `<script type="application/ld+json">\n${JSON.stringify({ '@context': schema, '@graph': graph }).replace(/</g, '\\u003c')}\n</script>`;
+const data = (p) => {
+  const graph = [clinic, { '@type': 'BreadcrumbList', itemListElement: trail(p).map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: url(x.slug) })) }], faq = (p.t ?? p.a ?? p).faq;
+  if (p.t) graph.push({ '@type': 'Service', name: p.t.h1, serviceType: p.name, description: p.desc, url: url(p.slug), areaServed: 'Dindigul', provider: { '@id': clinic['@id'] } });
+  if (p.a) graph.push({ '@type': 'Service', name: p.a.h1, serviceType: 'Dental care', description: p.desc, url: url(p.slug), areaServed: { '@type': 'Place', name: p.a.place, geo: { '@type': 'GeoCoordinates', latitude: p.a.geo[0], longitude: p.a.geo[1] } }, provider: { '@id': clinic['@id'] } });
+  if (faq) graph.push({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) });
+  return ld(graph);
+};
+const head = (title, desc, slug, pic, graph, extra = '') => `<title>${title}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="${esc(desc)}">
+${live ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical" href="${url(slug)}">
+${extra}<meta property="og:type" content="website">
+<meta property="og:site_name" content="Karthik Dental">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${url(slug)}">
+<meta property="og:image" content="${base}img/${pic}.webp">
+${graph}
+`;
+const crumbs = (p) => `<nav aria-label="Where you are" class="crumbs">${trail(p).map((x) => x === p ? x.name : `<a href="${x.slug}.html">${x.name}</a><span aria-hidden="true">/</span>`).join('')}</nav>`;
 const board = (slug) => slug.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join('');
 const slugs = pages.map((p) => p.slug).join('|');
 // links that move within the home page have to lead back to it from here
@@ -305,7 +465,7 @@ const links = (html, p, phoneBoard) => {
   if (design) html = html.replace(/href="before-and-after\.html#[^"]+"/g, 'href="before-and-after.html"');
   html = html.replace(/href="#(services|clinic|reviews|first-visit|faq|results|visit|doctor)"/g, (m, id) => html.includes(`id="${id}"`) ? m : `href="index.html#${id}"`)
     .replace(/<a href="#"(?= style)/g, '<a href="index.html"').replace(new RegExp(`<a href="${p.slug}\\.html"`, 'g'), '$& aria-current="page"');
-  if (!design) return html;
+  if (!design) return clean(html);
   // the footer comes from the desktop home, so on a phone board its links need the phone boards
   if (phoneBoard) html = html.replace(/href="(?!Main|Mobile)([A-Z]\w+?)(Mobile)?\.dc\.html"/g, 'href="$1Mobile.dc.html"');
   return html.replace(/href="index\.html(#[^"]*)?"/g, `href="${phoneBoard ? 'Mobile' : 'Main'}.dc.html"`).replace(new RegExp(`href="(${slugs})\\.html"`, 'g'), (_, s) => `href="${board(s)}${phoneBoard ? 'Mobile' : ''}.dc.html"`);
@@ -314,12 +474,7 @@ const page = (p, phoneBoard) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>${design ? `${p.name}, ${phoneBoard ? 'mobile' : 'desktop'}` : p.title}</title>
-${design ? '' : `<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="${esc(p.desc)}">
-<meta name="robots" content="noindex">
-${data(p)}
-<link rel="icon" href="img/mark.webp">
+${design ? `<title>${p.name}, ${phoneBoard ? 'mobile' : 'desktop'}</title>\n` : `${head(p.title, p.desc, p.slug, p.pic, data(p))}<link rel="icon" href="img/mark.webp">
 `}<script src="./support.js"></script>
 </head>
 <body>
@@ -331,12 +486,13 @@ ${css}
 </style>
 </helmet>
 <div id="top" class="root">
-${links(`<div class="on-desk">${headD}</div>
+${links(label(`<div class="on-desk">${headD}</div>
 <div class="on-phone">${headM}</div>
+${crumbs(p)}
 ${p.body}
 ${foot}
 ${book}
-${menu}${p.body.includes('shot-open') ? '\n' + view : ''}`, p, phoneBoard)}
+${menu}${p.body.includes('shot-open') ? '\n' + view : ''}`), p, phoneBoard)}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":${phoneBoard ? 390 : 1440},"height":${phoneBoard ? 844 : 900}}}'>
@@ -345,8 +501,20 @@ ${logic}
 </body>
 </html>
 `;
-for (const p of pages) {
-  if (!design) fs.writeFileSync(path.join(site, p.slug + '.html'), page(p));
-  else for (const ph of [false, true]) fs.writeFileSync(path.join(design, board(p.slug) + (ph ? 'Mobile' : '') + '.dc.html'), page(p, ph));
+const write = (dir, f, s) => fs.writeFileSync(path.join(dir, f), s);
+if (design) {
+  for (const p of pages) for (const ph of [false, true]) write(design, board(p.slug) + (ph ? 'Mobile' : '') + '.dc.html', page(p, ph));
+  write(design, 'Main.dc.html', label(home)); write(design, 'Mobile.dc.html', label(phone));
+  write(design, 'order.json', JSON.stringify(pages.map((p) => ({ board: board(p.slug), name: p.name, group: p.a || ['areas-we-serve', best.slug].includes(p.slug) ? 'areas' : p.t?.up ? 'subs' : 'main' }))));
+} else {
+  // a page keeps its date in the site map until its words change
+  const old = fs.existsSync(path.join(site, 'sitemap.xml')) ? read(site, 'sitemap.xml') : '', today = new Date().toISOString().slice(0, 10);
+  const words = (s) => plain(s.replace(/<(script|style)[\s\S]*?<\/\1>/g, '')).replace(/\s+/g, ' ');
+  const dated = (slug, f, s) => { const was = fs.existsSync(path.join(site, f)) ? read(site, f) : '', day = old.match(new RegExp(`<loc>[^<]*/${slug === 'index' ? '' : slug}</loc><lastmod>([^<]+)`))?.[1]; write(site, f, s); return `<url><loc>${url(slug)}</loc><lastmod>${day && words(was) === words(s) ? day : today}</lastmod></url>`; };
+  const homeHead = (s, extra) => { const t = s.match(/<title>(.*?)<\/title>/)[1], d = s.match(/<meta name="description" content="(.*?)">/)[1]; return clean(label(s)).replace(/<title>[\s\S]*?(?=<link rel="icon")/, () => head(t, d, 'index', 'room1b', ld([clinic, { '@type': 'WebSite', name: 'Karthik Dental', url: base }]), extra)); };
+  const rows = [dated('index', 'index.html', homeHead(siteHome, `<link rel="alternate" media="only screen and (max-width: 767px)" href="${url('mobile')}">\n`)), ...pages.map((p) => dated(p.slug, p.slug + '.html', page(p)))];
+  write(site, 'mobile.html', homeHead(sitePhone));
+  write(site, 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.join('\n')}\n</urlset>\n`);
+  write(site, 'robots.txt', `User-agent: *\nAllow: /\nSitemap: ${base}sitemap.xml\n`);
 }
 console.log(pages.length + ' pages built');
