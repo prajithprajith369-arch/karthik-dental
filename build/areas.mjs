@@ -102,7 +102,7 @@ export default [
   faq: [['Can you tell me over the phone whether I should travel?', 'We can tell you whether it sounds urgent and what to bring. A diagnosis needs an X-ray and a look inside your mouth.'], ['When can I lift heavy loads again after an extraction?', 'Wait for two days, because lifting can restart the bleeding.'], ['Can I complete an implant in one visit from Oddanchatram?', 'The planning, the surgery and the checks are separate visits. For some people, a <a href="tooth-in-a-day.html">tooth in a day</a> cuts one or two of them.']],
   near: ['dentist-near-palani-road', 'dentist-near-vedasandur', 'dentist-near-batlagundu'], more: ['dental-implants', 'dentures', 'braces-and-aligners'] },
 { slug: 'dentist-near-natham', place: 'Natham', geo: [10.2257, 78.23], origin: 'Natham, Tamil Nadu', town: true,
-  h1: 'Dentist near Natham, on the Dindigul road', kind: 'Dental clinic near Natham, 35.2 km by road',
+  h1: 'Dentist near Natham, on the Dindigul road', kind: 'Dental clinic near Natham, 35.1 km by road',
   title: 'Dentist near Natham, One Road to Dindigul | Karthik Dental',
   desc: 'Natham is 35.2 km from our dental clinic, on one road from town to town. How to plan the trip, travel after treatment and which visits to combine.',
   lead: 'From the General Hospital in Natham, our dental clinic is 35.1 km away by road.',
