@@ -106,11 +106,11 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 .points{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,6vw,96px);align-items:start}
 .points ul{margin:0;padding:0;list-style:none}
 .points>div:first-child li{padding:20px 0;border-top:1px solid #B5E0EB;font-size:21px;line-height:29px;font-weight:600;letter-spacing:-.02em;text-wrap:pretty}
-.deep{box-sizing:border-box;padding:36px;border-radius:32px;background:#0B5A78;color:#fff}
+.deep{box-sizing:border-box;padding:36px;border-radius:32px;background:#087799;color:#fff}
 .deep h2{margin:0 0 14px;font-size:28px;line-height:32px;letter-spacing:-.04em}
 .deep li{display:flex;gap:12px;padding:10px 0;font-size:18px;line-height:26px;font-weight:500}
-.deep li svg{flex:none;margin-top:2px;color:#8FDDEF}
-.deep .who{margin:20px 0 0;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.22);font-size:16px;line-height:24px;font-weight:500;color:#D6F1F7}
+.deep li svg{flex:none;margin-top:2px;color:#CFF3FB}
+.deep .who{margin:20px 0 0;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.22);font-size:16px;line-height:24px;font-weight:500;color:#EFFAFD}
 .deep .who b{display:block;font-size:20px;line-height:28px;font-weight:800;letter-spacing:-.03em;color:#fff;white-space:nowrap}
 .deep a{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:#fff;font-size:16px;font-weight:600;text-underline-offset:5px}
 .first ol.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(20px,2.4vw,40px)}
@@ -181,6 +181,7 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 .tree a{display:inline-block;padding:8px 0;color:#0A3A4F;font-size:18px;line-height:26px;font-weight:500;text-underline-offset:5px}
 .tree h2 a{padding:4px 0;font-size:inherit;line-height:inherit;font-weight:inherit}
 ${chartCss.trim()}
+@media (min-width:768px){.bas.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .far video{display:block;width:100%;height:auto;border-radius:32px;background:#EAF8FB}
 @media (max-width:1080px){.first ol.four{grid-template-columns:repeat(2,minmax(0,1fr))}.points,.way,.far{grid-template-columns:minmax(0,1fr)}.tree{grid-template-columns:repeat(2,minmax(0,1fr))}.care{grid-template-columns:minmax(0,1fr)}.way>img{height:380px}.more h3{font-size:22px;line-height:26px}}
 @media (min-width:768px){.shots>:first-child:nth-last-child(5){--r:2.05;grid-column:span 2}}
@@ -190,12 +191,14 @@ ${chartCss.trim()}
 .on-desk{display:none}.on-phone{display:block}
 ${small}
 .big{margin-bottom:14px;font-size:clamp(36px,10.6vw,48px)}
-.top{justify-content:flex-start;min-height:0;padding:30px 20px 250px;border-radius:28px}
-.top .shot{top:auto;bottom:0;width:100%;height:270px;-webkit-mask-image:linear-gradient(transparent,#000 40%);mask-image:linear-gradient(transparent,#000 40%)}
-.top .kind{margin-bottom:10px;font-size:15px;line-height:20px}
-.top .lead{margin:0;font-size:18px;line-height:27px}
-.go{align-self:stretch;gap:10px;margin-top:22px}
-.go .solid{flex:1 1 100%}
+.top{justify-content:flex-start;min-height:0;padding:24px 18px 340px;border-radius:28px}
+.top .big{margin-bottom:8px;font-size:clamp(28px,8.2vw,36px)}
+.top .shot{top:auto;bottom:0;width:100%;height:360px;-webkit-mask-image:linear-gradient(transparent,#000 14%);mask-image:linear-gradient(transparent,#000 14%)}
+.top .kind{margin-bottom:6px;font-size:14px;line-height:19px}
+.top .lead{margin:0;font-size:16px;line-height:23px}
+.top .go{margin-top:16px}
+.go{align-self:stretch;gap:8px;margin-top:22px}
+.go .solid{flex:1 1 auto;height:46px;padding:0 6px;font-size:clamp(13px,3.6vw,14px);letter-spacing:-.01em;white-space:nowrap}
 .points,.care-wrap,.more,.docs-wrap,.way,.about,.kinds{padding:40px 8px 32px}
 .points h2,.more h2,.way h2,.about h2,.kinds h2{margin:0 4px 18px;font-size:clamp(30px,8.8vw,40px)}
 .about{grid-template-columns:minmax(0,1fr);gap:16px;padding-bottom:8px}
@@ -290,9 +293,9 @@ const album = (g, title, link, cls) => `<section class="photos ${cls}"${cls === 
 const pair = (n) => need([...section('results').matchAll(/<figure class="ba"[\s\S]*?<\/figure>/g)].map((m) => m[0]).find((f) => f.includes(img(n + '-after'))), n).replace(/<figure class="ba"[^>]*>/, '<figure class="ba" data-on>').replace(/<figcaption><b>(.*?)<\/b>(.*?)<\/figcaption>/, '<figcaption><b>$1</b><span>$2</span></figcaption>');
 // the case study is written once, on the home page
 const study = (t) => `${t.pairs ? `<section class="results"><h2>Before and after braces</h2><p class="lead">Slide the logo across each photo, or <a href="dental-braces.html">see each stage</a>.</p>
-<div class="bas">${t.pairs.map((n, i) => i ? pair(n).replace(' data-on', '') : pair(n)).join('')}</div>${cut(section('results'), '<div class="ba-nav">', '</div></div>').replace(/of \d+/, 'of ' + t.pairs.length)}</section>\n` : ''}${t.scan ? section('case').replace(/<a [^>]*>About clear aligners<\/a>/, `<button type="button" class="tap solid" data-service="${esc(t.book ?? t.name)}" onClick="{{ bookService }}">Book an appointment</button>`) + `
+<div class="bas two">${t.pairs.map((n, i) => i ? pair(n).replace(' data-on', '') : pair(n)).join('')}</div>${cut(section('results'), '<div class="ba-nav">', '</div></div>').replace(/of \d+/, 'of ' + t.pairs.length)}</section>\n` : ''}${t.scan ? section('case').replace(/<a [^>]*>About clear aligners<\/a>/, `<button type="button" class="tap solid" data-service="${esc(t.book ?? t.name)}" onClick="{{ bookService }}">Book an appointment</button>`) + section('sim') + `
 <section class="far"><div><h2>What a 3D scan of teeth looks like</h2><p class="lead">Aligner trays are planned on a scan like this one, so each tray fits the teeth it has to move.</p></div>
-<video src="${design ? img('aligner-scan.mp4') : 'img/aligner-scan.mp4'}" poster="${img('aligner-scan')}" width="960" height="602" controls muted playsinline preload="none" aria-label="3D scan of upper and lower teeth, turning to show every side"></video></section>` : t.pairs ? section('case') : ''}`;
+<video src="${design ? img('aligner-scan.mp4') : 'img/aligner-scan.mp4'}" poster="${img('aligner-scan')}" width="960" height="602" controls muted playsinline preload="none" aria-label="3D scan of upper and lower teeth, turning to show every side"></video></section>` : t.pairs ? section('case') + '\n' + section('sim') : ''}`;
 const work = (t) => {
   if (t.pairs || t.scan) return study(t);
   if (t.photos) return album(need(gallery.find((g) => g.id === t.photos), t.photos), t.photos === 'root-canal' ? 'X-rays from our clinic' : t.photos === 'braces' ? 'Braces, stage by stage' : 'Photos of our work', ['before-and-after', 'See all dental photos'], 'page');
@@ -416,6 +419,7 @@ ${worth(['What to look for in any dental clinic', [['Tools from a sealed pouch',
 const dentalPhotos = `${top('Dental gallery', 'Before and after photos, braces, implants, smile design and root canal X-rays.')}
 <main>${section('results').replace('class="results"', 'class="results all"').replace('\n</section>', '\n<p class="note">Every mouth is different, so your result may not look the same. We tell you what to expect before you decide.</p>\n</section>')}
 ${section('case')}
+${section('sim')}
 ${gallery.filter((g) => g !== rooms).map((g) => album(g, g.name, g.more, 'album')).join('\n')}
 ${worth(['How to read a before and after photo', [['Look for the same angle', 'A photo from above or below changes the length of teeth. Both pictures should show the mouth from the same side.'], ['Compare the light', 'Teeth look whiter under a bright flash. The lips and gums should have about the same colour in both photos.'], ['Look at the gums', 'Healthy pink gums around new crowns tell you more than the shade of the crowns.'], ['Ask about a mouth like yours', 'Tell us which photo looks closest to your own teeth, and we will explain what was different and what you can expect.']]])}</main>`;
 
