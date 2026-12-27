@@ -19,7 +19,7 @@ export default [
   after: ['After your root canal', ['Wait until the numbness wears off before you eat.', 'Do not chew hard food on that tooth until the final filling or crown is in place.', 'Mild soreness for a few days is normal.', 'Call us if the pain or swelling grows.']],
   faq: [['Does a root canal hurt?', 'The area is numbed before we start, so most people feel pressure more than pain. Raise a hand and we stop.'], ['How many visits will I need?', 'We can finish some teeth in one visit, while a badly infected tooth may need two or more.'], ['Is it better to remove the tooth?', 'Your own tooth is usually worth keeping when we can save it. If we cannot, we explain how to replace it.'], ['What if I wait?', 'The infection can spread into the bone and the face. If you have swelling with fever, or trouble breathing or swallowing, go to a hospital straight away.']],
   more: ['fillings-crowns-and-extractions', 'dental-implants', 'cleaning-and-gum-care'] },
-{ slug: 'braces-and-aligners', name: 'Braces and aligners', h1: 'Braces and aligners in Dindigul', kind: 'Orthodontics', img: 'p-braces',
+{ slug: 'braces-and-aligners', name: 'Braces and aligners', h1: 'Braces and aligners in Dindigul', kind: 'Orthodontics', img: 'p-braces', pairs: ['braces-upper', 'braces-smile', 'braces-front'],
   lead: 'Crooked or crowded teeth, moved into place a little at a time.',
   desc: 'Braces and clear aligners in Dindigul with orthodontist Dr. S. Dwaragesh, MDS. Who they help, what happens at each step and common questions.',
   who: ['Dr. S. Dwaragesh, MDS', 'Orthodontist, 17 years of experience'],

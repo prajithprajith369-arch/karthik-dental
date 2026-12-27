@@ -16,6 +16,17 @@ export default [
   { img: 'smile-before', w: 893, h: 643, t: 'Before', d: 'Stained front teeth with gaps.', alt: 'Yellowed upper front teeth with gaps between them' },
   { img: 'smile-close', w: 1000, h: 481, t: 'After, close up', d: 'Gaps closed and colour evened out.', alt: 'Even, light upper front teeth with the lip lifted' },
   { img: 'smile-after', w: 342, h: 196, t: 'After, smiling', d: 'How it looks day to day.', alt: 'Smile showing even upper front teeth' } ] },
+{ id: 'braces', name: 'Braces, stage by stage', text: 'Crowded teeth before braces, with braces on, and after they came off.', n: 5, m: 2, r: '4/3', more: ['dental-braces', 'About dental braces'], photos: [
+  { img: 'braces-smile-before', w: 900, h: 720, t: 'Smile, before', d: 'One front tooth sits out of line.', alt: 'Smile with a front tooth out of line, before braces' },
+  { img: 'braces-upper-before', w: 900, h: 720, t: 'Upper teeth, before', d: 'Two teeth are pushed towards the palate.', alt: 'Crowded upper teeth seen from below, before braces' },
+  { img: 'braces-lower', w: 1000, h: 666, t: 'Lower teeth, before', d: 'One tooth has no room in the row.', alt: 'Crowded lower teeth with one tooth pushed towards the tongue' },
+  { img: 'braces-start', w: 1000, h: 666, t: 'Braces on', d: 'The wire starts to pull each tooth.', alt: 'Upper teeth with brackets and a thin wire at the start of treatment' },
+  { img: 'braces-wire', w: 816, h: 577, t: 'Row taking shape', d: 'The upper teeth form a curve.', alt: 'Upper teeth with braces, now close to an even curve' },
+  { img: 'braces-front-before', w: 900, h: 720, t: 'Near the end', d: 'Straight teeth, with the wire still on.', alt: 'Upper front teeth with metal braces' },
+  { img: 'braces-front-after', w: 900, h: 720, t: 'Front, after', d: 'The braces are off.', alt: 'Straight front teeth after the braces came off' },
+  { img: 'braces-upper-after', w: 900, h: 720, t: 'Upper teeth, after', d: 'An even curve, seen from below.', alt: 'Upper teeth in an even curve, after braces' },
+  { img: 'braces-side', w: 1000, h: 683, t: 'Side, after', d: 'Upper and lower teeth meet.', alt: 'Side view of upper and lower teeth meeting, after braces' },
+  { img: 'braces-smile-after', w: 900, h: 720, t: 'Smile, after', d: 'The front teeth line up.', alt: 'Smile with even upper front teeth, after braces' } ] },
 { id: 'root-canal', name: 'Root canal X-rays', text: 'Roots that bend, split or join need more care. These are X-rays of our own patients.', n: 6, r: '4/5', more: ['root-canal', 'About root canal treatment'], photos: [
   { img: 'xray-split-canals', w: 721, h: 1000, t: 'Canals that split', d: 'One tooth whose canal divides on the way down.', alt: 'X-ray of a filled root canal that divides inside the root' },
   { img: 'xray-sharp-curve', w: 900, h: 642, at: '100% 50%', t: 'A sharp curve', d: 'One root bends back like a hook.', alt: 'X-ray of an upper back tooth with a sharply curved root canal' },

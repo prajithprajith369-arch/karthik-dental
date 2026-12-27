@@ -33,7 +33,7 @@ const label = (html) => {
 const img = (n) => design ? need(pics.get(`img/${n}.webp`), n) : `img/${n}.webp`;
 
 // pieces of the home page
-const desk = cut(home, '<style>', '</style>').slice(8, -8).split('\n').filter((l) => !/^\.(peek|boy|woman|grandpa|grandma|skin|glint|done|lashes|eye[LR]|lash|iris|say|proof|strip|track|half)\b|^@keyframes (nod|peek|glint|eye|lash)|^main:has|\.proof/.test(l)).join('\n');
+const desk = cut(home, '<style>', '</style>').slice(8, -8).split('\n').filter((l) => !/^\.(strip|track|half)\b/.test(l)).join('\n');
 const small = cut(phone, '\n.strip{margin:0 -8px', '\n@keyframes zoom-in').replace('\n@keyframes zoom-in', '').split('\n').filter((l) => !/^\.(strip|half)/.test(l)).join('\n');
 const headD = cut(home, '<header', '</header>'), headM = cut(phone, '<header', '</header>');
 const menu = cut(phone, '<dialog ref="{{ menuRef }}"', '</dialog>'), foot = cut(home, '<footer', '</footer>'), book = cut(home, '<dialog ref="{{ bookRef }}"', '</dialog>');
@@ -45,7 +45,7 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
 
 let logic = cut(home, 'class Component', '\n</script>').replace('\n</script>', '');
 const drop = (a, b) => { const i = logic.indexOf(a), j = logic.indexOf(b); need(i >= 0 && j > i, a); logic = logic.slice(0, i) + logic.slice(j); };
-drop('timers = [];', 'componentDidMount'); drop('componentDidMount', '// headings and cards rise'); drop('stripRef =', 'bookRef ='); drop('trioRef =', 'openBook ='); drop('revsRef =', 'closeBook =');
+drop('componentDidMount', '// headings and cards rise'); drop('stripRef =', 'bookRef ='); drop('revsRef =', 'closeBook =');
 logic = logic.replace('// headings and cards rise', 'componentDidMount() { this.reveal(); }\ncomponentWillUnmount() { this.seen?.disconnect(); }\n// headings and cards rise')
   .replace("'section h2, ", "'section h2, .points li, .deep, .kinds dl div, .plot, .worth li, .care, .more a, .docs li, .way > *, ")
   .replace('slide = (e)', `bookDoctor = (e) => { const d = e.currentTarget.dataset.doctor; this.openBook(); setTimeout(() => { if (this.form) this.form.elements.doctor.value = d; }); };\nshots = () => [...document.querySelectorAll('.shot-open')];
@@ -59,8 +59,8 @@ this.view.querySelector('b').textContent = f.querySelector('b').textContent; thi
 viewRef = (el) => { this.view = el; };
 closeView = () => this.view.close();
 slide = (e)`)
-  .replace(/\b(trioRef|stripRef|revsRef|prevReview|nextReview|swipeStart|swipeEnd|look|lookAhead), /g, '').replaceAll('bookService, back', 'bookService, bookDoctor, zoom, turnShot, viewRef, closeView, back');
-for (const w of ['faces', 'strip', 'revs']) if (logic.includes('this.' + w)) throw new Error('left over: ' + w);
+  .replace(/\b(stripRef|revsRef|prevReview|nextReview|swipeStart|swipeEnd), /g, '').replaceAll('bookService, back', 'bookService, bookDoctor, zoom, turnShot, viewRef, closeView, back');
+for (const w of ['strip', 'revs']) if (logic.includes('this.' + w)) throw new Error('left over: ' + w);
 
 const extra = `
 .root{box-sizing:border-box;padding:0 16px 16px;background:#fff;color:#0A3A4F;font-family:Inter,system-ui,sans-serif}
@@ -181,7 +181,7 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 .tree a{display:inline-block;padding:8px 0;color:#0A3A4F;font-size:18px;line-height:26px;font-weight:500;text-underline-offset:5px}
 .tree h2 a{padding:4px 0;font-size:inherit;line-height:inherit;font-weight:inherit}
 ${chartCss.trim()}
-@media (min-width:768px){.results.all .bas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.far video{display:block;width:100%;height:auto;border-radius:32px;background:#EAF8FB}
 @media (max-width:1080px){.first ol.four{grid-template-columns:repeat(2,minmax(0,1fr))}.points,.way,.far{grid-template-columns:minmax(0,1fr)}.tree{grid-template-columns:repeat(2,minmax(0,1fr))}.care{grid-template-columns:minmax(0,1fr)}.way>img{height:380px}.more h3{font-size:22px;line-height:26px}}
 @media (min-width:768px){.shots>:first-child:nth-last-child(5){--r:2.05;grid-column:span 2}}
 @media (min-width:768px) and (max-width:900px){.docs{grid-template-columns:minmax(0,1fr)}.docs li{min-height:240px}}
@@ -206,6 +206,7 @@ ${small}
 .kinds dd{font-size:16px;line-height:25px}
 .photos.page{padding-top:40px}
 .shot-open{border-radius:20px}
+.shots .ba-line i{border-radius:50%}
 .shots b,.shots .ba figcaption b{font-size:17px;line-height:22px}
 .album h2{font-size:28px}
 .shots span{font-size:15px;line-height:21px}
@@ -287,8 +288,14 @@ const view = `<dialog ref="{{ viewRef }}" onClick="{{ backdrop }}" aria-label="P
 const album = (g, title, link, cls) => `<section class="photos ${cls}"${cls === 'album' ? ` id="${g.id}"` : ''}><div><h2>${title}</h2><p class="lead">${g.text}</p></div>${link ? `<a href="${link[0]}.html" class="see">${link[1]}</a>` : ''}
 <div class="shots" style="--n: ${g.n}; --m: ${g.m ?? 3}; --r: ${g.r}">${g.photos.map(shot).join('')}</div></section>`;
 const pair = (n) => need([...section('results').matchAll(/<figure class="ba"[\s\S]*?<\/figure>/g)].map((m) => m[0]).find((f) => f.includes(img(n + '-after'))), n).replace(/<figure class="ba"[^>]*>/, '<figure class="ba" data-on>').replace(/<figcaption><b>(.*?)<\/b>(.*?)<\/figcaption>/, '<figcaption><b>$1</b><span>$2</span></figcaption>');
+// the case study is written once, on the home page
+const study = (t) => `${t.pairs ? `<section class="results"><h2>Before and after braces</h2><p class="lead">Slide the logo across each photo, or <a href="dental-braces.html">see each stage</a>.</p>
+<div class="bas">${t.pairs.map((n, i) => i ? pair(n).replace(' data-on', '') : pair(n)).join('')}</div>${cut(section('results'), '<div class="ba-nav">', '</div></div>').replace(/of \d+/, 'of ' + t.pairs.length)}</section>\n` : ''}${t.scan ? section('case').replace(/<a [^>]*>About clear aligners<\/a>/, `<button type="button" class="tap solid" data-service="${esc(t.book ?? t.name)}" onClick="{{ bookService }}">Book an appointment</button>`) + `
+<section class="far"><div><h2>What a 3D scan of teeth looks like</h2><p class="lead">Aligner trays are planned on a scan like this one, so each tray fits the teeth it has to move.</p></div>
+<video src="${design ? img('aligner-scan.mp4') : 'img/aligner-scan.mp4'}" poster="${img('aligner-scan')}" width="960" height="602" controls muted playsinline preload="none" aria-label="3D scan of upper and lower teeth, turning to show every side"></video></section>` : t.pairs ? section('case') : ''}`;
 const work = (t) => {
-  if (t.photos) return album(need(gallery.find((g) => g.id === t.photos), t.photos), t.photos === 'root-canal' ? 'X-rays from our clinic' : 'Photos of our work', ['before-and-after', 'See all dental photos'], 'page');
+  if (t.pairs || t.scan) return study(t);
+  if (t.photos) return album(need(gallery.find((g) => g.id === t.photos), t.photos), t.photos === 'root-canal' ? 'X-rays from our clinic' : t.photos === 'braces' ? 'Braces, stage by stage' : 'Photos of our work', ['before-and-after', 'See all dental photos'], 'page');
   if (!t.pair) return '';
   const p = need(gallery.flatMap((g) => g.photos).find((x) => x.img === t.photo), t.photo);
   return `<section class="photos page"><div><h2>Photos of our work</h2><p class="lead">Two upper teeth before and after new crowns, and a crown being checked on a model.</p></div><a href="before-and-after.html" class="see">More before and after</a>
@@ -373,6 +380,7 @@ const heading = (s, from) => { const m = need(s.match(new RegExp(`<h2( id="[^"]+
 const doctors = `<div class="plain-top"><h1 class="big">Our doctors</h1><p class="lead">A root canal specialist, a general dentist and an orthodontist, in one clinic.</p></div>
 <main>
 ${section('doctor').replace('<h2 id="doctor-title">', '<h2 id="doctor-title" class="big">').replace(/<ul class="also">[\s\S]*?<\/ul>\n/, '').replace('onClick="{{ openBook }}"', 'data-doctor="Dr. S. Karthik, MDS" onClick="{{ bookDoctor }}"')}
+${kinds(['Degrees, registration and training', [['Registered dentist', 'Tamil Nadu Dental Council, registration number 13519.'], ['MDS in conservative dentistry and endodontics', 'SRM University, first class, 2015.'], ['BDS', 'The Tamil Nadu Dr. M.G.R. Medical University, 2008.'], ['Dental implants', 'ABC’s of Implantology, a two-day workshop by Implantree Global Foundation in Madurai.'], ['Fixed braces', 'FRUMA, a symposium and workshop on basic fixed orthodontics.'], ['Basic life support', 'Certificate course, November 2026.']]])}
 <div class="docs-wrap"><ul class="docs">
 <li><h2>Dr. B. Deepa, BDS</h2><p><b>Dentist, 10 years of experience</b></p><p>General dental care, from check-ups onwards.</p><button type="button" class="tap solid" data-doctor="Dr. B. Deepa, BDS" onClick="{{ bookDoctor }}">Book with Dr. Deepa</button></li>
 <li><h2>Dr. S. Dwaragesh, MDS</h2><p><b>Orthodontist, 17 years of experience</b></p><p>Braces and clear aligners, for children and adults.</p><button type="button" class="tap solid" data-doctor="Dr. S. Dwaragesh, MDS (orthodontist)" onClick="{{ bookDoctor }}">Book with Dr. Dwaragesh</button></li>
@@ -405,8 +413,9 @@ const clinicPhotos = `${top('Clinic gallery', `${rooms.text} Tap a photo to enla
 <main><section class="photos album">
 <div class="shots" style="--n: ${rooms.n}; --m: ${rooms.m}; --r: ${rooms.r}">${rooms.photos.map(shot).join('')}</div></section>
 ${worth(['What to look for in any dental clinic', [['Tools from a sealed pouch', 'Ask the dentist to open the pouch in front of you. The strip on it changes colour after the steam cleaner has done its work.'], ['New gloves for every patient', 'The dentist should put on a fresh pair after touching a phone, a file or a door.'], ['A clear plan on paper or on a screen', 'You should leave with the tooth number, the treatment and the amount.'], ['A calm waiting room', 'Notice how the staff speak to children and older people. They will speak to you the same way.']]])}</main>`;
-const dentalPhotos = `${top('Dental gallery', 'Before and after photos, implants, smile design and root canal X-rays from our own patients.')}
+const dentalPhotos = `${top('Dental gallery', 'Before and after photos, braces, implants, smile design and root canal X-rays.')}
 <main>${section('results').replace('class="results"', 'class="results all"').replace('\n</section>', '\n<p class="note">Every mouth is different, so your result may not look the same. We tell you what to expect before you decide.</p>\n</section>')}
+${section('case')}
 ${gallery.filter((g) => g !== rooms).map((g) => album(g, g.name, g.more, 'album')).join('\n')}
 ${worth(['How to read a before and after photo', [['Look for the same angle', 'A photo from above or below changes the length of teeth. Both pictures should show the mouth from the same side.'], ['Compare the light', 'Teeth look whiter under a bright flash. The lips and gums should have about the same colour in both photos.'], ['Look at the gums', 'Healthy pink gums around new crowns tell you more than the shade of the crowns.'], ['Ask about a mouth like yours', 'Tell us which photo looks closest to your own teeth, and we will explain what was different and what you can expect.']]])}</main>`;
 
