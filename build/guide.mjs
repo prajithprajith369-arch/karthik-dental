@@ -260,7 +260,7 @@ export default {
 'kids-dentistry': {
   facts: [['First visit', 'By the first birthday'], ['How often', 'Every six months'], ['Time in the chair', '15 to 30 minutes'], ['Pain', 'Numbing gel first, then an injection only if we need one'], ['Parents', 'You stay beside your child']],
   chart: { type: 'mouth', h: 'When does each milk tooth come in?', teeth: 'milk', up: ['8-12', '9-13', '16-22', '13-19', '25-33'], down: ['6-10', '10-16', '17-23', '14-18', '23-31'], shade: { '6-10': 1, '8-12': 1, '9-13': 1, '10-16': 2, '13-19': 2, '14-18': 2, '16-22': 3, '17-23': 3, '25-33': 4, '23-31': 4 }, key: [['First', 1], ['Second', 2], ['Third', 3], ['Last', 4]], note: 'Each number is an age in months. Your child has 20 milk teeth by about two and a half, and a few months early or late is normal.', src: S.milk },
-  deep: ['Looking for the best pediatric dentist in Dindigul?', [
+  deep: ['Dental care for children in Dindigul', [
     ['What a pediatric dentist is', 'A pediatric dentist holds an MDS in children\u2019s dentistry. Our dentists look after check-ups, cavities, broken teeth and braces for children. If your child needs a children\u2019s specialist, sleep dentistry or special care, we tell you and help you find one.'],
     ['Fluoride varnish', 'A dentist paints it on in a minute, without a needle. A Cochrane review found about 37% less decay in milk teeth and 43% less in adult teeth. Ask us whether your child needs it.'],
     ['Sealants', 'A sealant fills the deep lines on a new back tooth, so food cannot hide there. It works best soon after the first adult molars arrive, around age six.'],

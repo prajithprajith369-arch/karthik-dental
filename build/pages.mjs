@@ -369,7 +369,7 @@ ${places('In Dindigul', 'Close enough for a visit before work or after school.',
 ${places('Towns around Dindigul', 'Longer trips, so each page explains what to group into one visit.', areas.filter((a) => a.town))}
 ${chart({ type: 'bars', h: 'How many trips does each treatment take?', max: 18, rows: [['Cleaning or filling', 1, '1'], ['Crown', 2, '2'], ['Root canal and crown', 4, '3 to 4'], ['Implant and crown', 6, '4 to 6'], ['Braces', 18, 'About 18']], note: 'These are the usual numbers of visits. If you live far away, use this to decide what to do with us and what to do with a dentist near your home.' })}
 ${worth(['Before you travel to any dentist', [['Call and describe the problem', 'Tell us which tooth hurts, since when and what sets it off. We can often say how long you need to stay.'], ['Bring old X-rays and reports', 'Carry X-rays from the last year, your list of medicines and your latest sugar reading if you have diabetes.'], ['Eat before you leave', 'Have a proper meal and your usual tablets, because numbness makes eating awkward for a few hours afterwards.'], ['Plan the ride home', 'Come with someone if you expect an extraction or a long treatment.']]])}
-<section class="under"><h2>Before you choose a clinic</h2><ul><li><a href="${best.slug}.html"><h3>How to choose the best dentist in Dindigul</h3>Seven checks you can use for any clinic, near or far.<i>${arrow}</i></a></li></ul></section>`;
+<section class="under"><h2>Before your first visit</h2><ul><li><a href="${best.slug}.html"><h3>Best dentist in Dindigul: what to look for</h3>Seven checks, with our own answers.<i>${arrow}</i></a></li></ul></section>`;
 best.body = `${middle(best)}
 ${about(best)}
 ${chart(best.guide.chart)}
