@@ -660,7 +660,7 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 .spot>div:first-child{gap:14px;margin:0 4px 18px}
 .spot h2{margin:0}
 .spot p{flex-basis:100%;font-size:17px;line-height:25px}
-.spot .solid{width:100%}
+.spot .solid,.far .solid{height:44px;padding:0 18px;border-radius:22px;font-size:14px}
 .crumbs{margin-bottom:6px;padding:0 12px;font-size:14px}
 .crumbs a{padding:9px 0}
 .mid{min-height:0;padding:44px 18px 40px;border-radius:28px}
@@ -670,7 +670,7 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 .far{gap:18px}
 .far h2,.under h2{margin:0 4px 14px;font-size:clamp(30px,8.8vw,40px)}
 .far .lead,.far .small{margin-left:4px;margin-right:4px}
-.far .solid{width:100%}
+.far .solid{margin:16px 0 0 4px}
 .far li{margin:0 4px;padding:14px 0;gap:16px;font-size:18px;line-height:25px}
 .far b{font-size:24px}
 .close{gap:8px;margin:20px 4px 0}
@@ -734,7 +734,7 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 <p class="kind">Restorative dentistry</p>
 <h1 class="big">Fillings, crowns and extractions in Dindigul</h1>
 <p class="lead">We save the tooth when we can, and remove it when we cannot.</p>
-<div class="go"><button type="button" class="tap solid" data-service="Fillings, crowns and extractions" onClick="{{ bookService }}">Book an appointment</button><a href="tel:+918870886988" class="tap solid glass">Call +91 88708 86988</a></div>
+<div class="go"><button type="button" class="tap solid" data-service="Fillings, crowns and extractions" onClick="{{ bookService }}">Book an appointment</button><a href="tel:+918870886988" class="tap solid glass">Call</a></div>
 </main>
 <section class="facts" aria-label="At a glance"><dl><div><dt>Visits</dt><dd>One for a filling, two for a crown</dd></div><div><dt>Time in the chair</dt><dd>30 to 60 minutes</dd></div><div><dt>Pain</dt><dd>We numb the tooth before any deep work</dd></div><div><dt>First step</dt><dd>A look, a tap and an X-ray if we need it</dd></div><div><dt>Eating</dt><dd>When the numbness has gone</dd></div></dl></section>
 <section class="about"><h2>Repairing a damaged tooth</h2><div><p>A small cavity needs only a filling. Left alone, it grows towards the nerve, and the same tooth may then need a root canal, a crown or an extraction.</p><p>We repair teeth with as little drilling as we can, so you keep more of your own tooth. Dentists call this biomimetic dentistry, which means repairs that copy how a natural tooth works.</p><p>When we cannot save a tooth, we remove it and talk about how to fill the gap. We do all of this at our clinic in Dindigul.</p></div></section>
@@ -778,7 +778,7 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 <footer id="footer" class="foot">
 <div class="f-top">
 <h2>Book your next check-up</h2>
-<div class="f-cta"><button type="button" class="tap solid light" onClick="{{ openBook }}">Book an appointment</button><a href="tel:+918870886988" class="tap solid line">Call +91 88708 86988</a></div>
+<div class="f-cta"><button type="button" class="tap solid light" onClick="{{ openBook }}">Book an appointment</button><a href="tel:+918870886988" class="tap solid line">Call</a></div>
 </div>
 <div class="f-cols">
 <div class="f-brand"><div><img src="img/mark.webp" alt="" width="200" height="176" loading="lazy" decoding="async"><img src="img/word.webp" alt="Karthik Dental" title="Karthik Dental" width="700" height="39" loading="lazy" decoding="async"></div><p>Root canal and implant centre in Dindigul.</p></div>

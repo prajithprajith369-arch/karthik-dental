@@ -266,7 +266,7 @@ ${small}
 .spot>div:first-child{gap:14px;margin:0 4px 18px}
 .spot h2{margin:0}
 .spot p{flex-basis:100%;font-size:17px;line-height:25px}
-.spot .solid{width:100%}
+.spot .solid,.far .solid{height:44px;padding:0 18px;border-radius:22px;font-size:14px}
 .crumbs{margin-bottom:6px;padding:0 12px;font-size:14px}
 .crumbs a{padding:9px 0}
 .mid{min-height:0;padding:44px 18px 40px;border-radius:28px}
@@ -276,7 +276,7 @@ ${small}
 .far{gap:18px}
 .far h2,.under h2{margin:0 4px 14px;font-size:clamp(30px,8.8vw,40px)}
 .far .lead,.far .small{margin-left:4px;margin-right:4px}
-.far .solid{width:100%}
+.far .solid{margin:16px 0 0 4px}
 .far li{margin:0 4px;padding:14px 0;gap:16px;font-size:18px;line-height:25px}
 .far b{font-size:24px}
 .close{gap:8px;margin:20px 4px 0}
@@ -297,7 +297,7 @@ for (const t of subs) { const up = need(by.get(t.parent), t.parent); Object.assi
 for (const t of by.values()) { t.guide = need(guide[t.slug], 'guide for ' + t.slug); t.faq = [...t.faq, ...(t.guide.faq ?? [])]; }
 for (const a of [...areas, best]) a.guide = need(local[a.slug], 'guide for ' + a.slug);
 const cited = (g) => sources([g.chart?.src, ...(g.src ?? [])].filter(Boolean));
-const phoneLink = '<a href="tel:+918870886988" class="tap solid glass">Call +91 88708 86988</a>';
+const phoneLink = '<a href="tel:+918870886988" class="tap solid glass">Call</a>';
 const ask = (list) => list.map(([q, a], i) => `<details name="faq"${i ? '' : ' open="{{ true }}"'}><summary><span>${q}</span>${plus}</summary><p>${a}</p></details>`).join('\n');
 const back = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 5l-7 7 7 7"></path></svg>', cross = plus.replace('<svg ', '<svg style="rotate:45deg" ');
 const shot = (p) => `<figure${p.at ? ` style="--at: ${p.at}"` : ''}><button type="button" class="shot-open" onClick="{{ zoom }}" aria-label="Enlarge: ${esc(p.t)}"><img src="${img(p.img)}" alt="${esc(p.alt)}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"></button><figcaption><b>${p.t}</b><span>${p.d}</span></figcaption></figure>`;
@@ -328,7 +328,7 @@ const treatment = (t) => `<main class="top">
 <p class="kind">${t.kind}</p>
 <h1 class="big">${t.h1}</h1>
 <p class="lead">${t.lead}</p>
-<div class="go"><button type="button" class="tap solid" data-service="${esc(t.book ?? t.name)}" onClick="{{ bookService }}">Book an appointment</button><a href="tel:+918870886988" class="tap solid glass">Call +91 88708 86988</a></div>
+<div class="go"><button type="button" class="tap solid" data-service="${esc(t.book ?? t.name)}" onClick="{{ bookService }}">Book an appointment</button><a href="tel:+918870886988" class="tap solid glass">Call</a></div>
 </main>
 ${facts(t.guide.facts)}
 ${about(t)}
