@@ -183,17 +183,18 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 ${chartCss.trim()}
 @media (min-width:768px){.bas.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .far video{display:block;width:100%;height:auto;border-radius:32px;background:#EAF8FB}
-@media (max-width:1080px){.first ol.four{grid-template-columns:repeat(2,minmax(0,1fr))}.points,.way,.far{grid-template-columns:minmax(0,1fr)}.tree{grid-template-columns:repeat(2,minmax(0,1fr))}.care{grid-template-columns:minmax(0,1fr)}.way>img{height:380px}.more h3{font-size:22px;line-height:26px}}
+@media (max-width:1080px){.first ol.four{grid-template-columns:repeat(2,minmax(0,1fr))}.points,.way,.far{grid-template-columns:minmax(0,1fr)}.tree{grid-template-columns:repeat(2,minmax(0,1fr))}.care{grid-template-columns:minmax(0,1fr)}.way>img{height:380px;object-position:50% 0}.more h3{font-size:22px;line-height:26px}}
 @media (min-width:768px){.shots>:first-child:nth-last-child(5){--r:2.05;grid-column:span 2}}
+@media (min-width:768px) and (max-width:1080px){.top{min-height:440px;padding:40px 32px}.top .shot{width:46%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}.top .lead{max-width:17em;font-size:19px;line-height:28px}.top .go{max-width:24em}}
 @media (min-width:768px) and (max-width:900px){.docs{grid-template-columns:minmax(0,1fr)}.docs li{min-height:240px}}
 @media (max-width:767px){
 .root{padding:0 8px 8px}
 .on-desk{display:none}.on-phone{display:block}
 ${small}
 .big{margin-bottom:14px;font-size:clamp(36px,10.6vw,48px)}
-.top{justify-content:flex-start;min-height:0;padding:24px 18px 340px;border-radius:28px}
+.top{justify-content:flex-start;min-height:0;padding:24px 18px 352px;border-radius:28px}
 .top .big{margin-bottom:8px;font-size:clamp(28px,8.2vw,36px)}
-.top .shot{top:auto;bottom:0;width:100%;height:360px;-webkit-mask-image:linear-gradient(transparent,#000 14%);mask-image:linear-gradient(transparent,#000 14%)}
+.top .shot{top:auto;bottom:0;width:100%;height:344px;-webkit-mask-image:linear-gradient(transparent,#000 10%);mask-image:linear-gradient(transparent,#000 10%)}
 .top .kind{margin-bottom:6px;font-size:14px;line-height:19px}
 .top .lead{margin:0;font-size:16px;line-height:23px}
 .top .go{margin-top:16px}
@@ -360,15 +361,15 @@ ${cards('Treatments people ask about', a.more)}
 <section class="under"><h2>Places nearby</h2><ul class="close">${a.near.map((s) => need(spots.get(s), s)).map((o) => `<li><a href="${o.slug}.html">${o.place}</a></li>`).join('')}<li><a href="areas-we-serve.html">All areas</a></li></ul></section>
 ${cited(a.guide)}`;
 const nearest = (a) => a.marks.find(([n]) => n === { 'dentist-near-dindigul-bus-stand': 'Dindigul bus stand', 'dentist-near-nagal-nagar': 'Dindigul Junction railway station', 'dentist-near-begambur': 'Begambur Dargah' }[a.slug] || n.startsWith(a.place)) ?? a.marks.at(-1);
-const places = (title, text, list) => `<section class="far"><div><h2>${title}</h2><p class="lead">${text}</p></div><ul>${list.map((a) => `<li><a href="${a.slug}.html">${a.place}</a><b>${kmText(nearest(a)[1])}</b></li>`).join('')}</ul></section>`;
+const places = (title, text, list) => `<section class="far"><div><h2>${title}</h2><p class="lead">${text}</p></div><ul>${list.toSorted((a, b) => nearest(a)[1] - nearest(b)[1]).map((a) => `<li><a href="${a.slug}.html">${a.place}</a><b>${kmText(nearest(a)[1])}</b></li>`).join('')}</ul></section>`;
 const hub = { slug: 'areas-we-serve', name: 'Areas we serve', h1: 'Dental clinic for Dindigul and nearby towns', kind: 'Areas we serve', title: 'Areas We Serve in and around Dindigul | Karthik Dental',
   desc: 'How far our dental clinic is from Nagal Nagar, Begambur, Palani Road, Chinnalapatti, Vedasandur, Natham and more, with the route from each.',
   lead: 'One clinic, on Aarthi Theatre Road. Pick your place to see the distance, the route and how to plan a visit.' };
 hub.body = `${middle(hub)}
 ${places('In Dindigul', 'Close enough for a visit before work or after school.', areas.filter((a) => !a.town))}
 ${places('Towns around Dindigul', 'Longer trips, so each page explains what to group into one visit.', areas.filter((a) => a.town))}
-${chart({ type: 'bars', h: 'How many trips does each treatment take?', max: 18, rows: [['Cleaning or filling', 1, '1'], ['Crown', 2, '2'], ['Root canal and crown', 4, '3 to 4'], ['Implant and crown', 6, '4 to 6'], ['Braces', 18, 'About 18']], note: 'These are the usual numbers of visits. If you live far away, use this to decide what to do with us and what to do with a dentist near your home.' })}
-${worth(['Before you travel to any dentist', [['Call and describe the problem', 'Tell us which tooth hurts, since when and what sets it off. We can often say how long you need to stay.'], ['Bring old X-rays and reports', 'Carry X-rays from the last year, your list of medicines and your latest sugar reading if you have diabetes.'], ['Eat before you leave', 'Have a proper meal and your usual tablets, because numbness makes eating awkward for a few hours afterwards.'], ['Plan the ride home', 'Come with someone if you expect an extraction or a long treatment.']]])}
+${chart({ type: 'bars', h: 'How many trips does each treatment take?', max: 18, rows: [['Cleaning or filling', 1, '1'], ['Crown', 2, '2'], ['Root canal and crown', 4, '3 to 4'], ['Implant and crown', 6, '4 to 6'], ['Braces', 18, 'About 18']], note: 'These are the usual numbers of visits. If you travel to us, tell us when you book, and we group the steps where we can.' })}
+${worth(['Before you travel to us', [['Call and describe the problem', 'Tell us which tooth hurts, since when and what sets it off. We can often say how long you need to stay.'], ['Bring old X-rays and reports', 'Carry X-rays from the last year, your list of medicines and your latest sugar reading if you have diabetes.'], ['Eat before you leave', 'Have a proper meal and your usual tablets, because numbness makes eating awkward for a few hours afterwards.'], ['Plan the ride home', 'Come with someone if you expect an extraction or a long treatment.']]])}
 <section class="under"><h2>Before your first visit</h2><ul><li><a href="${best.slug}.html"><h3>Best dentist in Dindigul: what to look for</h3>Seven checks, with our own answers.<i>${arrow}</i></a></li></ul></section>`;
 best.body = `${middle(best)}
 ${about(best)}
@@ -403,7 +404,7 @@ const contact = `<main>${heading(section('visit'), 'Visit the clinic')}
 <div><dt>Cannot find us?</dt><dd>Call <a href="tel:+918870886988">+91 88708 86988</a> and we will guide you.</dd></div>
 </dl></div></section>
 ${section('first-visit')}
-${chart({ type: 'spans', h: 'When can you come?', max: 21, min: 8, ticks: [[9, '9 am'], [12, 'Noon'], [15, '3 pm'], [18, '6 pm'], [21, '9 pm']], rows: [['Monday to Saturday, morning', [[9, 13.5]], '9:00 am to 1:30 pm'], ['Monday to Saturday, evening', [[16, 20.5]], '4:00 to 8:30 pm'], ['Sunday, morning only', [[10, 13.5]], '10:00 am to 1:30 pm']], note: 'Come early in a session for a long treatment, so nobody has to rush. Call first if you have pain, and we will tell you the soonest time.' })}
+${chart({ type: 'spans', h: 'When can you come?', max: 21, min: 8, ticks: [[9, '9 am'], [12, 'Noon'], [15, '3 pm'], [18, '6 pm'], [21, '9 pm']], rows: [['Monday to Saturday, morning', [[9, 13.5]], '9:00 am to 1:30 pm'], ['Monday to Saturday, evening', [[16, 20]], '4:00 to 8:00 pm'], ['Sunday, morning only', [[10, 13.5]], '10:00 am to 1:30 pm']], note: 'Come early in a session for a long treatment, so nobody has to rush. Call first if you have pain, and we will tell you the soonest time.' })}
 ${worth(['How to describe a toothache on the phone', [['Say where it is', 'Upper or lower, left or right, front or back. If you cannot tell, say that too, because it helps us.'], ['Say what sets it off', 'Cold, heat, sweets and biting each point to a different problem.'], ['Say how long it lasts', 'Pain that stops with the cold drink is often a cavity. Pain that stays for minutes, or wakes you, points to the nerve.'], ['Say if anything has changed', 'Tell us about swelling, fever, a bad taste or a mouth that will not open. With trouble breathing or swallowing, go to a hospital and do not wait for us.']]])}
 <section class="faq"><div><h2>Before you come</h2><p class="lead">Something else on your mind? Call us and ask.</p></div>
 <div>${ask([['Do you see emergencies?', 'Yes. For a toothache or a broken tooth, call <a href="tel:+918870886988">+91 88708 86988</a> instead of booking online.'], ['Will I know the cost before treatment?', 'Yes. After your check-up you hear the full cost before anything begins.'], ['How can I pay?', 'By cash or UPI.']])}</div></section></main>`;
@@ -453,7 +454,7 @@ const trail = (p) => [{ slug: 'index', name: 'Karthik Dental' }, ...(p.up ? [p.u
 const ld = (graph) => `<script type="application/ld+json">\n${JSON.stringify({ '@context': schema, '@graph': graph }).replace(/</g, '\\u003c')}\n</script>`;
 const data = (p) => {
   const graph = [clinic, { '@type': 'BreadcrumbList', itemListElement: trail(p).map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: url(x.slug) })) }], faq = (p.t ?? p.a ?? p).faq;
-  if (p.t) graph.push({ '@type': 'Service', name: p.t.h1, serviceType: p.name, description: p.desc, url: url(p.slug), areaServed: 'Dindigul', provider: { '@id': clinic['@id'] } });
+  if (p.t) graph.push({ '@type': 'Service', name: p.t.h1.replace(/<[^>]+>/g, ''), serviceType: p.name, description: p.desc, url: url(p.slug), areaServed: 'Dindigul', provider: { '@id': clinic['@id'] } });
   if (p.a) graph.push({ '@type': 'Service', name: p.a.h1, serviceType: 'Dental care', description: p.desc, url: url(p.slug), areaServed: { '@type': 'Place', name: p.a.place, geo: { '@type': 'GeoCoordinates', latitude: p.a.geo[0], longitude: p.a.geo[1] } }, provider: { '@id': clinic['@id'] } });
   if (faq) graph.push({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) });
   return ld(graph);
