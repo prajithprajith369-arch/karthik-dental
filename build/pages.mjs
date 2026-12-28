@@ -170,7 +170,7 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 .mid .lead{max-width:30em;margin:0;font-size:22px;line-height:32px;color:#1F4A5A;text-wrap:balance}
 .mid .go{justify-content:center}
 .land{min-height:clamp(560px,calc(100vh - 132px),830px);padding:56px 0}
-.land .kind{padding:0 20px;font-size:14px;line-height:20px;letter-spacing:.12em;text-transform:uppercase;color:#0A3A4F}
+.land .kind{padding:0 20px;font-weight:800;font-size:14px;line-height:20px;letter-spacing:.12em;text-transform:uppercase;color:#0A3A4F}
 .land h1{margin:0;font-size:clamp(28px,min(7.4vw,86vw/var(--em),15vh),112px);line-height:1.04;font-weight:800;letter-spacing:-.055em}
 .land h1>span{display:flex;align-items:center;justify-content:center;gap:.2em}
 .land h1 b{font-weight:inherit;white-space:nowrap}
