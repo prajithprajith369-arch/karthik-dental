@@ -120,6 +120,11 @@ html{scroll-behavior:smooth}
 .clinic,.visit,.results,.first,.faq{padding:64px clamp(8px,5vw,88px) 48px;scroll-margin-top:16px}
 .reviews{scroll-margin-top:16px}
 .solid{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:56px;padding:0 28px;border:0;border-radius:28px;background:#0A7EA4;color:#fff;font-family:inherit;font-size:16px;font-weight:600;text-decoration:none;cursor:pointer}
+.ic{display:flex;flex:none;align-items:center;justify-content:center;width:36px;height:36px;margin:0 12px 0 -18px;border-radius:50%;background:#fff;color:#0A7EA4}
+.ic.end{margin:0 -18px 0 12px}
+.cta .ic{width:42px;height:42px;margin-right:-20px}
+.light .ic,.glass .ic{background:#0A7EA4;color:#fff}
+.word{display:block;font-size:30px;line-height:32px;font-weight:800;letter-spacing:-.05em;white-space:nowrap;color:#0A3A4F}
 .bento{display:grid;grid-template-columns:1.1fr .9fr 1fr 1fr;grid-template-areas:"family family plain room" "smile book book room";gap:16px}
 .bento article{position:relative;overflow:hidden;box-sizing:border-box;min-height:320px;padding:32px;border-radius:32px;background:#EAF8FB}
 .bento h3{margin:0;font-size:28px;line-height:32px;font-weight:800;letter-spacing:-.04em;text-wrap:balance}
@@ -157,7 +162,7 @@ html{scroll-behavior:smooth}
 .also{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:36px 0 0;padding:28px 0 0;border-top:1px solid #B5E0EB;list-style:none}
 .also h3{margin:0;font-size:21px;line-height:27px;font-weight:800;letter-spacing:-.035em}
 .bio .also p{margin-top:4px;font-size:16px;line-height:24px}
-.name{display:flex;flex-direction:column;gap:5px}
+.name{display:flex;flex-direction:column;gap:2px}
 .name small{font-size:13px;line-height:16px;font-weight:600;letter-spacing:.005em;color:#35606F;white-space:nowrap}
 .faq p a{font-weight:700;white-space:nowrap}
 .hours dl{margin:28px 0 32px}
@@ -235,7 +240,6 @@ html{scroll-behavior:smooth}
 .f-cols{display:grid;grid-template-columns:1.35fr .95fr 1.3fr 1.25fr 1fr;gap:40px clamp(18px,2.4vw,40px);padding:56px 0}
 .f-brand>div{display:flex;align-items:center;gap:12px;filter:brightness(0) invert(1)}
 .f-brand img:first-child{width:46px;height:auto}
-.f-brand img:last-child{width:min(190px,70%);height:auto}
 .f-brand p{margin:18px 0 0;max-width:17em;font-size:16px;line-height:24px;font-weight:500;color:#EFFAFD}
 .foot h3{margin:0 0 10px;font-size:16px;line-height:24px;font-weight:600}
 .foot ul{margin:0;padding:0;list-style:none;font-size:16px;line-height:24px;font-weight:500;color:#EFFAFD}
@@ -342,7 +346,13 @@ html{scroll-behavior:smooth}
 .doctor h2{font-size:min(9.2vw,44px)}
 .also{grid-template-columns:minmax(0,1fr);gap:16px;margin:28px 4px 0;padding-top:22px}
 .bio .also p{margin:2px 0 0}
-.name{gap:4px}
+.ic,.cta .ic{width:30px;height:30px;margin:0 8px 0 -10px}
+.ic.end,.cta .ic.end{margin:0 -10px 0 8px}
+.ic svg{width:15px;height:15px}
+.cta .ic.end,.f-cta .ic.end,.go .ic.end{margin:0 0 0 7px}
+.f-cta .ic,.go .ic{margin:0 7px 0 0}
+.word{font-size:26px;line-height:27px}
+.name{gap:2px}
 .name small{font-size:12px;line-height:14px;letter-spacing:-.01em}
 .results,.first,.faq{padding:40px 8px 32px}
 .lead{margin:0 4px;font-size:17px;line-height:25px}
@@ -428,7 +438,7 @@ main .cta-call{animation-delay:.4s}
 <div style="box-sizing: border-box; padding: 0 8px 8px; background: #FFFFFF; color: #0A3A4F; font-family: Inter, system-ui, sans-serif">
 <div style="min-height: min(100svh, 760px); box-sizing: border-box; padding-bottom: 0; display: flex; flex-direction: column">
 <header style="display: flex; align-items: center; justify-content: space-between; padding: 10px 4px 10px 8px">
-<a href="#" style="display: flex; align-items: center; gap: 10px; min-height: 48px; text-decoration: none"><img src="img/mark.webp" alt="" style="width: 42px; height: auto; display: block"><span class="name"><img src="img/word.webp" alt="Karthik Dental" title="Karthik Dental" style="width: 168px; height: auto; display: block"><small>Root Canal and Implant Centre</small></span></a>
+<a href="#" style="display: flex; align-items: center; gap: 10px; min-height: 48px; text-decoration: none"><img src="img/mark.webp" alt="" style="width: 42px; height: auto; display: block"><span class="name"><b class="word">Karthik Dental</b><small>Root Canal and Implant Centre</small></span></a>
 <button type="button" aria-label="Open menu" class="tap" onClick="{{ openMenu }}" style="cursor: pointer; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 24px; background: #CFEFF6; color: #0A3A4F; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 16h16"></path></svg></button>
 </header>
 <main style="position: relative; flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 0; isolation: isolate; overflow: hidden; border-radius: 28px; background: #CFEFF6; text-align: center">
@@ -441,8 +451,8 @@ main .cta-call{animation-delay:.4s}
 </h1>
 <p style="margin: clamp(10px, 4svh - 18px, 16px) 0 0; padding: 0 24px; font-size: 17px; line-height: 24px; font-weight: 500; letter-spacing: -0.01em; color: #35606F; text-wrap: balance">Gentle dental care, from check-ups to implants.</p>
 <div style="display: flex; flex-wrap: wrap; align-self: stretch; gap: 8px; padding: 0 8px; margin-top: clamp(16px, 8svh - 38px, 30px)">
-<button type="button" class="tap cta" onClick="{{ openBook }}" style="display: flex; align-items: center; justify-content: center; box-sizing: border-box; flex: 1 1 auto; height: 46px; border-radius: 23px; font-size: clamp(13px, 3.6vw, 14px); letter-spacing: -0.01em; white-space: nowrap; font-weight: 600; text-decoration: none; padding: 0 8px; background: linear-gradient(180deg, rgba(10, 126, 164, 0.94) 0%, rgba(8, 100, 134, 0.94) 100%); border: 1px solid rgba(255, 255, 255, 0.45); box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.55), inset 0 -10px 18px rgba(255, 255, 255, 0.12), 0 10px 20px rgba(8, 100, 134, 0.32); backdrop-filter: blur(14px) saturate(1.5); -webkit-backdrop-filter: blur(14px) saturate(1.5); color: #FFFFFF; font-family: inherit; cursor: pointer">Book an appointment</button>
-<a href="tel:+918870886988" class="tap cta" style="display: flex; align-items: center; justify-content: center; box-sizing: border-box; flex: 1 1 auto; height: 46px; border-radius: 23px; font-size: clamp(13px, 3.6vw, 14px); letter-spacing: -0.01em; white-space: nowrap; font-weight: 600; text-decoration: none; gap: 7px; padding: 0 10px 0 6px; background: linear-gradient(160deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.34) 55%, rgba(255, 255, 255, 0.58) 100%); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: inset 0 1.5px 1px #FFFFFF, inset 0 -10px 18px rgba(34, 170, 205, 0.12), 0 10px 20px rgba(8, 100, 134, 0.18); backdrop-filter: blur(14px) saturate(1.5); -webkit-backdrop-filter: blur(14px) saturate(1.5); color: #0A3A4F"><span style="display: flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; border-radius: 16px; background: #0A7EA4; color: #FFFFFF; box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.5)"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span><span style="display: flex; flex-direction: column; align-items: flex-start; text-align: left"><span style="font-size: 11px; line-height: 13px">Call us</span><span style="font-size: clamp(12.5px, 3.6vw, 14px); line-height: 18px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap">+91 88708 86988</span></span></a>
+<button type="button" class="tap cta" onClick="{{ openBook }}" style="display: flex; align-items: center; justify-content: center; box-sizing: border-box; flex: 1 1 auto; height: 46px; border-radius: 23px; font-size: clamp(13px, 3.6vw, 14px); letter-spacing: -0.01em; white-space: nowrap; font-weight: 600; text-decoration: none; padding: 0 8px; background: linear-gradient(180deg, rgba(10, 126, 164, 0.94) 0%, rgba(8, 100, 134, 0.94) 100%); border: 1px solid rgba(255, 255, 255, 0.45); box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.55), inset 0 -10px 18px rgba(255, 255, 255, 0.12), 0 10px 20px rgba(8, 100, 134, 0.32); backdrop-filter: blur(14px) saturate(1.5); -webkit-backdrop-filter: blur(14px) saturate(1.5); color: #FFFFFF; font-family: inherit; cursor: pointer">Book an appointment<i class="ic end"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></i></button>
+<a href="tel:+918870886988" class="tap cta" style="display: flex; align-items: center; justify-content: center; box-sizing: border-box; flex: 1 1 auto; height: 46px; border-radius: 23px; font-size: clamp(13px, 3.6vw, 14px); letter-spacing: -0.01em; white-space: nowrap; font-weight: 600; text-decoration: none; gap: 7px; padding: 0 10px 0 6px; background: linear-gradient(160deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.34) 55%, rgba(255, 255, 255, 0.58) 100%); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: inset 0 1.5px 1px #FFFFFF, inset 0 -10px 18px rgba(34, 170, 205, 0.12), 0 10px 20px rgba(8, 100, 134, 0.18); backdrop-filter: blur(14px) saturate(1.5); -webkit-backdrop-filter: blur(14px) saturate(1.5); color: #0A3A4F"><span style="display: flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; border-radius: 16px; background: #0A7EA4; color: #FFFFFF; box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.5)"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span>Call</a>
 </div>
 </main>
 </div>
@@ -719,7 +729,7 @@ main .cta-call{animation-delay:.4s}
 <article class="b-plain"><img src="img/b-plan.webp" alt="Dentist pointing at a full-mouth dental X-ray on a tablet" title="Dentist pointing at a full-mouth dental X-ray on a tablet" width="760" height="504" class="bg" decoding="async"><h3>You hear the plan first</h3><p>We explain what we found, your options and the cost before we start.</p></article>
 <article class="b-room"><img src="img/clinic-chair.webp" alt="Treatment room with a dental chair" title="Treatment room with a dental chair" width="696" height="1200" loading="lazy" decoding="async"><h3>Clean, calm treatment rooms</h3></article>
 <article class="b-smile"><img src="img/b-calm.webp" alt="Woman relaxing in a dental chair with her eyes closed" title="Woman relaxing in a dental chair with her eyes closed" width="760" height="504" class="bg" decoding="async"><h3>Gentle, at your pace</h3><p>Ask us to stop or slow down at any point.</p></article>
-<article class="b-book"><img src="img/b-phone.webp" alt="Phone beside a desk calendar and a plant" title="Phone beside a desk calendar and a plant" width="760" height="504" class="bg" decoding="async"><div><h3>Book in under a minute</h3><p>Pick a treatment and a day. We call you back to confirm.</p><button type="button" class="tap solid" onClick="{{ openBook }}">Book an appointment</button></div></article>
+<article class="b-book"><img src="img/b-phone.webp" alt="Phone beside a desk calendar and a plant" title="Phone beside a desk calendar and a plant" width="760" height="504" class="bg" decoding="async"><div><h3>Book in under a minute</h3><p>Pick a treatment and a day. We call you back to confirm.</p><button type="button" class="tap solid" onClick="{{ openBook }}">Book an appointment<i class="ic end"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></i></button></div></article>
 </div>
 </section>
 <section id="doctor" aria-labelledby="doctor-title" class="doctor">
@@ -729,7 +739,7 @@ main .cta-call{animation-delay:.4s}
 <p><b>Conservative dentistry and endodontics, 17 years of experience</b></p>
 <p>Tamil Nadu Dental Council registration no. 13519</p>
 <p>We practise evidence-based and biomimetic dentistry: treatment backed by research, keeping as much of your natural tooth as we can.</p>
-<button type="button" class="tap solid" onClick="{{ openBook }}">Book with Dr. Karthik</button>
+<button type="button" class="tap solid" onClick="{{ openBook }}">Book with Dr. Karthik<i class="ic end"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></i></button>
 <ul class="also">
 <li><h3>Dr. B. Deepa, BDS</h3><p>Dentist, 10 years of experience</p></li>
 <li><h3>Dr. S. Dwaragesh, MDS</h3><p>Orthodontist, 17 years of experience</p></li>
@@ -771,10 +781,10 @@ main .cta-call{animation-delay:.4s}
 <footer id="footer" class="foot">
 <div class="f-top">
 <h2>Book your next check-up</h2>
-<div class="f-cta"><button type="button" class="tap solid light" onClick="{{ openBook }}">Book an appointment</button><a href="tel:+918870886988" class="tap solid line">Call</a></div>
+<div class="f-cta"><button type="button" class="tap solid light" onClick="{{ openBook }}">Book an appointment<i class="ic end"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></i></button><a href="tel:+918870886988" class="tap solid line"><i class="ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></i>Call</a></div>
 </div>
 <div class="f-cols">
-<div class="f-brand"><div><img src="img/mark.webp" alt="" width="200" height="176" loading="lazy" decoding="async"><img src="img/word.webp" alt="Karthik Dental" title="Karthik Dental" width="706" height="45" loading="lazy" decoding="async"></div><p>Root canal and implant centre in Dindigul.</p></div>
+<div class="f-brand"><div><img src="img/mark.webp" alt="" width="200" height="176" loading="lazy" decoding="async"><b class="word">Karthik Dental</b></div><p>Root canal and implant centre in Dindigul.</p></div>
 <div><h3>Clinic</h3><ul><li><a href="before-and-after">Before and after</a></li><li><a href="gallery">Clinic gallery</a></li><li><a href="#reviews">Reviews</a></li><li><a href="doctors">Our doctors</a></li><li><a href="#first-visit">Your first visit</a></li><li><a href="#faq">Common questions</a></li><li><a href="areas-we-serve">Areas we serve</a></li><li><a href="best-dentist-in-dindigul">Dentist in Dindigul</a></li></ul></div>
 <div><h3>Services</h3><ul><li><a href="dental-implants">Dental implants</a></li><li><a href="root-canal">Root canal</a></li><li><a href="braces-and-aligners">Braces and aligners</a></li><li><a href="cleaning-and-gum-care">Cleaning and gum care</a></li><li><a href="smile-makeover">Smile makeover</a></li><li><a href="fillings-crowns-and-extractions">Fillings, crowns and extractions</a></li><li><a href="dentures">Dentures</a></li><li><a href="kids-dentistry">Kids' dentistry</a></li></ul></div>
 <div><h3>Visit us</h3><ul><li>16F, Hope Villa, near Carnival Cinemas, Aarthi Theatre Road, Dindigul 624001</li><li>Mon to Sat<br>9:00 am to 1:30 pm<br>4:00 pm to 8:00 pm</li><li>Sunday<br>10:00 am to 1:30 pm</li></ul></div>
@@ -826,7 +836,7 @@ main .cta-call{animation-delay:.4s}
 <a href="gallery" style="display: flex; align-items: center; min-height: 54px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid #CFEFF6">Clinic gallery</a>
 <a href="contact" style="display: flex; align-items: center; min-height: 54px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid #CFEFF6">Contact</a>
 </nav>
-<button type="button" class="tap" onClick="{{ menuBook }}" style="display: flex; align-items: center; justify-content: center; width: 100%; height: 52px; padding: 0; border: 0; border-radius: 26px; background: #0A7EA4; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 20px">Book an appointment</button>
+<button type="button" class="tap" onClick="{{ menuBook }}" style="display: flex; align-items: center; justify-content: center; width: 100%; height: 52px; padding: 0; border: 0; border-radius: 26px; background: #0A7EA4; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 20px">Book an appointment<i class="ic end"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></i></button>
 </div>
 </dialog>
 </div>

@@ -116,6 +116,11 @@ html{scroll-behavior:smooth}
 .clinic,.visit,.results,.first,.faq{padding:64px clamp(8px,5vw,88px) 48px;scroll-margin-top:16px}
 .reviews{scroll-margin-top:16px}
 .solid{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:56px;padding:0 28px;border:0;border-radius:28px;background:#0A7EA4;color:#fff;font-family:inherit;font-size:16px;font-weight:600;text-decoration:none;cursor:pointer}
+.ic{display:flex;flex:none;align-items:center;justify-content:center;width:36px;height:36px;margin:0 12px 0 -18px;border-radius:50%;background:#fff;color:#0A7EA4}
+.ic.end{margin:0 -18px 0 12px}
+.cta .ic{width:42px;height:42px;margin-right:-20px}
+.light .ic,.glass .ic{background:#0A7EA4;color:#fff}
+.word{display:block;font-size:30px;line-height:32px;font-weight:800;letter-spacing:-.05em;white-space:nowrap;color:#0A3A4F}
 .bento{display:grid;grid-template-columns:1.1fr .9fr 1fr 1fr;grid-template-areas:"family family plain room" "smile book book room";gap:16px}
 .bento article{position:relative;overflow:hidden;box-sizing:border-box;min-height:320px;padding:32px;border-radius:32px;background:#EAF8FB}
 .bento h3{margin:0;font-size:28px;line-height:32px;font-weight:800;letter-spacing:-.04em;text-wrap:balance}
@@ -153,7 +158,7 @@ html{scroll-behavior:smooth}
 .also{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:36px 0 0;padding:28px 0 0;border-top:1px solid #B5E0EB;list-style:none}
 .also h3{margin:0;font-size:21px;line-height:27px;font-weight:800;letter-spacing:-.035em}
 .bio .also p{margin-top:4px;font-size:16px;line-height:24px}
-.name{display:flex;flex-direction:column;gap:5px}
+.name{display:flex;flex-direction:column;gap:2px}
 .name small{font-size:13px;line-height:16px;font-weight:600;letter-spacing:.005em;color:#35606F;white-space:nowrap}
 .faq p a{font-weight:700;white-space:nowrap}
 .hours dl{margin:28px 0 32px}
@@ -231,7 +236,6 @@ html{scroll-behavior:smooth}
 .f-cols{display:grid;grid-template-columns:1.35fr .95fr 1.3fr 1.25fr 1fr;gap:40px clamp(18px,2.4vw,40px);padding:56px 0}
 .f-brand>div{display:flex;align-items:center;gap:12px;filter:brightness(0) invert(1)}
 .f-brand img:first-child{width:46px;height:auto}
-.f-brand img:last-child{width:min(190px,70%);height:auto}
 .f-brand p{margin:18px 0 0;max-width:17em;font-size:16px;line-height:24px;font-weight:500;color:#EFFAFD}
 .foot h3{margin:0 0 10px;font-size:16px;line-height:24px;font-weight:600}
 .foot ul{margin:0;padding:0;list-style:none;font-size:16px;line-height:24px;font-weight:500;color:#EFFAFD}
@@ -543,7 +547,13 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 .doctor h2{font-size:min(9.2vw,44px)}
 .also{grid-template-columns:minmax(0,1fr);gap:16px;margin:28px 4px 0;padding-top:22px}
 .bio .also p{margin:2px 0 0}
-.name{gap:4px}
+.ic,.cta .ic{width:30px;height:30px;margin:0 8px 0 -10px}
+.ic.end,.cta .ic.end{margin:0 -10px 0 8px}
+.ic svg{width:15px;height:15px}
+.cta .ic.end,.f-cta .ic.end,.go .ic.end{margin:0 0 0 7px}
+.f-cta .ic,.go .ic{margin:0 7px 0 0}
+.word{font-size:26px;line-height:27px}
+.name{gap:2px}
 .name small{font-size:12px;line-height:14px;letter-spacing:-.01em}
 .results,.first,.faq{padding:40px 8px 32px}
 .lead{margin:0 4px;font-size:17px;line-height:25px}
@@ -688,7 +698,7 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 .land h1 img{width:.88em}
 .land .lead{margin-top:14px;font-size:17px;line-height:24px}
 .land .go{padding:0 8px}
-.land .go .solid{flex:none;padding:0 22px}
+.land .go .solid{flex:none;padding:0 16px}
 .far,.under{padding:40px 8px 24px}
 .far{gap:18px}
 .far h2,.under h2{margin:0 4px 14px;font-size:clamp(30px,8.8vw,40px)}
@@ -738,7 +748,7 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 </helmet>
 <div id="top" class="root">
 <div class="on-desk"><header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; padding: 14px clamp(8px, 5vw, 88px)">
-<a href="./" style="display: flex; align-items: center; gap: 14px; min-height: 48px; text-decoration: none"><img src="img/mark.webp" alt="" style="width: 50px; height: auto; display: block"><span class="name"><img src="img/word.webp" alt="Karthik Dental" title="Karthik Dental" style="width: 232px; height: auto; display: block"><small>Root Canal and Implant Centre</small></span></a>
+<a href="./" style="display: flex; align-items: center; gap: 14px; min-height: 48px; text-decoration: none"><img src="img/mark.webp" alt="" style="width: 50px; height: auto; display: block"><span class="name"><b class="word">Karthik Dental</b><small>Root Canal and Implant Centre</small></span></a>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 32px; font-size: 16px; font-weight: 600; letter-spacing: -0.01em">
 <a href="./#services" style="text-decoration: none; padding: 13px 0">Services</a>
 <a href="./#clinic" style="text-decoration: none; padding: 13px 0">Our clinic</a>
@@ -748,7 +758,7 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 </nav>
 </header></div>
 <div class="on-phone"><header style="display: flex; align-items: center; justify-content: space-between; padding: 10px 4px 10px 8px">
-<a href="./" style="display: flex; align-items: center; gap: 10px; min-height: 48px; text-decoration: none"><img src="img/mark.webp" alt="" style="width: 42px; height: auto; display: block"><span class="name"><img src="img/word.webp" alt="Karthik Dental" title="Karthik Dental" style="width: 168px; height: auto; display: block"><small>Root Canal and Implant Centre</small></span></a>
+<a href="./" style="display: flex; align-items: center; gap: 10px; min-height: 48px; text-decoration: none"><img src="img/mark.webp" alt="" style="width: 42px; height: auto; display: block"><span class="name"><b class="word">Karthik Dental</b><small>Root Canal and Implant Centre</small></span></a>
 <button type="button" aria-label="Open menu" class="tap" onClick="{{ openMenu }}" style="cursor: pointer; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 24px; background: #CFEFF6; color: #0A3A4F; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 16h16"></path></svg></button>
 </header></div>
 <nav aria-label="Where you are" class="crumbs"><a href="./">Karthik Dental</a><span aria-hidden="true">/</span>Kids’ dentistry</nav>
@@ -757,7 +767,7 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 <p class="kind">Paediatric dentistry</p>
 <h1 class="big">Kids’ dentistry in Dindigul</h1>
 <p class="lead">Gentle first visits and careful treatment for little teeth.</p>
-<div class="go"><button type="button" class="tap solid" data-service="Kids' dentistry" onClick="{{ bookService }}">Book an appointment</button><a href="tel:+918870886988" class="tap solid glass">Call</a></div>
+<div class="go"><button type="button" class="tap solid" data-service="Kids' dentistry" onClick="{{ bookService }}">Book an appointment<i class="ic end"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></i></button><a href="tel:+918870886988" class="tap solid glass"><i class="ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></i>Call</a></div>
 </main>
 <section class="facts" aria-label="At a glance"><dl><div><dt>First visit</dt><dd>By the first birthday</dd></div><div><dt>How often</dt><dd>Every six months</dd></div><div><dt>Time in the chair</dt><dd>15 to 30 minutes</dd></div><div><dt>Pain</dt><dd>Numbing gel first, then an injection only if we need one</dd></div><div><dt>Parents</dt><dd>You stay beside your child</dd></div></dl></section>
 <section class="about"><h2>Why milk teeth matter</h2><div><p>Milk teeth help children eat and learn to speak clearly. They also hold the space for adult teeth, so losing one too early can leave the next one short of room.</p><p>Cavities grow faster in milk teeth because the outer layer is thinner. A dark spot is worth showing us, even when it does not hurt.</p><p>Our clinic in Dindigul keeps first visits short. Your child looks around, sits in the chair and has their teeth counted.</p></div></section>
@@ -793,10 +803,10 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 <footer id="footer" class="foot">
 <div class="f-top">
 <h2>Book your next check-up</h2>
-<div class="f-cta"><button type="button" class="tap solid light" onClick="{{ openBook }}">Book an appointment</button><a href="tel:+918870886988" class="tap solid line">Call</a></div>
+<div class="f-cta"><button type="button" class="tap solid light" onClick="{{ openBook }}">Book an appointment<i class="ic end"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></i></button><a href="tel:+918870886988" class="tap solid line"><i class="ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></i>Call</a></div>
 </div>
 <div class="f-cols">
-<div class="f-brand"><div><img src="img/mark.webp" alt="" width="200" height="176" loading="lazy" decoding="async"><img src="img/word.webp" alt="Karthik Dental" title="Karthik Dental" width="706" height="45" loading="lazy" decoding="async"></div><p>Root canal and implant centre in Dindigul.</p></div>
+<div class="f-brand"><div><img src="img/mark.webp" alt="" width="200" height="176" loading="lazy" decoding="async"><b class="word">Karthik Dental</b></div><p>Root canal and implant centre in Dindigul.</p></div>
 <div><h3>Clinic</h3><ul><li><a href="before-and-after">Before and after</a></li><li><a href="gallery">Clinic gallery</a></li><li><a href="./#reviews">Reviews</a></li><li><a href="doctors">Our doctors</a></li><li><a href="./#first-visit">Your first visit</a></li><li><a href="./#faq">Common questions</a></li><li><a href="areas-we-serve">Areas we serve</a></li><li><a href="best-dentist-in-dindigul">Dentist in Dindigul</a></li></ul></div>
 <div><h3>Services</h3><ul><li><a href="dental-implants">Dental implants</a></li><li><a href="root-canal">Root canal</a></li><li><a href="braces-and-aligners">Braces and aligners</a></li><li><a href="cleaning-and-gum-care">Cleaning and gum care</a></li><li><a href="smile-makeover">Smile makeover</a></li><li><a href="fillings-crowns-and-extractions">Fillings, crowns and extractions</a></li><li><a href="dentures">Dentures</a></li><li><a href="kids-dentistry" aria-current="page">Kids' dentistry</a></li></ul></div>
 <div><h3>Visit us</h3><ul><li>16F, Hope Villa, near Carnival Cinemas, Aarthi Theatre Road, Dindigul 624001</li><li>Mon to Sat<br>9:00 am to 1:30 pm<br>4:00 pm to 8:00 pm</li><li>Sunday<br>10:00 am to 1:30 pm</li></ul></div>
@@ -848,7 +858,7 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 <a href="gallery" style="display: flex; align-items: center; min-height: 54px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid #CFEFF6">Clinic gallery</a>
 <a href="contact" style="display: flex; align-items: center; min-height: 54px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid #CFEFF6">Contact</a>
 </nav>
-<button type="button" class="tap" onClick="{{ menuBook }}" style="display: flex; align-items: center; justify-content: center; width: 100%; height: 52px; padding: 0; border: 0; border-radius: 26px; background: #0A7EA4; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 20px">Book an appointment</button>
+<button type="button" class="tap" onClick="{{ menuBook }}" style="display: flex; align-items: center; justify-content: center; width: 100%; height: 52px; padding: 0; border: 0; border-radius: 26px; background: #0A7EA4; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 20px">Book an appointment<i class="ic end"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></i></button>
 </div>
 </dialog>
 </div>

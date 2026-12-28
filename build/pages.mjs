@@ -292,7 +292,7 @@ ${small}
 .land h1 img{width:.88em}
 .land .lead{margin-top:14px;font-size:17px;line-height:24px}
 .land .go{padding:0 8px}
-.land .go .solid{flex:none;padding:0 22px}
+.land .go .solid{flex:none;padding:0 16px}
 .far,.under{padding:40px 8px 24px}
 .far{gap:18px}
 .far h2,.under h2{margin:0 4px 14px;font-size:clamp(30px,8.8vw,40px)}
@@ -319,7 +319,8 @@ for (const t of by.values()) { t.guide = need(guide[t.slug], 'guide for ' + t.sl
 for (const a of [...areas, best]) a.guide = need(local[a.slug], 'guide for ' + a.slug);
 for (const a of areas) { a.land = need(landing[a.slug], 'landing words for ' + a.slug); a.h1 = a.land.hero.flat().join(' '); }
 const cited = (g) => sources([g.chart?.src, ...(g.src ?? [])].filter(Boolean));
-const phoneLink = '<a href="tel:+918870886988" class="tap solid glass">Call</a>';
+const bookIcon = '<i class="ic end"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></i>', callIcon = '<i class="ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></i>';
+const phoneLink = `<a href="tel:+918870886988" class="tap solid glass">${callIcon}Call</a>`;
 const ask = (list) => list.map(([q, a], i) => `<details name="faq"${i ? '' : ' open="{{ true }}"'}><summary><span>${q}</span>${plus}</summary><p>${a}</p></details>`).join('\n');
 const back = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 5l-7 7 7 7"></path></svg>', cross = plus.replace('<svg ', '<svg style="rotate:45deg" ');
 const shot = (p) => `<figure${p.at ? ` style="--at: ${p.at}"` : ''}><button type="button" class="shot-open" onClick="{{ zoom }}" aria-label="Enlarge: ${esc(p.t)}"><img src="${img(p.img)}" alt="${esc(p.alt)}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"></button><figcaption><b>${p.t}</b><span>${p.d}</span></figcaption></figure>`;
@@ -329,7 +330,7 @@ const album = (g, title, link, cls) => `<section class="photos ${cls}"${cls === 
 const pair = (n) => need([...section('results').matchAll(/<figure class="ba"[\s\S]*?<\/figure>/g)].map((m) => m[0]).find((f) => f.includes(img(n + '-after'))), n).replace(/<figure class="ba"[^>]*>/, '<figure class="ba" data-on>').replace(/<figcaption><b>(.*?)<\/b>(.*?)<\/figcaption>/, '<figcaption><b>$1</b><span>$2</span></figcaption>');
 // the case study is written once, on the home page
 const study = (t) => `${t.pairs ? `<section class="results"><h2>Before and after braces</h2><p class="lead">Slide the logo across each photo, or <a href="dental-braces.html">see each stage</a>.</p>
-<div class="bas two">${t.pairs.map((n, i) => i ? pair(n).replace(' data-on', '') : pair(n)).join('')}</div>${cut(section('results'), '<div class="ba-nav">', '</div></div>').replace(/of \d+/, 'of ' + t.pairs.length)}</section>\n` : ''}${t.scan ? section('case').replace(/<a [^>]*>About clear aligners<\/a>/, `<button type="button" class="tap solid" data-service="${esc(t.book ?? t.name)}" onClick="{{ bookService }}">Book an appointment</button>`) + section('sim') + `
+<div class="bas two">${t.pairs.map((n, i) => i ? pair(n).replace(' data-on', '') : pair(n)).join('')}</div>${cut(section('results'), '<div class="ba-nav">', '</div></div>').replace(/of \d+/, 'of ' + t.pairs.length)}</section>\n` : ''}${t.scan ? section('case').replace(/<a [^>]*>About clear aligners<\/a>/, `<button type="button" class="tap solid" data-service="${esc(t.book ?? t.name)}" onClick="{{ bookService }}">Book an appointment${bookIcon}</button>`) + section('sim') + `
 <section class="far"><div><h2>What a 3D scan of teeth looks like</h2><p class="lead">Aligner trays are planned on a scan like this one, so each tray fits the teeth it has to move.</p></div>
 <video src="${design ? img('aligner-scan.mp4') : 'img/aligner-scan.mp4'}" poster="${img('aligner-scan')}" width="960" height="602" controls muted playsinline preload="none" aria-label="3D scan of upper and lower teeth, turning to show every side"></video></section>` : t.pairs ? section('case') + '\n' + section('sim') : ''}`;
 const work = (t) => {
@@ -350,7 +351,7 @@ const treatment = (t) => `<main class="top">
 <p class="kind">${t.kind}</p>
 <h1 class="big">${t.h1}</h1>
 <p class="lead">${t.lead}</p>
-<div class="go"><button type="button" class="tap solid" data-service="${esc(t.book ?? t.name)}" onClick="{{ bookService }}">Book an appointment</button><a href="tel:+918870886988" class="tap solid glass">Call</a></div>
+<div class="go"><button type="button" class="tap solid" data-service="${esc(t.book ?? t.name)}" onClick="{{ bookService }}">Book an appointment${bookIcon}</button><a href="tel:+918870886988" class="tap solid glass">${callIcon}Call</a></div>
 </main>
 ${facts(t.guide.facts)}
 ${about(t)}
@@ -378,7 +379,7 @@ const middle = (p, go) => `<main class="mid">
 <p class="kind">${p.kind}</p>
 <h1 class="big">${p.h1}</h1>
 <p class="lead">${p.lead}</p>
-${go ?? `<div class="go"><button type="button" class="tap solid" onClick="{{ openBook }}">Book an appointment</button>${phoneLink}</div>`}
+${go ?? `<div class="go"><button type="button" class="tap solid" onClick="{{ openBook }}">Book an appointment${bookIcon}</button>${phoneLink}</div>`}
 </main>`;
 const kmText = (n) => n < 1 ? `${Math.round(n * 1000)} m` : `${n} km`;
 const directions = (from) => `https://www.google.com/maps/dir/?api=1&amp;origin=${encodeURIComponent(from)}&amp;destination=Karthik+dental+clinic+Dindigul`;
@@ -393,7 +394,7 @@ const hero = (a) => { const [one, two] = a.land.hero, em = Math.max(...a.land.he
 <p class="kind">Karthik Dental, ${kmText(nearest(a)[1])} by road</p>
 <h1 style="--em: ${em.toFixed(1)}; --word: ${word.toFixed(1)}">${line(one, 'tooth', '#0A3A4F', '#087EA4')} ${line(two, 'smile', '#0B5F8A', '#0A7E8C')}</h1>
 <p class="lead">${a.land.lead.replace(/(\d) km/g, '$1&nbsp;km')}</p>
-<div class="go"><button type="button" class="tap solid" onClick="{{ openBook }}">Book an appointment</button>${phoneLink}</div>
+<div class="go"><button type="button" class="tap solid" onClick="{{ openBook }}">Book an appointment${bookIcon}</button>${phoneLink}</div>
 </main>`; };
 // the area's own treatments come first; the first two get the wide cards
 const treats = (a) => { const s = section('services'), all = s.match(/<details name="services"[\s\S]*?<\/details>/g), first = a.more.map((m) => need(all.find((d) => d.includes(`href="${m}.html"`) || d.includes(`href="${board(m)}.dc.html"`)), m));
