@@ -299,6 +299,10 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 .solid.glass{background:rgba(255,255,255,.72);color:#0A3A4F;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 10px 24px rgba(8,100,134,.12)}
 .points,.care-wrap,.more,.docs-wrap,.way,.about,.kinds{padding:64px clamp(8px,5vw,88px) 48px}
 .points h2,.care h2,.more h2,.way h2,.about h2,.kinds h2{margin:0 0 28px;max-width:13em;font-size:clamp(34px,4vw,54px);line-height:1.05;font-weight:800;letter-spacing:-.045em;text-wrap:balance}
+.spot>div:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;margin-bottom:28px}
+.spot h2{flex-basis:100%;max-width:none;margin:0 0 8px}
+.spot p{flex:1 1 280px;margin:0;font-size:19px;line-height:28px;font-weight:500;color:#35606F}
+.spot .map{margin-top:0}
 .about{display:grid;grid-template-columns:5fr 7fr;gap:20px clamp(32px,6vw,96px);padding-bottom:16px}
 .about h2{margin:0}
 .about p{margin:0 0 18px;max-width:36em;font-size:20px;line-height:31px;font-weight:500;color:#1F4A5A;text-wrap:pretty}
@@ -652,6 +656,11 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 .way dt{font-size:21px;line-height:27px}
 .way dd{font-size:16px;line-height:24px}
 .results.all{padding-top:18px}
+.spot{padding-top:32px}
+.spot>div:first-child{gap:14px;margin:0 4px 18px}
+.spot h2{margin:0}
+.spot p{flex-basis:100%;font-size:17px;line-height:25px}
+.spot .solid{width:100%}
 .crumbs{margin-bottom:6px;padding:0 12px;font-size:14px}
 .crumbs a{padding:9px 0}
 .mid{min-height:0;padding:44px 18px 40px;border-radius:28px}
@@ -847,6 +856,8 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 <section class="photos album" id="root-canal"><div><h2>Root canal X-rays</h2><p class="lead">Roots that bend, split or join need more care. These are X-rays of our own patients.</p></div><a href="root-canal" class="see">About root canal treatment</a>
 <div class="shots" style="--n: 6; --m: 3; --r: 4/5"><figure><button type="button" class="shot-open" onClick="{{ zoom }}" aria-label="Enlarge: Canals that split"><img src="img/xray-split-canals.webp" alt="X-ray of a filled root canal that divides inside the root" title="X-ray of a filled root canal that divides inside the root" width="721" height="1000" loading="lazy" decoding="async"></button><figcaption><b>Canals that split</b><span>One tooth whose canal divides on the way down.</span></figcaption></figure><figure style="--at: 100% 50%"><button type="button" class="shot-open" onClick="{{ zoom }}" aria-label="Enlarge: A sharp curve"><img src="img/xray-sharp-curve.webp" alt="X-ray of an upper back tooth with a sharply curved root canal" title="X-ray of an upper back tooth with a sharply curved root canal" width="900" height="642" loading="lazy" decoding="async"></button><figcaption><b>A sharp curve</b><span>One root bends back like a hook.</span></figcaption></figure><figure><button type="button" class="shot-open" onClick="{{ zoom }}" aria-label="Enlarge: Curved canals"><img src="img/xray-curved-canals.webp" alt="X-ray of a lower back tooth with root canals curving at the tips" title="X-ray of a lower back tooth with root canals curving at the tips" width="1000" height="955" loading="lazy" decoding="async"></button><figcaption><b>Curved canals</b><span>The canals bend near the root tips.</span></figcaption></figure><figure><button type="button" class="shot-open" onClick="{{ zoom }}" aria-label="Enlarge: During treatment"><img src="img/xray-in-treatment.webp" alt="X-ray of a back tooth during root canal treatment" title="X-ray of a back tooth during root canal treatment" width="762" height="1000" loading="lazy" decoding="async"></button><figcaption><b>During treatment</b><span>An X-ray taken partway through.</span></figcaption></figure><figure><button type="button" class="shot-open" onClick="{{ zoom }}" aria-label="Enlarge: Canals that meet"><img src="img/xray-canals-meet.webp" alt="X-ray of two root canals that join at the tip of the root" title="X-ray of two root canals that join at the tip of the root" width="804" height="1000" loading="lazy" decoding="async"></button><figcaption><b>Canals that meet</b><span>Two canals join at the root tip.</span></figcaption></figure><figure><button type="button" class="shot-open" onClick="{{ zoom }}" aria-label="Enlarge: Two canals, one root"><img src="img/xray-long-root.webp" alt="X-ray of a narrow root with two canals during treatment" title="X-ray of a narrow root with two canals during treatment" width="777" height="1000" loading="lazy" decoding="async"></button><figcaption><b>Two canals, one root</b><span>Checked with an X-ray during treatment.</span></figcaption></figure></div></section>
 <section class="worth"><div><h2>How to read a before and after photo</h2><ul><li><h3>Look for the same angle</h3><p>A photo from above or below changes the length of teeth. Both pictures should show the mouth from the same side.</p></li><li><h3>Compare the light</h3><p>Teeth look whiter under a bright flash. The lips and gums should have about the same colour in both photos.</p></li><li><h3>Look at the gums</h3><p>Healthy pink gums around new crowns tell you more than the shade of the crowns.</p></li><li><h3>Ask about a mouth like yours</h3><p>Tell us which photo looks closest to your own teeth, and we will explain what was different and what you can expect.</p></li></ul></div></section></main>
+<section class="visit spot" aria-labelledby="spot-title"><div><h2 id="spot-title">Our clinic in Dindigul</h2><p>16F, Hope Villa, near Carnival Cinemas, Aarthi Theatre Road, Dindigul 624001</p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Karthik+dental+clinic+Dindigul" target="_blank" rel="noopener" class="tap solid">Get directions</a></div>
+<div id="map" class="map"><iframe src="https://maps.google.com/maps?q=Karthik%20dental%20clinic%20Dindigul&amp;ll=10.3657495,77.9822296&amp;z=16&amp;output=embed" title="Map showing Karthik Dental on Aarthi Theatre Road, Dindigul" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></section>
 <footer id="footer" class="foot">
 <div class="f-top">
 <h2>Book your next check-up</h2>

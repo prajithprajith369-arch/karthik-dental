@@ -38,6 +38,10 @@ const small = cut(phone, '\n.strip{margin:0 -8px', '\n@keyframes zoom-in').repla
 const headD = cut(home, '<header', '</header>'), headM = cut(phone, '<header', '</header>');
 const menu = cut(phone, '<dialog ref="{{ menuRef }}"', '</dialog>'), foot = cut(home, '<footer', '</footer>'), book = cut(home, '<dialog ref="{{ bookRef }}"', '</dialog>');
 const section = (id) => cut(home, `<section id="${id}"`, '</section>');
+// the map sits above the footer on every page, so the contact page gives up the copy in its first section
+const map = need(section('visit').match(/<div id="map"[\s\S]*<\/div>(?=\s*<\/section>)/), 'map')[0];
+const spot = `<section class="visit spot" aria-labelledby="spot-title"><div><h2 id="spot-title">Our clinic in Dindigul</h2><p>16F, Hope Villa, near Carnival Cinemas, Aarthi Theatre Road, Dindigul 624001</p>${need(section('visit').match(/<a href="[^"]*maps\/dir[^>]*>Get directions<\/a>/), 'directions')[0]}</div>
+${map}</section>`;
 const arrow = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>';
 const tick = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>';
 const plus = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>';
@@ -76,6 +80,10 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 .solid.glass{background:rgba(255,255,255,.72);color:#0A3A4F;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 10px 24px rgba(8,100,134,.12)}
 .points,.care-wrap,.more,.docs-wrap,.way,.about,.kinds{padding:64px clamp(8px,5vw,88px) 48px}
 .points h2,.care h2,.more h2,.way h2,.about h2,.kinds h2{margin:0 0 28px;max-width:13em;font-size:clamp(34px,4vw,54px);line-height:1.05;font-weight:800;letter-spacing:-.045em;text-wrap:balance}
+.spot>div:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;margin-bottom:28px}
+.spot h2{flex-basis:100%;max-width:none;margin:0 0 8px}
+.spot p{flex:1 1 280px;margin:0;font-size:19px;line-height:28px;font-weight:500;color:#35606F}
+.spot .map{margin-top:0}
 .about{display:grid;grid-template-columns:5fr 7fr;gap:20px clamp(32px,6vw,96px);padding-bottom:16px}
 .about h2{margin:0}
 .about p{margin:0 0 18px;max-width:36em;font-size:20px;line-height:31px;font-weight:500;color:#1F4A5A;text-wrap:pretty}
@@ -254,6 +262,11 @@ ${small}
 .way dt{font-size:21px;line-height:27px}
 .way dd{font-size:16px;line-height:24px}
 .results.all{padding-top:18px}
+.spot{padding-top:32px}
+.spot>div:first-child{gap:14px;margin:0 4px 18px}
+.spot h2{margin:0}
+.spot p{flex-basis:100%;font-size:17px;line-height:25px}
+.spot .solid{width:100%}
 .crumbs{margin-bottom:6px;padding:0 12px;font-size:14px}
 .crumbs a{padding:9px 0}
 .mid{min-height:0;padding:44px 18px 40px;border-radius:28px}
@@ -398,7 +411,7 @@ ${worth(['Five questions to ask any dentist', [['What did you find?', 'Ask to se
 <div><dt>We go at your pace</dt><dd>Ask us to stop or slow down at any point.</dd></div>
 </dl></div></section>
 </main>`;
-const contact = `<main>${heading(section('visit'), 'Visit the clinic')}
+const contact = `<main>${heading(section('visit').replace(map, ''), 'Visit the clinic')}
 <section class="way"><img src="${img('clinic-signboard')}" alt="Black Karthik Dental Clinic signboard with a white tooth, above the entrance" width="604" height="579" loading="lazy" decoding="async"><div><h2>Look for this board</h2><dl>
 <div><dt>On the road</dt><dd>We are on Aarthi Theatre Road, near Carnival Cinemas. The name is on the board in English and in Tamil.</dd></div>
 <div><dt>Cannot find us?</dt><dd>Call <a href="tel:+918870886988">+91 88708 86988</a> and we will guide you.</dd></div>
@@ -504,6 +517,7 @@ ${links(label(`<div class="on-desk">${headD}</div>
 <div class="on-phone">${headM}</div>
 ${crumbs(p)}
 ${p.body}
+${spot}
 ${foot}
 ${book}
 ${menu}${p.body.includes('shot-open') ? '\n' + view : ''}`), p, phoneBoard)}

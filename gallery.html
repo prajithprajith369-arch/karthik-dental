@@ -299,6 +299,10 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 .solid.glass{background:rgba(255,255,255,.72);color:#0A3A4F;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 10px 24px rgba(8,100,134,.12)}
 .points,.care-wrap,.more,.docs-wrap,.way,.about,.kinds{padding:64px clamp(8px,5vw,88px) 48px}
 .points h2,.care h2,.more h2,.way h2,.about h2,.kinds h2{margin:0 0 28px;max-width:13em;font-size:clamp(34px,4vw,54px);line-height:1.05;font-weight:800;letter-spacing:-.045em;text-wrap:balance}
+.spot>div:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;margin-bottom:28px}
+.spot h2{flex-basis:100%;max-width:none;margin:0 0 8px}
+.spot p{flex:1 1 280px;margin:0;font-size:19px;line-height:28px;font-weight:500;color:#35606F}
+.spot .map{margin-top:0}
 .about{display:grid;grid-template-columns:5fr 7fr;gap:20px clamp(32px,6vw,96px);padding-bottom:16px}
 .about h2{margin:0}
 .about p{margin:0 0 18px;max-width:36em;font-size:20px;line-height:31px;font-weight:500;color:#1F4A5A;text-wrap:pretty}
@@ -652,6 +656,11 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 .way dt{font-size:21px;line-height:27px}
 .way dd{font-size:16px;line-height:24px}
 .results.all{padding-top:18px}
+.spot{padding-top:32px}
+.spot>div:first-child{gap:14px;margin:0 4px 18px}
+.spot h2{margin:0}
+.spot p{flex-basis:100%;font-size:17px;line-height:25px}
+.spot .solid{width:100%}
 .crumbs{margin-bottom:6px;padding:0 12px;font-size:14px}
 .crumbs a{padding:9px 0}
 .mid{min-height:0;padding:44px 18px 40px;border-radius:28px}
@@ -725,6 +734,8 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 <main><section class="photos album">
 <div class="shots" style="--n: 3; --m: 3; --r: 1"><figure style="--at: 82% 50%"><button type="button" class="shot-open" onClick="{{ zoom }}" aria-label="Enlarge: Reception"><img src="img/clinic-reception.webp" alt="Reception with a pink desk, a blue sofa and a wooden ceiling" title="Reception with a pink desk, a blue sofa and a wooden ceiling" width="1000" height="614" loading="lazy" decoding="async"></button><figcaption><b>Reception</b><span>Where you check in and wait.</span></figcaption></figure><figure style="--at: 50% 8%"><button type="button" class="shot-open" onClick="{{ zoom }}" aria-label="Enlarge: The entrance"><img src="img/clinic-signboard.webp" alt="Black Karthik Dental Clinic signboard with a white tooth, above the entrance" title="Black Karthik Dental Clinic signboard with a white tooth, above the entrance" width="604" height="579" loading="lazy" decoding="async"></button><figcaption><b>The entrance</b><span>Look for this board on Aarthi Theatre Road.</span></figcaption></figure><figure><button type="button" class="shot-open" onClick="{{ zoom }}" aria-label="Enlarge: Treatment room"><img src="img/clinic-room.webp" alt="White dental chair beside a window with blinds and a wooden cupboard" title="White dental chair beside a window with blinds and a wooden cupboard" width="889" height="875" loading="lazy" decoding="async"></button><figcaption><b>Treatment room</b><span>Dental chair with its light and X-ray arm.</span></figcaption></figure><figure><button type="button" class="shot-open" onClick="{{ zoom }}" aria-label="Enlarge: Second treatment room"><img src="img/clinic-room-two.webp" alt="Bright treatment room with a dental chair and tall wooden cupboards" title="Bright treatment room with a dental chair and tall wooden cupboards" width="860" height="1000" loading="lazy" decoding="async"></button><figcaption><b>Second treatment room</b><span>Seen from the door.</span></figcaption></figure><figure><button type="button" class="shot-open" onClick="{{ zoom }}" aria-label="Enlarge: Dental chair"><img src="img/clinic-chair.webp" alt="White dental chair with a light overhead and a monitor beside it" title="White dental chair with a light overhead and a monitor beside it" width="696" height="1200" loading="lazy" decoding="async"></button><figcaption><b>Dental chair</b><span>With a screen beside it to show you your X-rays.</span></figcaption></figure></div></section>
 <section class="worth"><div><h2>What to look for in any dental clinic</h2><ul><li><h3>Tools from a sealed pouch</h3><p>Ask the dentist to open the pouch in front of you. The strip on it changes colour after the steam cleaner has done its work.</p></li><li><h3>New gloves for every patient</h3><p>The dentist should put on a fresh pair after touching a phone, a file or a door.</p></li><li><h3>A clear plan on paper or on a screen</h3><p>You should leave with the tooth number, the treatment and the amount.</p></li><li><h3>A calm waiting room</h3><p>Notice how the staff speak to children and older people. They will speak to you the same way.</p></li></ul></div></section></main>
+<section class="visit spot" aria-labelledby="spot-title"><div><h2 id="spot-title">Our clinic in Dindigul</h2><p>16F, Hope Villa, near Carnival Cinemas, Aarthi Theatre Road, Dindigul 624001</p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Karthik+dental+clinic+Dindigul" target="_blank" rel="noopener" class="tap solid">Get directions</a></div>
+<div id="map" class="map"><iframe src="https://maps.google.com/maps?q=Karthik%20dental%20clinic%20Dindigul&amp;ll=10.3657495,77.9822296&amp;z=16&amp;output=embed" title="Map showing Karthik Dental on Aarthi Theatre Road, Dindigul" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></section>
 <footer id="footer" class="foot">
 <div class="f-top">
 <h2>Book your next check-up</h2>
