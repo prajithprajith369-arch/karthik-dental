@@ -2,7 +2,7 @@
 // Site:   node build/pages.mjs
 // Design: node build/pages.mjs <folder holding Main.dc.html and Mobile.dc.html>
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-import treatments from './treatments.mjs'; import seo from './seo.mjs'; import gallery from './gallery.mjs'; import subs from './subservices.mjs'; import areas, { best } from './areas.mjs'; import alts from './alts.mjs'; import guide from './guide.mjs'; import local from './guide-areas.mjs'; import { chart, facts, worth, sources, css as chartCss, cssPhone } from './charts.mjs';
+import treatments from './treatments.mjs'; import seo from './seo.mjs'; import gallery from './gallery.mjs'; import subs from './subservices.mjs'; import areas, { best } from './areas.mjs'; import alts from './alts.mjs'; import guide from './guide.mjs'; import local from './guide-areas.mjs'; import landing from './landing.mjs'; import { chart, facts, worth, sources, css as chartCss, cssPhone } from './charts.mjs';
 // The address of the site. Change it here on launch day, and set live to true to let search engines in.
 const base = 'https://prajithprajith369-arch.github.io/karthik-dental/', live = false;
 const site = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), design = process.argv[2];
@@ -33,8 +33,8 @@ const label = (html) => {
 const img = (n) => design ? need(pics.get(`img/${n}.webp`), n) : `img/${n}.webp`;
 
 // pieces of the home page
-const desk = cut(home, '<style>', '</style>').slice(8, -8).split('\n').filter((l) => !/^\.(strip|track|half)\b/.test(l)).join('\n');
-const small = cut(phone, '\n.strip{margin:0 -8px', '\n@keyframes zoom-in').replace('\n@keyframes zoom-in', '').split('\n').filter((l) => !/^\.(strip|half)/.test(l)).join('\n');
+const desk = cut(home, '<style>', '</style>').slice(8, -8).split('\n').join('\n');
+const small = cut(phone, '\n.strip{margin:0 -8px', '\n@keyframes zoom-in').replace('\n@keyframes zoom-in', '').split('\n').join('\n');
 const headD = cut(home, '<header', '</header>'), headM = cut(phone, '<header', '</header>');
 const menu = cut(phone, '<dialog ref="{{ menuRef }}"', '</dialog>'), foot = cut(home, '<footer', '</footer>'), book = cut(home, '<dialog ref="{{ bookRef }}"', '</dialog>');
 const section = (id) => cut(home, `<section id="${id}"`, '</section>');
@@ -47,12 +47,7 @@ const tick = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"
 const plus = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-let logic = cut(home, 'class Component', '\n</script>').replace('\n</script>', '');
-const drop = (a, b) => { const i = logic.indexOf(a), j = logic.indexOf(b); need(i >= 0 && j > i, a); logic = logic.slice(0, i) + logic.slice(j); };
-drop('componentDidMount', '// headings and cards rise'); drop('stripRef =', 'bookRef ='); drop('revsRef =', 'closeBook =');
-logic = logic.replace('// headings and cards rise', 'componentDidMount() { this.reveal(); }\ncomponentWillUnmount() { this.seen?.disconnect(); }\n// headings and cards rise')
-  .replace("'section h2, ", "'section h2, .points li, .deep, .kinds dl div, .plot, .worth li, .care, .more a, .docs li, .way > *, ")
-  .replace('slide = (e)', `bookDoctor = (e) => { const d = e.currentTarget.dataset.doctor; this.openBook(); setTimeout(() => { if (this.form) this.form.elements.doctor.value = d; }); };\nshots = () => [...document.querySelectorAll('.shot-open')];
+const EXTRA = `bookDoctor = (e) => { const d = e.currentTarget.dataset.doctor; this.openBook(); setTimeout(() => { if (this.form) this.form.elements.doctor.value = d; }); };\nshots = () => [...document.querySelectorAll('.shot-open')];
 zoom = (e) => { this.shown = this.shots().indexOf(e.currentTarget); this.show(); if (!this.view.open) this.view.showModal(); };
 turnShot = (e) => { const n = this.shots().length; this.shown = (this.shown + Number(e.currentTarget.dataset.by) + n) % n; this.show(); };
 show = () => {
@@ -62,8 +57,18 @@ this.view.querySelector('b').textContent = f.querySelector('b').textContent; thi
 };
 viewRef = (el) => { this.view = el; };
 closeView = () => this.view.close();
-slide = (e)`)
-  .replace(/\b(stripRef|revsRef|prevReview|nextReview|swipeStart|swipeEnd), /g, '').replaceAll('bookService, back', 'bookService, bookDoctor, zoom, turnShot, viewRef, closeView, back');
+slide = (e)`;
+// the area pages are home pages too, so they keep the moving strip and the reviews
+const extend = (s) => s.replace('slide = (e)', EXTRA)
+  .replaceAll('bookService, back', 'bookService, bookDoctor, zoom, turnShot, viewRef, closeView, back');
+let logic = cut(home, 'class Component', '\n</script>').replace('\n</script>', '');
+const rise = (s) => s.replace("'section h2, ", "'section h2, .points li, .deep, .kinds dl div, .plot, .worth li, .care, .more a, .docs li, .way > *, ");
+const homeLogic = extend(rise(logic));
+const drop = (a, b) => { const i = logic.indexOf(a), j = logic.indexOf(b); need(i >= 0 && j > i, a); logic = logic.slice(0, i) + logic.slice(j); };
+drop('componentDidMount', '// headings and cards rise'); drop('stripRef =', 'bookRef ='); drop('revsRef =', 'closeBook =');
+logic = logic.replace('// headings and cards rise', 'componentDidMount() { this.reveal(); }\ncomponentWillUnmount() { this.seen?.disconnect(); }\n// headings and cards rise')
+  .replace(/\b(stripRef|revsRef|prevReview|nextReview|swipeStart|swipeEnd), /g, '');
+logic = extend(rise(logic));
 for (const w of ['strip', 'revs']) if (logic.includes('this.' + w)) throw new Error('left over: ' + w);
 
 const extra = `
@@ -164,6 +169,15 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 .mid .big{max-width:13em}
 .mid .lead{max-width:30em;margin:0;font-size:22px;line-height:32px;color:#1F4A5A;text-wrap:balance}
 .mid .go{justify-content:center}
+.land{min-height:clamp(560px,calc(100vh - 132px),830px);padding:56px 0}
+.land .kind{padding:0 20px;font-size:14px;line-height:20px;letter-spacing:.12em;text-transform:uppercase;color:#0A3A4F}
+.land h1{margin:0;font-size:clamp(28px,min(7.4vw,86vw/var(--em),15vh),112px);line-height:1.04;font-weight:800;letter-spacing:-.055em}
+.land h1>span{display:flex;align-items:center;justify-content:center;gap:.2em}
+.land h1 b{font-weight:inherit;white-space:nowrap}
+.land h1 img{width:.96em;height:auto;transform:rotate(-6deg);filter:drop-shadow(0 10px 14px rgba(11,42,74,.24))}
+.land h1>span+span img{transform:rotate(5deg)}
+#services-title+.lead{margin:-8px 0 28px 4px}
+.land .lead{margin-top:min(18px,2vh);padding:0 20px;font-size:20px;line-height:28px}
 .far{display:grid;grid-template-columns:5fr 7fr;gap:28px clamp(32px,6vw,96px);align-items:start;padding:64px clamp(8px,5vw,88px) 48px}
 .far h2,.tree h2{margin:0 0 18px;font-size:clamp(34px,4vw,54px);line-height:1.05;font-weight:800;letter-spacing:-.045em;text-wrap:balance}
 .far .solid{margin-top:22px}
@@ -272,6 +286,13 @@ ${small}
 .mid{min-height:0;padding:44px 18px 40px;border-radius:28px}
 .mid .kind{margin-bottom:12px;font-size:15px;line-height:22px}
 .mid .lead{font-size:18px;line-height:27px}
+.land{min-height:min(calc(100svh - 118px),640px);padding:40px 0}
+.land h1{font-size:clamp(28px,min(11.4vw,88vw/var(--word)),64px)}
+.land h1>span{flex-wrap:wrap;gap:0 .13em}
+.land h1 img{width:.88em}
+.land .lead{margin-top:14px;font-size:17px;line-height:24px}
+.land .go{padding:0 8px}
+.land .go .solid{flex:none;padding:0 22px}
 .far,.under{padding:40px 8px 24px}
 .far{gap:18px}
 .far h2,.under h2{margin:0 4px 14px;font-size:clamp(30px,8.8vw,40px)}
@@ -296,6 +317,7 @@ const by = new Map([...treatments, ...subs].map((t) => [t.slug, t])), spots = ne
 for (const t of subs) { const up = need(by.get(t.parent), t.parent); Object.assign(t, { up, kind: up.name, book: up.book ?? up.name }); (up.under ??= []).push(t); }
 for (const t of by.values()) { t.guide = need(guide[t.slug], 'guide for ' + t.slug); t.faq = [...t.faq, ...(t.guide.faq ?? [])]; }
 for (const a of [...areas, best]) a.guide = need(local[a.slug], 'guide for ' + a.slug);
+for (const a of areas) { a.land = need(landing[a.slug], 'landing words for ' + a.slug); a.h1 = a.land.hero.flat().join(' '); }
 const cited = (g) => sources([g.chart?.src, ...(g.src ?? [])].filter(Boolean));
 const phoneLink = '<a href="tel:+918870886988" class="tap solid glass">Call</a>';
 const ask = (list) => list.map(([q, a], i) => `<details name="faq"${i ? '' : ' open="{{ true }}"'}><summary><span>${q}</span>${plus}</summary><p>${a}</p></details>`).join('\n');
@@ -360,17 +382,45 @@ ${go ?? `<div class="go"><button type="button" class="tap solid" onClick="{{ ope
 </main>`;
 const kmText = (n) => n < 1 ? `${Math.round(n * 1000)} m` : `${n} km`;
 const directions = (from) => `https://www.google.com/maps/dir/?api=1&amp;origin=${encodeURIComponent(from)}&amp;destination=Karthik+dental+clinic+Dindigul`;
-const area = (a) => `${middle(a)}
+const board = (slug) => slug.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join('');
+const strip = cut(home, '<div class="strip">', '\n</div>\n</div>\n</div>');
+const retitle = (html, h, lead) => { const out = html.replace(/(<h2 id="[^"]+">)[\s\S]*?<\/h2>(\s*<p class="lead">[\s\S]*?<\/p>)?/, (_, open) => `${open}${h}</h2>${lead ? `\n<p class="lead">${lead}</p>` : ''}`); need(out !== html, h); return out; };
+const hero = (a) => { const [one, two] = a.land.hero, em = Math.max(...a.land.hero.map((l) => l.join(' ').length)) * .53 + 1.5, word = Math.max(...a.land.hero.flat().map((l) => l.length)) * .53 + 1;
+  const line = (l, pic, c, d) => `<span><b style="color: ${c}">${l[0]}</b> <img src="${img(pic)}" alt=""> <b style="color: ${d}">${l[1]}</b></span>`;
+  return `<main class="mid land">
+<img src="${img('room1b')}" alt="" width="1800" height="1200" class="room" decoding="async">
+<div class="tint"></div>
+<p class="kind">Karthik Dental, ${kmText(nearest(a)[1])} by road</p>
+<h1 style="--em: ${em.toFixed(1)}; --word: ${word.toFixed(1)}">${line(one, 'tooth', '#0A3A4F', '#087EA4')} ${line(two, 'smile', '#0B5F8A', '#0A7E8C')}</h1>
+<p class="lead">${a.land.lead.replace(/(\d) km/g, '$1&nbsp;km')}</p>
+<div class="go"><button type="button" class="tap solid" onClick="{{ openBook }}">Book an appointment</button>${phoneLink}</div>
+</main>`; };
+// the area's own treatments come first; the first two get the wide cards
+const treats = (a) => { const s = section('services'), all = s.match(/<details name="services"[\s\S]*?<\/details>/g), first = a.more.map((m) => need(all.find((d) => d.includes(`href="${m}.html"`) || d.includes(`href="${board(m)}.dc.html"`)), m));
+  return retitle(s.slice(0, s.indexOf(all[0])) + [...first, ...all.filter((d) => !first.includes(d))].join('\n') + s.slice(s.lastIndexOf('</details>') + 10), ...a.land.treat); };
+const smiles = (a) => { const s = section('results'), all = s.match(/<figure class="ba"[\s\S]*?<\/figure>/g);
+  const mine = a.land.smiles.map((n, i) => need(all.find((f) => f.includes(img(n + '-after'))), n).replace(/<figure class="ba"[^>]*>/, `<figure class="ba"${i ? '' : ' data-on'}>`));
+  return retitle(s.slice(0, s.indexOf(all[0])) + mine.join('\n') + s.slice(s.lastIndexOf('</figure>') + 9), ...a.land.results).replace(/of \d+/, 'of ' + mine.length); };
+const relax = (a) => { const [h, p] = a.land.welcome, s = retitle(section('clinic'), a.land.relax), out = s.replace(/<h3>A warm welcome[\s\S]*?<\/p>/, `<h3>${h}</h3><p>${p}</p>`); need(out !== s, 'welcome'); return out; };
+const lead = (a) => { const s = section('doctor'), out = s.replace('<p>We practise', `<p>${a.land.doctor}</p>\n<p>We practise`); need(out !== s, 'doctor'); return out; };
+const area = (a) => `${hero(a)}
+${strip.replaceAll('Healthy gums', a.place)}
+${treats(a)}
+${smiles(a)}
+${a.more.slice(0, 2).includes('braces-and-aligners') ? section('case') : section('photos')}
 <section class="far"><div><h2>How far we are from ${a.place.startsWith('Dindigul ') ? 'the ' : ''}${a.place}</h2><p class="lead">Distance by road to Karthik Dental, Aarthi Theatre Road, Dindigul.</p><a href="${directions(a.origin)}" target="_blank" rel="noopener" class="tap solid">Open the route in Google Maps</a></div>
 <div><ul>${a.marks.map(([n, km]) => `<li><span>${n}</span><b>${kmText(km)}</b></li>`).join('')}</ul><p class="small">Measured on the map. Your own route may be a little shorter or longer.</p></div></section>
 ${about(a)}
 <section class="first"><h2>${a.route[0]}</h2>
 <ol>${a.route[1].map(([h, p], i) => `<li><span aria-hidden="true">${i + 1}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol></section>
+${retitle(section('clinic-photos'), ...a.land.rooms)}
+${relax(a)}
+${lead(a)}
+${section('reviews')}
 ${chart(a.guide.chart)}
 ${kinds(a.plan)}
 ${worth(a.guide.plus)}
 ${questions(a.faq)}
-${cards('Treatments people ask about', a.more)}
 <section class="under"><h2>Places nearby</h2><ul class="close">${a.near.map((s) => need(spots.get(s), s)).map((o) => `<li><a href="${o.slug}.html">${o.place}</a></li>`).join('')}<li><a href="areas-we-serve.html">All areas</a></li></ul></section>
 ${cited(a.guide)}`;
 const nearest = (a) => a.marks.find(([n]) => n === { 'dentist-near-dindigul-bus-stand': 'Dindigul bus stand', 'dentist-near-nagal-nagar': 'Dindigul Junction railway station', 'dentist-near-begambur': 'Begambur Dargah' }[a.slug] || n.startsWith(a.place)) ?? a.marks.at(-1);
@@ -485,7 +535,6 @@ ${extra}<meta property="og:type" content="website">
 ${graph}
 `;
 const crumbs = (p) => `<nav aria-label="Where you are" class="crumbs">${trail(p).map((x) => x === p ? x.name : `<a href="${x.slug}.html">${x.name}</a><span aria-hidden="true">/</span>`).join('')}</nav>`;
-const board = (slug) => slug.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join('');
 const slugs = pages.map((p) => p.slug).join('|');
 // links that move within the home page have to lead back to it from here
 const links = (html, p, phoneBoard) => {
@@ -524,7 +573,7 @@ ${menu}${p.body.includes('shot-open') ? '\n' + view : ''}`), p, phoneBoard)}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":${phoneBoard ? 390 : 1440},"height":${phoneBoard ? 844 : 900}}}'>
-${logic}
+${p.a ? homeLogic : logic}
 </script>
 </body>
 </html>

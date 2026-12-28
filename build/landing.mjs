@@ -1,0 +1,88 @@
+// What makes each place page a home page of its own: the headline, the section headings, which treatments come first and which smiles are shown.
+// hero: two lines of two parts; a small picture sits between the parts. smiles: four of the home page's before and after pairs.
+export default {
+'dentist-near-dindigul-bus-stand': {
+  hero: [['Dentist', 'near'], ['Dindigul', 'bus stand']], lead: 'Check-ups, cleaning and fillings, a short auto ride from your bus.',
+  treat: ['Dental treatments near the bus stand', 'A check-up or a cleaning can fit between two buses. A root canal deserves a free morning.'],
+  smiles: ['stained-front', 'two-front', 'upper-front', 'full-set'], results: ['Smiles we have treated', 'Real photos of our patients. Slide the logo across each one.'],
+  rooms: ['What you see when you arrive', 'Walk in from Aarthi Theatre Road to our reception, and then to a treatment room.'],
+  relax: 'A calm hour before your next bus', welcome: ['Tell us your bus time', 'We say what fits before you leave, and what needs another day.'],
+  doctor: 'Dr. Karthik treats root canals and damaged teeth, 1.4 km from the bus stand.' },
+'dentist-near-nagal-nagar': {
+  hero: [['Dental', 'clinic near'], ['Nagal', 'Nagar']], lead: 'Braces, children’s check-ups and tooth pain, close to Dindigul Junction.',
+  treat: ['Dental treatments near Nagal Nagar', 'You live close by, so monthly braces checks and visits after school are easy to keep.'],
+  smiles: ['braces-front', 'braces-upper', 'stained-front', 'two-front'], results: ['Straighter teeth, before and after', 'Two of these patients wore braces. Slide the logo across each photo.'],
+  rooms: ['See your clinic near the station', 'The entrance, the reception and both treatment rooms.'],
+  relax: 'A dentist you can visit often', welcome: ['Come after school or work', 'The evening session starts at 4:00 pm and runs until 8:00 pm, Monday to Saturday.'],
+  doctor: 'Dr. Karthik leads the clinic, and Dr. Dwaragesh looks after braces and aligners.' },
+'dentist-near-begambur': {
+  hero: [['Dentist', 'near'], ['Begambur,', 'Dindigul']], lead: 'Cleaning, dentures and root canals, 3 km from Begambur Dargah.',
+  treat: ['Dental treatments near Begambur', 'Start with a check-up and a cleaning. If something needs treatment, you can have it at the same clinic.'],
+  smiles: ['full-set', 'both-front', 'upper-front', 'stained-front'], results: ['New teeth, before and after', 'Our patients had missing, worn or stained teeth. Slide the logo to see the change.'],
+  rooms: ['A look inside our clinic', 'Come in past the reception to a bright, clean treatment room.'],
+  relax: 'A clinic for every age', welcome: ['Bring your parents along', 'We can check two people one after the other, so you make one trip.'],
+  doctor: 'Dr. Karthik saves teeth that hurt, so you can keep your own for longer.' },
+'dentist-near-balakrishnapuram': {
+  hero: [['Dental', 'clinic'], ['near', 'Balakrishnapuram']], lead: 'Check-ups for you and your child, 3.1 km away on one main road.',
+  treat: ['Dental treatments near Balakrishnapuram', 'Book a child’s check-up and your own cleaning back to back, on one evening.'],
+  smiles: ['braces-upper', 'braces-front', 'both-front', 'two-front'], results: ['Before and after, for young and old', 'Braces for crowded teeth, and new teeth where some were missing.'],
+  rooms: ['Show your child the clinic first', 'Children feel easier when they know the room. Look at these photos together before you come.'],
+  relax: 'Gentle with first-time visitors', welcome: ['First visits stay short', 'Your child can sit in the chair, count teeth and go home smiling.'],
+  doctor: 'Dr. Karthik leads the clinic. Dr. Dwaragesh, our orthodontist, sees crowded teeth.' },
+'dentist-near-palani-road': {
+  hero: [['Dentist', 'near'], ['Palani Road,', 'Dindigul']], lead: 'Root canals, braces and implants, 5.3 km from Holy Cross Convent School.',
+  treat: ['Dental treatments near Palani Road', 'A root canal specialist and an orthodontist work here, so bigger treatments stay under one roof.'],
+  smiles: ['upper-two', 'both-front', 'braces-front', 'full-set'], results: ['Results from our own patients', 'Crowns, new teeth and braces. Slide the logo across each photo.'],
+  rooms: ['Our clinic in photos', 'See the reception and the two treatment rooms before you drive in.'],
+  relax: 'Clear answers before treatment', welcome: ['Bring your X-ray and plan', 'We look at what you have, tell you what we see and answer your questions.'],
+  doctor: 'Dr. Karthik is an endodontist, which means a specialist in root canals.' },
+'dentist-near-chinnalapatti': {
+  hero: [['Your', 'dentist'], ['near', 'Chinnalapatti']], lead: 'Fillings, root canals and smile makeovers, for Chinnalapatti and Gandhigram.',
+  treat: ['Dental treatments for Chinnalapatti', 'Fillings and cleaning take one trip. Tell us what bothers you, and we plan the rest around your week.'],
+  smiles: ['two-front', 'stained-front', 'braces-front', 'upper-two'], results: ['Front teeth, before and after', 'Restored, cleaned and straightened. Slide the logo across each photo.'],
+  rooms: ['Your clinic in Dindigul', 'This is where you come in, wait and have your treatment.'],
+  relax: 'Easy to fit around work and college', welcome: ['Students are welcome', 'Bring any papers from your dentist at home, and we carry on from there.'],
+  doctor: 'Dr. Karthik repairs broken and painful teeth, 13.6 km from Chinnalapatti town.' },
+'dentist-near-vadamadurai': {
+  hero: [['Dental', 'clinic'], ['near', 'Vadamadurai']], lead: 'Pain relief, cleaning and implants, 17 km away on the Trichy road.',
+  treat: ['Dental treatments for Vadamadurai', 'A six-monthly check-up keeps small problems small. For pain, call us before you start.'],
+  smiles: ['both-front', 'upper-two', 'full-set', 'two-front'], results: ['Teeth replaced and restored', 'These patients came with missing or damaged teeth. Slide the logo to compare.'],
+  rooms: ['Where we will see you', 'The board to look for, the reception and our treatment rooms.'],
+  relax: 'Relief first, then a plan', welcome: ['In pain on the way?', 'Call us from the road, so we know you are coming.'],
+  doctor: 'Dr. Karthik has treated painful teeth and root canals for 17 years.' },
+'dentist-near-vedasandur': {
+  hero: [['Your', 'dentist'], ['near', 'Vedasandur']], lead: 'Root canals, crowns and cleaning, 21.1 km away by road.',
+  treat: ['Dental treatments for Vedasandur', 'We group the steps where we can, so you travel fewer times.'],
+  smiles: ['upper-two', 'full-set', 'stained-front', 'both-front'], results: ['Before and after treatment', 'Crowns, full sets and stain removal on our own patients.'],
+  rooms: ['Inside Karthik Dental', 'Two treatment rooms and a reception where you can sit before your turn.'],
+  relax: 'Worth the drive to Dindigul', welcome: ['Morning or evening, you choose', 'We open at 9:00 am, and again from 4:00 pm to 8:00 pm, Monday to Saturday.'],
+  doctor: 'Dr. Karthik can finish some root canals in a single visit, if the tooth allows it.' },
+'dentist-near-oddanchatram': {
+  hero: [['Dental', 'clinic'], ['near', 'Oddanchatram']], lead: 'Implants, dentures and braces, planned to save you trips.',
+  treat: ['Dental treatments for Oddanchatram', 'One long visit can cover the check-up, the X-rays and the plan.'],
+  smiles: ['both-front', 'full-set', 'upper-front', 'braces-upper'], results: ['Missing teeth, replaced', 'Real patients, before and after. Slide the logo across each smile.'],
+  rooms: ['Your clinic for the day', 'See the reception and the rooms where we plan and treat.'],
+  relax: 'One trip, a full plan', welcome: ['We keep a longer time for you', 'Tell us you come from Oddanchatram, and we set aside time for more than one job.'],
+  doctor: 'Dr. Karthik explains each option and its cost before you decide.' },
+'dentist-near-natham': {
+  hero: [['Your', 'dentist'], ['near', 'Natham']], lead: 'Dentures, fillings and root canals, 35.2 km down the Dindigul road.',
+  treat: ['Dental treatments for Natham', 'You enter Dindigul on our side of the city, so you reach us before the busy centre.'],
+  smiles: ['full-set', 'upper-front', 'both-front', 'upper-two'], results: ['Full sets and front teeth', 'Before and after photos of patients who needed new teeth.'],
+  rooms: ['Come in and rest first', 'After the drive, sit down in our reception. We call you when the room is ready.'],
+  relax: 'Time to rest before you go home', welcome: ['Come with someone', 'After an extraction, sit with us for half an hour before you start back.'],
+  doctor: 'Dr. Karthik plans your visits with you, so the trips from Natham stay few.' },
+'dentist-near-nilakottai': {
+  hero: [['Dental', 'clinic'], ['near', 'Nilakottai']], lead: 'Smile makeovers, cleaning and implants, for Nilakottai and Kodai Road.',
+  treat: ['Dental treatments for Nilakottai', 'If you have a wedding or a function coming up, start with a cleaning and a shade check.'],
+  smiles: ['stained-front', 'two-front', 'upper-front', 'braces-front'], results: ['Brighter smiles, before and after', 'Stains, gaps and missing front teeth. Slide the logo to see each change.'],
+  rooms: ['Our clinic, room by room', 'The reception, the two treatment rooms and the entrance.'],
+  relax: 'Ready for the big day', welcome: ['Tell us the date', 'We count backwards from your function and plan each visit.'],
+  doctor: 'Dr. Karthik plans front teeth with you, and you agree on the shade first.' },
+'dentist-near-batlagundu': {
+  hero: [['Your', 'dentist'], ['near', 'Batlagundu']], lead: 'Implants, root canals and crowns, straight up the Theni road.',
+  treat: ['Dental treatments for Batlagundu', 'Call before you leave. We keep enough time to do as much as we can in one day.'],
+  smiles: ['upper-front', 'upper-two', 'both-front', 'stained-front'], results: ['Before and after our treatment', 'New teeth, crowns and stain removal. Slide the logo across each photo.'],
+  rooms: ['See where you are coming to', 'Our entrance on Aarthi Theatre Road, the reception and the treatment rooms.'],
+  relax: 'No rush once you are here', welcome: ['Call before you set out', 'Tell us what hurts, and we keep enough time for you.'],
+  doctor: 'Dr. Karthik treats difficult root canals, so you can keep your own tooth.' },
+};

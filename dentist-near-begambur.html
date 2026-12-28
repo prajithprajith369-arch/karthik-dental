@@ -77,6 +77,10 @@ html{scroll-behavior:smooth}
 .bk-done .bk-label{font-size:19px;line-height:27px}
 .bk-done .bk-note{margin:0 0 22px}
 .bk-done .solid{width:100%}
+.strip{overflow:hidden;margin:0 -16px;padding:22px 0}
+.track{display:flex;width:max-content}
+.half{display:flex;flex:none;align-items:center;justify-content:space-around;min-width:100vw;font-size:62px;line-height:78px;font-weight:800;letter-spacing:-.05em;white-space:nowrap}
+.half img{width:80px;height:auto;margin:0 34px;filter:drop-shadow(0 10px 12px rgba(8, 100, 134,.28))}
 .services{padding:56px clamp(8px,5vw,88px) 48px;scroll-margin-top:16px}
 .services h2,.reviews h2,.clinic h2,.visit h2,.doctor h2,.results h2,.first h2,.faq h2,.foot h2{margin:0 0 40px;max-width:13em;font-size:clamp(36px,4.4vw,60px);line-height:1.05;font-weight:800;letter-spacing:-.045em;text-wrap:balance}
 .svcs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
@@ -383,6 +387,15 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 .mid .big{max-width:13em}
 .mid .lead{max-width:30em;margin:0;font-size:22px;line-height:32px;color:#1F4A5A;text-wrap:balance}
 .mid .go{justify-content:center}
+.land{min-height:clamp(560px,calc(100vh - 132px),830px);padding:56px 0}
+.land .kind{padding:0 20px;font-size:14px;line-height:20px;letter-spacing:.12em;text-transform:uppercase;color:#0A3A4F}
+.land h1{margin:0;font-size:clamp(28px,min(7.4vw,86vw/var(--em),15vh),112px);line-height:1.04;font-weight:800;letter-spacing:-.055em}
+.land h1>span{display:flex;align-items:center;justify-content:center;gap:.2em}
+.land h1 b{font-weight:inherit;white-space:nowrap}
+.land h1 img{width:.96em;height:auto;transform:rotate(-6deg);filter:drop-shadow(0 10px 14px rgba(11,42,74,.24))}
+.land h1>span+span img{transform:rotate(5deg)}
+#services-title+.lead{margin:-8px 0 28px 4px}
+.land .lead{margin-top:min(18px,2vh);padding:0 20px;font-size:20px;line-height:28px}
 .far{display:grid;grid-template-columns:5fr 7fr;gap:28px clamp(32px,6vw,96px);align-items:start;padding:64px clamp(8px,5vw,88px) 48px}
 .far h2,.tree h2{margin:0 0 18px;font-size:clamp(34px,4vw,54px);line-height:1.05;font-weight:800;letter-spacing:-.045em;text-wrap:balance}
 .far .solid{margin-top:22px}
@@ -468,6 +481,9 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 .root{padding:0 8px 8px}
 .on-desk{display:none}.on-phone{display:block}
 
+.strip{margin:0 -8px;padding:17px 0}
+.half{font-size:36px;line-height:46px}
+.half img{width:48px;margin:0 18px}
 .services{padding:36px 8px 56px}
 .services h2,.reviews h2,.clinic h2,.visit h2,.doctor h2,.results h2,.first h2,.faq h2,.foot h2{margin:0 4px 24px;font-size:clamp(32px,9.6vw,44px)}
 .svcs{grid-template-columns:minmax(0,1fr);gap:10px}
@@ -666,6 +682,13 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 .mid{min-height:0;padding:44px 18px 40px;border-radius:28px}
 .mid .kind{margin-bottom:12px;font-size:15px;line-height:22px}
 .mid .lead{font-size:18px;line-height:27px}
+.land{min-height:min(calc(100svh - 118px),640px);padding:40px 0}
+.land h1{font-size:clamp(28px,min(11.4vw,88vw/var(--word)),64px)}
+.land h1>span{flex-wrap:wrap;gap:0 .13em}
+.land h1 img{width:.88em}
+.land .lead{margin-top:14px;font-size:17px;line-height:24px}
+.land .go{padding:0 8px}
+.land .go .solid{flex:none;padding:0 22px}
 .far,.under{padding:40px 8px 24px}
 .far{gap:18px}
 .far h2,.under h2{margin:0 4px 14px;font-size:clamp(30px,8.8vw,40px)}
@@ -717,8 +740,8 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 <div class="on-desk"><header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; padding: 14px clamp(8px, 5vw, 88px)">
 <a href="./" style="display: flex; align-items: center; gap: 14px; min-height: 48px; text-decoration: none"><img src="img/mark.webp" alt="" style="width: 50px; height: auto; display: block"><span class="name"><img src="img/word.webp" alt="Karthik Dental" title="Karthik Dental" style="width: 232px; height: auto; display: block"><small>Root Canal and Implant Centre</small></span></a>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 32px; font-size: 16px; font-weight: 600; letter-spacing: -0.01em">
-<a href="./#services" style="text-decoration: none; padding: 13px 0">Services</a>
-<a href="./#clinic" style="text-decoration: none; padding: 13px 0">Our clinic</a>
+<a href="#services" style="text-decoration: none; padding: 13px 0">Services</a>
+<a href="#clinic" style="text-decoration: none; padding: 13px 0">Our clinic</a>
 <a href="doctors" style="text-decoration: none; padding: 13px 0">Our doctors</a>
 <a href="before-and-after" style="text-decoration: none; padding: 13px 0">Before and after</a>
 <a href="contact" style="text-decoration: none; padding: 13px 0">Contact</a>
@@ -729,19 +752,242 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 <button type="button" aria-label="Open menu" class="tap" onClick="{{ openMenu }}" style="cursor: pointer; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 24px; background: #CFEFF6; color: #0A3A4F; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 16h16"></path></svg></button>
 </header></div>
 <nav aria-label="Where you are" class="crumbs"><a href="./">Karthik Dental</a><span aria-hidden="true">/</span><a href="areas-we-serve">Areas we serve</a><span aria-hidden="true">/</span>Begambur</nav>
-<main class="mid">
+<main class="mid land">
 <img src="img/room1b.webp" alt="" width="1800" height="1200" class="room" decoding="async">
 <div class="tint"></div>
-<p class="kind">Dental clinic near Begambur Dargah and the Rock Fort</p>
-<h1 class="big">Dentist near Begambur, Dindigul</h1>
-<p class="lead">From Begambur Dargah, our dental clinic is 3 km away by road.</p>
+<p class="kind">Karthik Dental, 3 km by road</p>
+<h1 style="--em: 11.0; --word: 5.8"><span><b style="color: #0A3A4F">Dentist</b> <img src="img/tooth.webp" alt=""> <b style="color: #087EA4">near</b></span> <span><b style="color: #0B5F8A">Begambur,</b> <img src="img/smile.webp" alt=""> <b style="color: #0A7E8C">Dindigul</b></span></h1>
+<p class="lead">Cleaning, dentures and root canals, 3&nbsp;km from Begambur Dargah.</p>
 <div class="go"><button type="button" class="tap solid" onClick="{{ openBook }}">Book an appointment</button><a href="tel:+918870886988" class="tap solid glass">Call</a></div>
 </main>
+<div class="strip">
+<div ref="{{ stripRef }}" class="track">
+<div class="half">
+<span style="color: #0A3A4F">Healthy teeth</span><img src="img/logo3d.webp" alt="" width="220" height="195" decoding="async">
+<span style="color: #087EA4">Happy smiles</span><img src="img/logo3d.webp" alt="" width="220" height="195" decoding="async">
+<span style="color: #0B5F8A">Karthik Dental</span><img src="img/logo3d.webp" alt="" width="220" height="195" decoding="async">
+<span style="color: #0A7E8C">Begambur</span><img src="img/logo3d.webp" alt="" width="220" height="195" decoding="async">
+</div>
+<div aria-hidden="true" class="half">
+<span style="color: #0A3A4F">Healthy teeth</span><img src="img/logo3d.webp" alt="" width="220" height="195" decoding="async">
+<span style="color: #087EA4">Happy smiles</span><img src="img/logo3d.webp" alt="" width="220" height="195" decoding="async">
+<span style="color: #0B5F8A">Karthik Dental</span><img src="img/logo3d.webp" alt="" width="220" height="195" decoding="async">
+<span style="color: #0A7E8C">Begambur</span><img src="img/logo3d.webp" alt="" width="220" height="195" decoding="async">
+</div>
+</div>
+</div>
+<section id="services" aria-labelledby="services-title" class="services">
+<h2 id="services-title">Dental treatments near Begambur</h2>
+<p class="lead">Start with a check-up and a cleaning. If something needs treatment, you can have it at the same clinic.</p>
+<div class="svcs">
+<details name="services" class="svc">
+<summary><img class="photo" src="img/p-clean.webp" alt="Model tooth beside a dental mirror and a toothbrush" title="Model tooth beside a dental mirror and a toothbrush" width="760" height="504" loading="lazy" decoding="async"><span class="kind">Preventive care</span><h3>Cleaning and gum care</h3><span class="blurb">We remove plaque and tartar, and treat gum problems before they grow.</span><i><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"></path></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></i></summary>
+<div class="panel">
+<p>Cleaning and gum care</p>
+<ul><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Teeth cleaning</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Laser gum therapy</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Home-care advice</li></ul>
+<div class="panel-go"><button type="button" class="tap" data-service="Cleaning and gum care" onClick="{{ bookService }}">Book</button><a href="cleaning-and-gum-care">Read more</a></div>
+</div>
+</details>
+<details name="services" class="svc">
+<summary><img class="photo" src="img/p-denture.webp" alt="Full set of dentures on a round stand" title="Full set of dentures on a round stand" width="760" height="504" loading="lazy" decoding="async"><span class="kind">Prosthodontics</span><h3>Dentures</h3><span class="blurb">Replacement teeth made to fit, for easier eating and smiling.</span><i><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"></path></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></i></summary>
+<div class="panel">
+<p>Dentures</p>
+<ul><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Mould taken of your mouth</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Trial fitting</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Final fit and adjustments</li></ul>
+<div class="panel-go"><button type="button" class="tap" data-service="Dentures" onClick="{{ bookService }}">Book</button><a href="dentures">Read more</a></div>
+</div>
+</details>
+<details name="services" class="svc">
+<summary><img class="photo" src="img/p-canal.webp" alt="Model of a tooth cut open to show the root canals" title="Model of a tooth cut open to show the root canals" width="760" height="504" loading="lazy" decoding="async"><span class="kind">Endodontics</span><h3>Root canal</h3><span class="blurb">Clears the infection inside the tooth, so your own tooth can stay.</span><i><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"></path></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></i></summary>
+<div class="panel">
+<p>Root canal</p>
+<ul><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Single-visit root canal, if suitable</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Area numbed, canals cleaned</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Tooth sealed and covered</li></ul>
+<div class="panel-go"><button type="button" class="tap" data-service="Root canal" onClick="{{ bookService }}">Book</button><a href="root-canal">Read more</a></div>
+</div>
+</details>
+<details name="services" class="svc">
+<summary><img class="photo" src="img/p-implant.webp" alt="Model of a dental implant with a crown on a metal post" title="Model of a dental implant with a crown on a metal post" width="760" height="504" loading="lazy" decoding="async"><span class="kind">Implantology</span><h3>Dental implants</h3><span class="blurb">A fixed tooth that stands on its own, without leaning on the teeth beside it.</span><i><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"></path></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></i></summary>
+<div class="panel">
+<p>Dental implants</p>
+<ul><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Digital 3D-guided placement</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Tooth in a day, if suitable</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>X-ray and bone check first</li></ul>
+<div class="panel-go"><button type="button" class="tap" data-service="Dental implants" onClick="{{ bookService }}">Book</button><a href="dental-implants">Read more</a></div>
+</div>
+</details>
+<details name="services" class="svc">
+<summary><img class="photo" src="img/p-braces.webp" alt="Clear aligner on a round stand" title="Clear aligner on a round stand" width="760" height="504" loading="lazy" decoding="async"><span class="kind">Orthodontics</span><h3>Braces and aligners</h3><span class="blurb">Crooked or crowded teeth, moved into place a little at a time.</span><i><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"></path></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></i></summary>
+<div class="panel">
+<p>Braces and aligners</p>
+<ul><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Braces</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Clear aligners</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Our own orthodontist, Dr. S. Dwaragesh, MDS</li></ul>
+<div class="panel-go"><button type="button" class="tap" data-service="Braces and aligners" onClick="{{ bookService }}">Book</button><a href="braces-and-aligners">Read more</a></div>
+</div>
+</details>
+<details name="services" class="svc">
+<summary><img class="photo" src="img/p-makeover.webp" alt="Smiling woman with healthy teeth" title="Smiling woman with healthy teeth" width="760" height="504" loading="lazy" decoding="async"><span class="kind">Cosmetic dentistry</span><h3>Smile makeover</h3><span class="blurb">For teeth that are stained, chipped or uneven.</span><i><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"></path></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></i></summary>
+<div class="panel">
+<p>Smile makeover</p>
+<ul><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Teeth whitening</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Veneers</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Your options explained first</li></ul>
+<div class="panel-go"><button type="button" class="tap" data-service="Smile makeover" onClick="{{ bookService }}">Book</button><a href="smile-makeover">Read more</a></div>
+</div>
+</details>
+<details name="services" class="svc">
+<summary><img class="photo" src="img/p-repair.webp" alt="Three ceramic dental crowns beside a dental tool" title="Three ceramic dental crowns beside a dental tool" width="760" height="504" loading="lazy" decoding="async"><span class="kind">Restorative dentistry</span><h3>Fillings, crowns and extractions</h3><span class="blurb">We save the tooth when we can, and remove it when we cannot.</span><i><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"></path></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></i></summary>
+<div class="panel">
+<p>Fillings, crowns and extractions</p>
+<ul><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Fillings</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Crowns and bridges</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Tooth extraction and wisdom teeth</li></ul>
+<div class="panel-go"><button type="button" class="tap" data-service="Fillings, crowns and extractions" onClick="{{ bookService }}">Book</button><a href="fillings-crowns-and-extractions">Read more</a></div>
+</div>
+</details>
+<details name="services" class="svc">
+<summary><img class="photo" src="img/p-kids.webp" alt="Smiling child holding a toothbrush" title="Smiling child holding a toothbrush" width="760" height="504" loading="lazy" decoding="async"><span class="kind">Paediatric dentistry</span><h3>Kids' dentistry</h3><span class="blurb">Gentle first visits and careful treatment for little teeth.</span><i><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"></path></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></i></summary>
+<div class="panel">
+<p>Kids' dentistry</p>
+<ul><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>A friendly first look</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Cavity checks and fillings</li><li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Brushing tips for home</li></ul>
+<div class="panel-go"><button type="button" class="tap" data-service="Kids' dentistry" onClick="{{ bookService }}">Book</button><a href="kids-dentistry">Read more</a></div>
+</div>
+</details>
+</div>
+</section>
+<section id="results" aria-labelledby="results-title" class="results">
+<h2 id="results-title">New teeth, before and after</h2>
+<p class="lead">Our patients had missing, worn or stained teeth. Slide the logo to see the change.</p>
+<div class="bas">
+<figure class="ba" data-on>
+<div class="ba-view">
+<img src="img/full-set-after.webp" alt="Full set of teeth, after treatment" title="Full set of teeth, after treatment" width="900" height="720" loading="lazy" decoding="async"><b class="tag">After</b>
+<div class="ba-b"><img src="img/full-set-before.webp" alt="Full set of teeth, before treatment" title="Full set of teeth, before treatment" width="900" height="720" loading="lazy" decoding="async"><b class="tag">Before</b></div>
+<input type="range" min="0" max="100" aria-label="Full set of teeth: slide between before and after" onInput="{{ slide }}">
+<div class="ba-line"><i><img src="img/mark.webp" alt="" width="200" height="176" loading="lazy" decoding="async"></i></div>
+</div>
+<figcaption><b>Full set of teeth</b>Worn and missing teeth replaced.</figcaption>
+</figure>
+<figure class="ba">
+<div class="ba-view">
+<img src="img/both-front-after.webp" alt="Upper and lower front teeth, after treatment" title="Upper and lower front teeth, after treatment" width="900" height="720" loading="lazy" decoding="async"><b class="tag">After</b>
+<div class="ba-b"><img src="img/both-front-start.webp" alt="Upper and lower front teeth, before treatment" title="Upper and lower front teeth, before treatment" width="900" height="720" loading="lazy" decoding="async"><b class="tag">Before</b></div>
+<input type="range" min="0" max="100" aria-label="Upper and lower front teeth: slide between before and after" onInput="{{ slide }}">
+<div class="ba-line"><i><img src="img/mark.webp" alt="" width="200" height="176" loading="lazy" decoding="async"></i></div>
+</div>
+<figcaption><b>Upper and lower front teeth</b>Missing teeth replaced.</figcaption>
+</figure>
+<figure class="ba">
+<div class="ba-view">
+<img src="img/upper-front-after.webp" alt="Upper front teeth, after treatment" title="Upper front teeth, after treatment" width="900" height="720" loading="lazy" decoding="async"><b class="tag">After</b>
+<div class="ba-b"><img src="img/upper-front-before.webp" alt="Upper front teeth, before treatment" title="Upper front teeth, before treatment" width="900" height="720" loading="lazy" decoding="async"><b class="tag">Before</b></div>
+<input type="range" min="0" max="100" aria-label="Upper front teeth: slide between before and after" onInput="{{ slide }}">
+<div class="ba-line"><i><img src="img/mark.webp" alt="" width="200" height="176" loading="lazy" decoding="async"></i></div>
+</div>
+<figcaption><b>Upper front teeth</b>Missing teeth replaced.</figcaption>
+</figure>
+<figure class="ba">
+<div class="ba-view">
+<img src="img/stained-front-after.webp" alt="Stained front teeth, after treatment" title="Stained front teeth, after treatment" width="900" height="720" loading="lazy" decoding="async"><b class="tag">After</b>
+<div class="ba-b"><img src="img/stained-front-before.webp" alt="Stained front teeth, before treatment" title="Stained front teeth, before treatment" width="900" height="720" loading="lazy" decoding="async"><b class="tag">Before</b></div>
+<input type="range" min="0" max="100" aria-label="Stained front teeth: slide between before and after" onInput="{{ slide }}">
+<div class="ba-line"><i><img src="img/mark.webp" alt="" width="200" height="176" loading="lazy" decoding="async"></i></div>
+</div>
+<figcaption><b>Stained front teeth</b>Stains and gap gone.</figcaption>
+</figure>
+</div>
+<div class="ba-nav"><p role="status">1 of 4</p><div class="arrows">
+<button type="button" class="tap" data-by="-1" aria-label="Previous smile" onClick="{{ turnSmile }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 5l-7 7 7 7"></path></svg></button>
+<button type="button" class="tap" data-by="1" aria-label="Next smile" onClick="{{ turnSmile }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></button>
+</div></div>
+</section>
+<section id="photos" aria-labelledby="photos-title" class="photos">
+<div><h2 id="photos-title">Dental photos</h2>
+<p class="lead">X-rays, implants and crowns from our own patients.</p></div>
+<a href="before-and-after" class="tap solid">View more</a>
+<div class="shots" style="--n: 4; --m: 4; --r: 4/3">
+<a href="before-and-after#implant"><i><img src="img/implant-guide.webp" alt="Clear guide with a round hole, fitted over the upper teeth" title="Clear guide with a round hole, fitted over the upper teeth" width="538" height="365" loading="lazy" decoding="async"></i><b>Guide for an implant</b></a>
+<a href="before-and-after#implant"><i><img src="img/implant-crown-model.webp" alt="White crown with a pink gum part on a black model of the teeth" title="White crown with a pink gum part on a black model of the teeth" width="1000" height="671" loading="lazy" decoding="async"></i><b>Crown on a model</b></a>
+<a href="before-and-after#smile"><i><img src="img/smile-close.webp" alt="Even, light upper front teeth with the lip lifted" title="Even, light upper front teeth with the lip lifted" width="1000" height="481" loading="lazy" decoding="async"></i><b>Smile design</b></a>
+<a href="before-and-after#root-canal"><i><img src="img/xray-split-canals.webp" alt="X-ray of a filled root canal that divides inside the root" title="X-ray of a filled root canal that divides inside the root" width="721" height="1000" loading="lazy" decoding="async"></i><b>Root canal X-ray</b></a>
+</div>
+</section>
 <section class="far"><div><h2>How far we are from Begambur</h2><p class="lead">Distance by road to Karthik Dental, Aarthi Theatre Road, Dindigul.</p><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Begambur%2C%20Dindigul&amp;destination=Karthik+dental+clinic+Dindigul" target="_blank" rel="noopener" class="tap solid">Open the route in Google Maps</a></div>
 <div><ul><li><span>Sri Kottai Mariamman Temple</span><b>2.3 km</b></li><li><span>Dindigul Rock Fort</span><b>2.6 km</b></li><li><span>Begambur Dargah</span><b>3 km</b></li><li><span>Our Lady of Lourdes Girls Higher Secondary School</span><b>3.7 km</b></li><li><span>Bon Secours Arts and Science College for Women</span><b>3.7 km</b></li><li><span>Begambur, further end</span><b>4.1 km</b></li></ul><p class="small">Measured on the map. Your own route may be a little shorter or longer.</p></div></section>
 <section class="about"><h2>Across from the Rock Fort side</h2><div><p>Begambur lies to the west of the Rock Fort, and our clinic is on the other side of the main bazaar. It is a short drive, but the streets in between fill up in the evening. Morning visits are usually quicker to reach.</p><p>A root canal specialist, a general dentist and an orthodontist work in the same clinic. You can have a filling, a root canal or braces at one address, and your records stay in one place.</p></div></section>
 <section class="first"><h2>The way from Begambur</h2>
 <ol><li><span aria-hidden="true">1</span><h3>Come out to the Theni road</h3><p>It is the old Dindigul to Batlagundu road, on the south side of the fort.</p></li><li><span aria-hidden="true">2</span><h3>Follow the link road to Mengles Road</h3><p>This keeps you south of the bazaar traffic.</p></li><li><span aria-hidden="true">3</span><h3>Turn into Aarthi Theatre Road</h3><p>The clinic is near Carnival Cinemas, about 300 metres from the turning.</p></li></ol></section>
+<section id="clinic-photos" aria-labelledby="clinic-photos-title" class="photos">
+<div><h2 id="clinic-photos-title">A look inside our clinic</h2>
+<p class="lead">Come in past the reception to a bright, clean treatment room.</p></div>
+<a href="gallery" class="tap solid">View full gallery</a>
+<div class="shots" style="--n: 4; --m: 4; --r: 1">
+<a href="gallery" style="--at: 82% 50%"><i><img src="img/clinic-reception.webp" alt="Reception with a pink desk, a blue sofa and a wooden ceiling" title="Reception with a pink desk, a blue sofa and a wooden ceiling" width="1000" height="614" loading="lazy" decoding="async"></i><b>Our reception</b></a>
+<a href="gallery"><i><img src="img/clinic-room.webp" alt="White dental chair beside a window with blinds and a wooden cupboard" title="White dental chair beside a window with blinds and a wooden cupboard" width="889" height="875" loading="lazy" decoding="async"></i><b>Treatment room</b></a>
+<a href="gallery"><i><img src="img/clinic-room-two.webp" alt="Bright treatment room with a dental chair and tall wooden cupboards" title="Bright treatment room with a dental chair and tall wooden cupboards" width="860" height="1000" loading="lazy" decoding="async"></i><b>Second treatment room</b></a>
+<a href="gallery" style="--at: 50% 8%"><i><img src="img/clinic-signboard.webp" alt="Black Karthik Dental Clinic signboard with a white tooth, above the entrance" title="Black Karthik Dental Clinic signboard with a white tooth, above the entrance" width="604" height="579" loading="lazy" decoding="async"></i><b>Our entrance</b></a>
+</div>
+</section>
+<section id="clinic" aria-labelledby="clinic-title" class="clinic">
+<h2 id="clinic-title">A clinic for every age</h2>
+<div class="bento">
+<article class="b-family"><img src="img/b-welcome.webp" alt="Bright waiting area with armchairs and a front desk" title="Bright waiting area with armchairs and a front desk" width="760" height="504" class="bg" decoding="async"><div><h3>Bring your parents along</h3><p>We can check two people one after the other, so you make one trip.</p></div></article>
+<article class="b-plain"><img src="img/b-plan.webp" alt="Dentist pointing at a full-mouth dental X-ray on a tablet" title="Dentist pointing at a full-mouth dental X-ray on a tablet" width="760" height="504" class="bg" decoding="async"><h3>You hear the plan first</h3><p>We explain what we found, your options and the cost before we start.</p></article>
+<article class="b-room"><img src="img/clinic-chair.webp" alt="Treatment room with a dental chair" title="Treatment room with a dental chair" width="696" height="1200" loading="lazy" decoding="async"><h3>Clean, calm treatment rooms</h3></article>
+<article class="b-smile"><img src="img/b-calm.webp" alt="Woman relaxing in a dental chair with her eyes closed" title="Woman relaxing in a dental chair with her eyes closed" width="760" height="504" class="bg" decoding="async"><h3>Gentle, at your pace</h3><p>Ask us to stop or slow down at any point.</p></article>
+<article class="b-book"><img src="img/b-phone.webp" alt="Phone beside a desk calendar and a plant" title="Phone beside a desk calendar and a plant" width="760" height="504" class="bg" decoding="async"><div><h3>Book in under a minute</h3><p>Pick a treatment and a day. We call you back to confirm.</p><button type="button" class="tap solid" onClick="{{ openBook }}">Book an appointment</button></div></article>
+</div>
+</section>
+<section id="doctor" aria-labelledby="doctor-title" class="doctor">
+<div class="portrait"><img src="img/dr-karthik.webp" alt="Dr. S. Karthik in a grey suit and tie" title="Dr. S. Karthik in a grey suit and tie" width="1000" height="1051" loading="lazy" decoding="async"></div>
+<div class="bio">
+<h2 id="doctor-title">Dr. S. Karthik, MDS</h2>
+<p><b>Conservative dentistry and endodontics, 17 years of experience</b></p>
+<p>Tamil Nadu Dental Council registration no. 13519</p>
+<p>Dr. Karthik saves teeth that hurt, so you can keep your own for longer.</p>
+<p>We practise evidence-based and biomimetic dentistry: treatment backed by research, keeping as much of your natural tooth as we can.</p>
+<button type="button" class="tap solid" onClick="{{ openBook }}">Book with Dr. Karthik</button>
+<ul class="also">
+<li><h3>Dr. B. Deepa, BDS</h3><p>Dentist, 10 years of experience</p></li>
+<li><h3>Dr. S. Dwaragesh, MDS</h3><p>Orthodontist, 17 years of experience</p></li>
+</ul>
+</div>
+</section>
+<section id="reviews" aria-labelledby="reviews-title" class="reviews">
+<h2 id="reviews-title">What our patients say</h2>
+<div ref="{{ revsRef }}" class="revs" onPointerDown="{{ swipeStart }}" onPointerUp="{{ swipeEnd }}">
+<figure class="rev" data-d="0" style="--d: 0">
+<div class="in">
+<div role="img" aria-label="5 out of 5 stars" class="stars">★★★★★</div>
+<blockquote>Placeholder review. Two or three short sentences from a real patient go here, in their own words.</blockquote>
+<figcaption><b>Patient name</b>Dental implants</figcaption>
+</div>
+</figure>
+<figure class="rev" data-d="1" style="--d: 1">
+<div class="in">
+<div role="img" aria-label="5 out of 5 stars" class="stars">★★★★★</div>
+<blockquote>Placeholder review. Two or three short sentences from a real patient go here, in their own words.</blockquote>
+<figcaption><b>Patient name</b>Braces and aligners</figcaption>
+</div>
+</figure>
+<figure class="rev" data-d="2" style="--d: 2">
+<div class="in">
+<div role="img" aria-label="5 out of 5 stars" class="stars">★★★★★</div>
+<blockquote>Placeholder review. Two or three short sentences from a real patient go here, in their own words.</blockquote>
+<figcaption><b>Patient name</b>Fillings, crowns and extractions</figcaption>
+</div>
+</figure>
+<figure class="rev" data-d="2" style="--d: -2">
+<div class="in">
+<div role="img" aria-label="5 out of 5 stars" class="stars">★★★★★</div>
+<blockquote>Placeholder review. Two or three short sentences from a real patient go here, in their own words.</blockquote>
+<figcaption><b>Patient name</b>Root canal</figcaption>
+</div>
+</figure>
+<figure class="rev" data-d="1" style="--d: -1">
+<div class="in">
+<div role="img" aria-label="5 out of 5 stars" class="stars">★★★★★</div>
+<blockquote>Placeholder review. Two or three short sentences from a real patient go here, in their own words.</blockquote>
+<figcaption><b>Patient name</b>Cleaning and gum care</figcaption>
+</div>
+</figure>
+</div>
+<div class="arrows">
+<button type="button" class="tap" aria-label="Previous review" onClick="{{ prevReview }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 5l-7 7 7 7"></path></svg></button>
+<button type="button" class="tap" aria-label="Next review" onClick="{{ nextReview }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></button>
+</div>
+</section>
 <section class="chart is-spans"><div><h2>When cold water hurts, how long does it last?</h2><p>This is a rough guide. A check-up and an X-ray tell you which one it is.</p></div>
 <div class="plot"><ul class="bars spans"><li><span>Sensitive tooth</span><b>Stops at once</b><i aria-hidden="true"><u style="left: 0%; width: 3.33%"></u></i></li><li><span>Cavity or cracked filling</span><b>Stops in a few seconds</b><i aria-hidden="true"><u style="left: 0%; width: 16.67%"></u></i></li><li><span>Nerve in trouble</span><b>Stays 30 seconds or more</b><i aria-hidden="true"><u style="left: 0%; width: 100%"></u></i></li></ul>
 <div class="ticks" aria-hidden="true"><span class="at0" style="left: 0%">0</span><span class="at" style="left: 25%">15 sec</span><span class="at" style="left: 50%">30 sec</span><span class="at1" style="left: 100%">1 min</span></div></div></section>
@@ -751,7 +997,6 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 <div><details name="faq" open="{{ true }}"><summary><span>When is it quickest to reach you from Begambur?</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></summary><p>Soon after we open at 9:00 am, before the bazaar streets fill.</p></details>
 <details name="faq"><summary><span>Can I get tea and coffee stains removed?</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></summary><p>Scaling and polishing takes off most of them, and we check your gums at the same visit.</p></details>
 <details name="faq"><summary><span>Can I come on a Sunday morning?</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></summary><p>Yes, we open on Sunday from 10:00 am to 1:30 pm. Call before you start, so we can keep a time for you.</p></details></div></section>
-<section class="more"><h2>Treatments people ask about</h2><div><a href="cleaning-and-gum-care"><img src="img/p-clean.webp" alt="Model tooth beside a dental mirror and a toothbrush" title="Model tooth beside a dental mirror and a toothbrush" width="760" height="504" loading="lazy" decoding="async"><h3>Cleaning and gum care</h3><i><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></i></a><a href="dentures"><img src="img/p-denture.webp" alt="Full set of dentures on a round stand" title="Full set of dentures on a round stand" width="760" height="504" loading="lazy" decoding="async"><h3>Dentures</h3><i><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></i></a><a href="root-canal"><img src="img/p-canal.webp" alt="Model of a tooth cut open to show the root canals" title="Model of a tooth cut open to show the root canals" width="760" height="504" loading="lazy" decoding="async"><h3>Root canal</h3><i><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></i></a></div></section>
 <section class="under"><h2>Places nearby</h2><ul class="close"><li><a href="dentist-near-dindigul-bus-stand">Dindigul bus stand</a></li><li><a href="dentist-near-palani-road">Palani Road</a></li><li><a href="dentist-near-batlagundu">Batlagundu</a></li><li><a href="areas-we-serve">All areas</a></li></ul></section>
 <section class="sources"><p>Updated December 2026. This page gives general information, and a check-up tells you what your own teeth need.</p></section>
 <section class="visit spot" aria-labelledby="spot-title"><div><h2 id="spot-title">Our clinic in Dindigul</h2><p>16F, Hope Villa, near Carnival Cinemas, Aarthi Theatre Road, Dindigul 624001</p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Karthik+dental+clinic+Dindigul" target="_blank" rel="noopener" class="tap solid">Get directions</a></div>
@@ -763,7 +1008,7 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 </div>
 <div class="f-cols">
 <div class="f-brand"><div><img src="img/mark.webp" alt="" width="200" height="176" loading="lazy" decoding="async"><img src="img/word.webp" alt="Karthik Dental" title="Karthik Dental" width="700" height="39" loading="lazy" decoding="async"></div><p>Root canal and implant centre in Dindigul.</p></div>
-<div><h3>Clinic</h3><ul><li><a href="before-and-after">Before and after</a></li><li><a href="gallery">Clinic gallery</a></li><li><a href="./#reviews">Reviews</a></li><li><a href="doctors">Our doctors</a></li><li><a href="./#first-visit">Your first visit</a></li><li><a href="./#faq">Common questions</a></li><li><a href="areas-we-serve">Areas we serve</a></li><li><a href="best-dentist-in-dindigul">Dentist in Dindigul</a></li></ul></div>
+<div><h3>Clinic</h3><ul><li><a href="before-and-after">Before and after</a></li><li><a href="gallery">Clinic gallery</a></li><li><a href="#reviews">Reviews</a></li><li><a href="doctors">Our doctors</a></li><li><a href="./#first-visit">Your first visit</a></li><li><a href="./#faq">Common questions</a></li><li><a href="areas-we-serve">Areas we serve</a></li><li><a href="best-dentist-in-dindigul">Dentist in Dindigul</a></li></ul></div>
 <div><h3>Services</h3><ul><li><a href="dental-implants">Dental implants</a></li><li><a href="root-canal">Root canal</a></li><li><a href="braces-and-aligners">Braces and aligners</a></li><li><a href="cleaning-and-gum-care">Cleaning and gum care</a></li><li><a href="smile-makeover">Smile makeover</a></li><li><a href="fillings-crowns-and-extractions">Fillings, crowns and extractions</a></li><li><a href="dentures">Dentures</a></li><li><a href="kids-dentistry">Kids' dentistry</a></li></ul></div>
 <div><h3>Visit us</h3><ul><li>16F, Hope Villa, near Carnival Cinemas, Aarthi Theatre Road, Dindigul 624001</li><li>Mon to Sat<br>9:00 am to 1:30 pm<br>4:00 pm to 8:00 pm</li><li>Sunday<br>10:00 am to 1:30 pm</li></ul></div>
 <div><h3>Contact</h3><ul><li><a href="tel:+918870886988">+91 88708 86988</a></li><li><a href="https://wa.me/918870886988" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Karthik+dental+clinic+Dindigul" target="_blank" rel="noopener">Get directions</a></li></ul></div>
@@ -807,8 +1052,8 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 <div style="padding: 14px 20px 22px">
 <div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 15px; font-weight: 600">Menu</span><button type="button" class="tap" aria-label="Close menu" onClick="{{ closeMenu }}" style="width: 44px; height: 44px; flex: none; padding: 0; border: 0; border-radius: 22px; background: #CFEFF6; color: #0A3A4F; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
 <nav aria-label="Main" style="display: flex; flex-direction: column; margin-top: 4px">
-<a href="./#services" onClick="{{ closeMenu }}" style="display: flex; align-items: center; min-height: 54px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid #CFEFF6">Services</a>
-<a href="./#clinic" onClick="{{ closeMenu }}" style="display: flex; align-items: center; min-height: 54px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid #CFEFF6">Our clinic</a>
+<a href="#services" onClick="{{ closeMenu }}" style="display: flex; align-items: center; min-height: 54px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid #CFEFF6">Services</a>
+<a href="#clinic" onClick="{{ closeMenu }}" style="display: flex; align-items: center; min-height: 54px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid #CFEFF6">Our clinic</a>
 <a href="doctors" style="display: flex; align-items: center; min-height: 54px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid #CFEFF6">Our doctors</a>
 <a href="before-and-after" style="display: flex; align-items: center; min-height: 54px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid #CFEFF6">Before and after</a>
 <a href="gallery" style="display: flex; align-items: center; min-height: 54px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid #CFEFF6">Clinic gallery</a>
@@ -822,8 +1067,8 @@ nav [aria-current]{text-decoration:underline!important;text-underline-offset:6px
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
 state = { sent: false, step: 1, sum: {} };
-componentDidMount() { this.reveal(); }
-componentWillUnmount() { this.seen?.disconnect(); }
+componentDidMount() { this.roll(); this.reveal(); }
+componentWillUnmount() { this.seen?.disconnect(); this.strip.getAnimations().forEach((a) => a.cancel()); }
 // headings and cards rise in as they are reached; what is on screen at the start (the whole page in the canvas view) is left alone
 reveal = () => {
 // the page is drawn after it loads, so the browser misses a link to one of its sections
@@ -843,6 +1088,12 @@ if (el.getBoundingClientRect().top < innerHeight || moves.has(el.parentElement))
 const a = el.animate([{ offset: 0, opacity: 0, translate: el.matches('.portrait') ? '-40px 0' : '0 36px' }], { duration: 800, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
 a.pause(); moves.set(el, a); this.seen.observe(el);
 });
+};
+stripRef = (el) => { if (el) this.strip = el; };
+// one pass at a time, restarted by hand: endless animations stay frozen in the canvas view
+roll = () => {
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+this.strip.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-50%)' }], 32000).onfinish = this.roll;
 };
 bookRef = (el) => { this.book = el; };
 menuRef = (el) => { this.menu = el; };
@@ -872,6 +1123,16 @@ const box = e.currentTarget.closest('.results'), all = [...box.querySelectorAll(
 const i = (all.findIndex((f) => f.hasAttribute('data-on')) + Number(e.currentTarget.dataset.by) + n) % n;
 all.forEach((f, k) => f.toggleAttribute('data-on', k === i)); box.querySelector('.ba-nav p').textContent = (i + 1) + ' of ' + n;
 };
+revsRef = (el) => { if (el) this.revs = [...el.children]; };
+at = 0;
+turn = (by) => {
+const n = this.revs.length; this.at = (this.at + by + n) % n;
+this.revs.forEach((el, i) => { let d = (i - this.at + n) % n; if (d > n / 2) d -= n; el.style.setProperty('--d', d); el.dataset.d = Math.abs(d); });
+};
+prevReview = () => this.turn(-1);
+nextReview = () => this.turn(1);
+swipeStart = (e) => { this.swipeX = e.clientX; };
+swipeEnd = (e) => { const dx = e.clientX - this.swipeX; if (Math.abs(dx) > 40) this.turn(dx < 0 ? 1 : -1); };
 closeBook = () => this.book.close();
 openMenu = () => { if (!this.menu.open) this.menu.showModal(); };
 closeMenu = (e) => { if (e.currentTarget.getAttribute('href') === '#') e.preventDefault(); this.menu.close(); };
@@ -898,8 +1159,8 @@ const wa = 'https://wa.me/918870886988?text=' + encodeURIComponent(text);
 window.open(wa, '_blank', 'noopener'); this.setState({ sent: true, wa });
 };
 renderVals() {
-const { bookRef, menuRef, formRef, slide, turnSmile, bookService, bookDoctor, zoom, turnShot, viewRef, closeView, back, next, times, openBook, closeBook, openMenu, closeMenu, menuBook, backdrop } = this;
-return { bookRef, menuRef, formRef, slide, turnSmile, bookService, bookDoctor, zoom, turnShot, viewRef, closeView, back, next, times, openBook, closeBook, openMenu, closeMenu, menuBook, backdrop, sent: this.state.sent, wa: this.state.wa, sum: this.state.sum, step: String(this.state.step), nextLabel: ['Choose a time', 'Your details', 'Review', 'Send on WhatsApp'][this.state.step - 1], cur1: this.state.step === 1 ? 'step' : 'false', cur2: this.state.step === 2 ? 'step' : 'false', cur3: this.state.step === 3 ? 'step' : 'false', cur4: this.state.step === 4 ? 'step' : 'false', notSent: !this.state.sent };
+const { bookRef, menuRef, formRef, stripRef, slide, turnSmile, bookService, bookDoctor, zoom, turnShot, viewRef, closeView, back, next, times, revsRef, prevReview, nextReview, swipeStart, swipeEnd, openBook, closeBook, openMenu, closeMenu, menuBook, backdrop } = this;
+return { bookRef, menuRef, formRef, stripRef, slide, turnSmile, bookService, bookDoctor, zoom, turnShot, viewRef, closeView, back, next, times, revsRef, prevReview, nextReview, swipeStart, swipeEnd, openBook, closeBook, openMenu, closeMenu, menuBook, backdrop, sent: this.state.sent, wa: this.state.wa, sum: this.state.sum, step: String(this.state.step), nextLabel: ['Choose a time', 'Your details', 'Review', 'Send on WhatsApp'][this.state.step - 1], cur1: this.state.step === 1 ? 'step' : 'false', cur2: this.state.step === 2 ? 'step' : 'false', cur3: this.state.step === 3 ? 'step' : 'false', cur4: this.state.step === 4 ? 'step' : 'false', notSent: !this.state.sent };
 }
 }
 </script>
