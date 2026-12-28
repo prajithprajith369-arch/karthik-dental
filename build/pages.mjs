@@ -4,7 +4,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import treatments from './treatments.mjs'; import seo from './seo.mjs'; import gallery from './gallery.mjs'; import subs from './subservices.mjs'; import areas, { best } from './areas.mjs'; import alts from './alts.mjs'; import guide from './guide.mjs'; import local from './guide-areas.mjs'; import landing from './landing.mjs'; import { chart, facts, worth, sources, css as chartCss, cssPhone } from './charts.mjs';
 // The address of the site. Change it here on launch day, and set live to true to let search engines in.
-const base = 'https://prajithprajith369-arch.github.io/karthik-dental/', live = false;
+const base = 'https://karthik-dental.vercel.app/', live = false;
 const site = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), design = process.argv[2];
 const read = (dir, f) => fs.readFileSync(path.join(dir, f), 'utf8').replace(/\r\n/g, '\n');
 const need = (v, what) => { if (!v) throw new Error('not found on the home page: ' + what); return v; };
