@@ -58,7 +58,7 @@ this.view.querySelector('b').textContent = f.querySelector('b').textContent; thi
 viewRef = (el) => { this.view = el; };
 closeView = () => this.view.close();
 slide = (e)`;
-// the area pages are home pages too, so they keep the moving strip and the reviews
+// the area pages are home pages too, so they keep the moving strip
 const extend = (s) => s.replace('slide = (e)', EXTRA)
   .replaceAll('bookService, back', 'bookService, bookDoctor, zoom, turnShot, viewRef, closeView, back');
 let logic = cut(home, 'class Component', '\n</script>').replace('\n</script>', '');
@@ -417,7 +417,6 @@ ${about(a)}
 ${retitle(section('clinic-photos'), ...a.land.rooms)}
 ${relax(a)}
 ${lead(a)}
-${section('reviews')}
 ${chart(a.guide.chart)}
 ${kinds(a.plan)}
 ${worth(a.guide.plus)}
