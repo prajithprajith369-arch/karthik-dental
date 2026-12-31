@@ -590,7 +590,7 @@ if (design) {
   const words = (s) => plain(s.replace(/<(script|style)[\s\S]*?<\/\1>/g, '')).replace(/\s+/g, ' ');
   const dated = (slug, f, s) => { const was = fs.existsSync(path.join(site, f)) ? read(site, f) : '', day = old.match(new RegExp(`<loc>[^<]*/${slug === 'index' ? '' : slug}</loc><lastmod>([^<]+)`))?.[1]; write(site, f, s); return `<url><loc>${url(slug)}</loc><lastmod>${day && words(was) === words(s) ? day : today}</lastmod></url>`; };
   const homeHead = (s, extra) => { const t = s.match(/<title>(.*?)<\/title>/)[1], d = s.match(/<meta name="description" content="(.*?)">/)[1]; return clean(label(s)).replace(/<title>[\s\S]*?(?=<link rel="icon")/, () => head(t, d, 'index', 'room1b', ld([clinic, { '@type': 'WebSite', name: 'Karthik Dental', url: base }]), extra)); };
-  const rows = [dated('index', 'index.html', homeHead(siteHome, `<link rel="alternate" media="only screen and (max-width: 767px)" href="${url('mobile')}">\n`)), ...pages.map((p) => dated(p.slug, p.slug + '.html', page(p)))];
+  const rows = [dated('index', 'index.html', homeHead(siteHome)), ...pages.map((p) => dated(p.slug, p.slug + '.html', page(p)))];
   write(site, 'mobile.html', homeHead(sitePhone));
   write(site, 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.join('\n')}\n</urlset>\n`);
   write(site, 'robots.txt', `User-agent: *\nAllow: /\nSitemap: ${base}sitemap.xml\n`);

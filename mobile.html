@@ -19,7 +19,7 @@
 <link rel="icon" href="img/mark.webp">
 <script>
 // phones and wider screens each get their own page
-(function(){var q=matchMedia('(min-width:768px)'),go=function(){if(q.matches)location.replace('./'+location.hash)};go();q.addEventListener('change',go)})();
+(function(){if(!/\/mobile(\.html)?$/.test(location.pathname))return;var q=matchMedia('(min-width:768px)');if(q.matches){location.replace('./'+location.hash);return}history.replaceState(null,'','./'+location.hash);q.addEventListener('change',function(){location.reload()})})();
 </script>
 <script src="./support.js"></script>
 </head>
