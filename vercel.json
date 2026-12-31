@@ -10,6 +10,28 @@
           "value": "User-Agent"
         }
       ]
+    },
+    {
+      "source": "/(img/.*|support\\.js|favicon\\.ico|icon-180\\.png)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "karthik-dental.vercel.app"
+        }
+      ],
+      "destination": "https://www.karthikdental.in/:path*",
+      "permanent": true
     }
   ]
 }

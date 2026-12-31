@@ -4,7 +4,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import treatments from './treatments.mjs'; import seo from './seo.mjs'; import gallery from './gallery.mjs'; import subs from './subservices.mjs'; import areas, { best } from './areas.mjs'; import alts from './alts.mjs'; import guide from './guide.mjs'; import local from './guide-areas.mjs'; import landing from './landing.mjs'; import { chart, facts, worth, sources, css as chartCss, cssPhone } from './charts.mjs';
 // The address of the site. Change it here on launch day, and set live to true to let search engines in.
-const base = 'https://karthik-dental.vercel.app/', live = false;
+const base = 'https://www.karthikdental.in/', live = true;
 const site = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), design = process.argv[2];
 const read = (dir, f) => fs.readFileSync(path.join(dir, f), 'utf8').replace(/\r\n/g, '\n');
 const need = (v, what) => { if (!v) throw new Error('not found on the home page: ' + what); return v; };
@@ -513,22 +513,32 @@ const pages = [
 // what search engines read: the clinic, the treatment or the place, the questions and where the page sits
 const url = (slug) => base + (slug === 'index' ? '' : slug), plain = (s) => s.replace(/<[^>]+>/g, '');
 const found = JSON.parse(cut(siteHome, '<script type="application/ld+json">', '</script>').slice(35, -9)), schema = found['@context'], { '@context': _, ...clinic } = found['@graph']?.[0] ?? found;
-Object.assign(clinic, { '@id': base + '#clinic', url: base, image: url('img/clinic-signboard.webp'), geo: { '@type': 'GeoCoordinates', latitude: 10.3657495, longitude: 77.9822296 }, hasMap: 'https://www.google.com/maps/search/?api=1&query=Karthik+dental+clinic+Dindigul', areaServed: ['Dindigul', ...areas.filter((a) => a.town).map((a) => a.place)] });
+Object.assign(clinic, { '@id': base + '#clinic', url: base, image: url('img/clinic-signboard.webp'), logo: url('icon-180.png'), hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Dental treatments', itemListElement: treatments.map((t) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: t.name, url: url(t.slug) } })) }, geo: { '@type': 'GeoCoordinates', latitude: 10.3657495, longitude: 77.9822296 }, hasMap: 'https://www.google.com/maps/search/?api=1&query=Karthik+dental+clinic+Dindigul', areaServed: ['Dindigul', ...areas.filter((a) => a.town).map((a) => a.place)] });
+const answers = (faq) => ({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) });
+const homeFaq = [...section('faq').matchAll(/<details[^>]*><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p>/g)].map((m) => [plain(m[1]).trim(), m[2]]);
+need(homeFaq.length, 'questions');
 const trail = (p) => [{ slug: 'index', name: 'Karthik Dental' }, ...(p.up ? [p.up] : []), p];
 const ld = (graph) => `<script type="application/ld+json">\n${JSON.stringify({ '@context': schema, '@graph': graph }).replace(/</g, '\\u003c')}\n</script>`;
 const data = (p) => {
   const graph = [clinic, { '@type': 'BreadcrumbList', itemListElement: trail(p).map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: url(x.slug) })) }], faq = (p.t ?? p.a ?? p).faq;
   if (p.t) graph.push({ '@type': 'Service', name: p.t.h1.replace(/<[^>]+>/g, ''), serviceType: p.name, description: p.desc, url: url(p.slug), areaServed: 'Dindigul', provider: { '@id': clinic['@id'] } });
   if (p.a) graph.push({ '@type': 'Service', name: p.a.h1, serviceType: 'Dental care', description: p.desc, url: url(p.slug), areaServed: { '@type': 'Place', name: p.a.place, geo: { '@type': 'GeoCoordinates', latitude: p.a.geo[0], longitude: p.a.geo[1] } }, provider: { '@id': clinic['@id'] } });
-  if (faq) graph.push({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) });
+  if (faq) graph.push(answers(faq));
   return ld(graph);
 };
+const icons = '<link rel="icon" href="favicon.ico" sizes="48x48">\n<link rel="apple-touch-icon" href="icon-180.png">';
+// shown when an address does not exist
+const lost = { slug: '404', name: 'Page not found', title: 'Page Not Found | Karthik Dental, Dindigul', desc: 'This page does not exist. See every page on our site, or call Karthik Dental in Dindigul.', pic: 'room1b',
+  body: sitemap.body.replace('Site map', 'We could not find that page').replace('Every page on this site, in order.', 'It may have moved. Pick a page below, or <a href="tel:+918870886988">call us</a>.') };
 const head = (title, desc, slug, pic, graph, extra = '') => `<title>${title}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="${esc(desc)}">
-${live ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical" href="${url(slug)}">
+<meta name="robots" content="${live && slug !== lost.slug ? 'index, follow, max-image-preview:large' : 'noindex'}">
+<link rel="canonical" href="${url(slug)}">
 ${extra}<meta property="og:type" content="website">
 <meta property="og:site_name" content="Karthik Dental">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url(slug)}">
@@ -551,7 +561,7 @@ const page = (p, phoneBoard) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-${design ? `<title>${p.name}, ${phoneBoard ? 'mobile' : 'desktop'}</title>\n` : `${head(p.title, p.desc, p.slug, p.pic, data(p))}<link rel="icon" href="img/mark.webp">
+${design ? `<title>${p.name}, ${phoneBoard ? 'mobile' : 'desktop'}</title>\n` : `${head(p.title, p.desc, p.slug, p.pic, data(p))}${icons}
 `}<script src="./support.js"></script>
 </head>
 <body>
@@ -589,10 +599,15 @@ if (design) {
   const old = fs.existsSync(path.join(site, 'sitemap.xml')) ? read(site, 'sitemap.xml') : '', today = new Date().toISOString().slice(0, 10);
   const words = (s) => plain(s.replace(/<(script|style)[\s\S]*?<\/\1>/g, '')).replace(/\s+/g, ' ');
   const dated = (slug, f, s) => { const was = fs.existsSync(path.join(site, f)) ? read(site, f) : '', day = old.match(new RegExp(`<loc>[^<]*/${slug === 'index' ? '' : slug}</loc><lastmod>([^<]+)`))?.[1]; write(site, f, s); return `<url><loc>${url(slug)}</loc><lastmod>${day && words(was) === words(s) ? day : today}</lastmod></url>`; };
-  const homeHead = (s, extra) => { const t = s.match(/<title>(.*?)<\/title>/)[1], d = s.match(/<meta name="description" content="(.*?)">/)[1]; return clean(label(s)).replace(/<title>[\s\S]*?(?=<link rel="icon")/, () => head(t, d, 'index', 'room1b', ld([clinic, { '@type': 'WebSite', name: 'Karthik Dental', url: base }]), extra)); };
+  const homeHead = (s, extra) => { const t = s.match(/<title>(.*?)<\/title>/)[1], d = s.match(/<meta name="description" content="(.*?)">/)[1]; return clean(label(s)).replace(/<title>[\s\S]*?<link rel="icon"[^>]*>(\n<link rel="apple-touch-icon"[^>]*>)?/, () => head(t, d, 'index', 'room1b', ld([clinic, { '@type': 'WebSite', name: 'Karthik Dental', url: base, inLanguage: 'en-IN', publisher: { '@id': clinic['@id'] } }, answers(homeFaq)]), extra) + icons); };
   const rows = [dated('index', 'index.html', homeHead(siteHome)), ...pages.map((p) => dated(p.slug, p.slug + '.html', page(p)))];
   write(site, 'mobile.html', homeHead(sitePhone));
   write(site, 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.join('\n')}\n</urlset>\n`);
+  write(site, '404.html', page(lost));
+  // a plain list of the site for AI assistants
+  const line = (p) => `- [${plain(p.name)}](${url(p.slug)}): ${p.desc}`, part = (t, l) => `## ${t}\n\n${l.map(line).join('\n')}\n`, isArea = (p) => p.a || p.slug === hub.slug || p.slug === best.slug;
+  const hour = (t) => { const [h, m] = t.split(':'); return `${h % 12 || 12}:${m} ${h < 12 ? 'am' : 'pm'}`; }, hours = clinic.openingHoursSpecification.map((o) => `${Array.isArray(o.dayOfWeek) ? `${o.dayOfWeek[0]} to ${o.dayOfWeek.at(-1)}` : o.dayOfWeek} ${hour(o.opens)} to ${hour(o.closes)}`);
+  write(site, 'llms.txt', `# Karthik Dental\n\n> ${clinic.description}\n\n- Address: ${clinic.address.streetAddress}, Dindigul ${clinic.address.postalCode}, Tamil Nadu, India\n- Phone and WhatsApp: ${clinic.telephone}\n- Opening hours: ${hours.join('; ')}\n- Dentists: ${clinic.employee.map((d) => `${d.name}, ${d.honorificSuffix} (${d.jobTitle})`).join('; ')}\n- Languages: Tamil and English\n- Website: ${base}\n\n${part('Treatments', pages.filter((p) => p.t))}\n${part('Areas', pages.filter(isArea))}\n${part('Clinic', pages.filter((p) => !p.t && !isArea(p)))}`);
   write(site, 'robots.txt', `User-agent: *\nAllow: /\nSitemap: ${base}sitemap.xml\n`);
 }
 console.log(pages.length + ' pages built');
